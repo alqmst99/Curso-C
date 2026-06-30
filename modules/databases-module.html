@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bases de Datos — TechAcademy Pro</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+:root[data-theme="dark"] {
+  --bg:#0a0a0f;--bg2:#0f0f1a;--bg3:#12121e;--bg4:#1a1a2e;
+  --border:#1e1e35;--border2:#2a2a4a;
+  --t1:#e8e8f0;--t2:#8888aa;--t3:#44445a;
+  --acc:#00e676;--acc2:#69f0ae;
+  --green:#00e676;--orange:#ff6b35;--red:#ff4757;
+  --yellow:#ffd60a;--purple:#bf5af2;--cyan:#00d4ff;--blue:#3b82f6;
+  --code-bg:#0d0d1a;--code-border:#1a1a35;
+}
+:root[data-theme="light"] {
+  --bg:#f0f0f6;--bg2:#ffffff;--bg3:#ffffff;--bg4:#eaeaf4;
+  --border:#dddde8;--border2:#c0c0d8;
+  --t1:#0f0f1a;--t2:#555570;--t3:#aaaacc;
+  --acc:#00aa55;--acc2:#00cc66;
+  --green:#00aa55;--orange:#dd5500;--red:#cc2233;
+  --yellow:#bb8800;--purple:#8833cc;--cyan:#0088cc;--blue:#2563eb;
+  --code-bg:#1a1a2e;--code-border:#2a2a4a;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);line-height:1.7;display:flex}
+
+#toc{width:260px;min-height:100vh;background:var(--bg2);border-right:1px solid var(--border);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;transition:transform .3s;display:flex;flex-direction:column}
+.toc-header{padding:18px 16px 12px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg2);z-index:2}
+.toc-back{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t2);text-decoration:none;margin-bottom:10px;transition:color .15s}
+.toc-back:hover{color:var(--acc)}
+.toc-module-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--t1)}
+.toc-progress-wrap{margin-top:10px}
+.toc-progress-label{display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-bottom:4px;font-family:'JetBrains Mono',monospace}
+.toc-progress-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.toc-progress-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--cyan));border-radius:2px;transition:width .4s ease}
+.toc-list{padding:8px;flex:1}
+.toc-section{font-size:10px;font-weight:600;color:var(--t3);letter-spacing:1.2px;text-transform:uppercase;padding:10px 8px 4px}
+.toc-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;font-size:12.5px;color:var(--t2);cursor:pointer;text-decoration:none;transition:all .15s;margin-bottom:1px;position:relative}
+.toc-item:hover{background:var(--bg4);color:var(--t1)}
+.toc-item.active{background:rgba(0,230,118,.1);color:var(--acc)}
+.toc-item.active::before{content:'';position:absolute;left:0;top:20%;height:60%;width:3px;background:var(--acc);border-radius:0 3px 3px 0}
+.toc-check{width:14px;height:14px;flex-shrink:0;border:1.5px solid var(--border2);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:transparent;transition:all .2s}
+.toc-item.done .toc-check{background:var(--green);border-color:var(--green);color:#fff}
+.toc-footer{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px}
+.toc-btn{flex:1;padding:6px;border-radius:6px;border:1px solid var(--border);background:var(--bg4);color:var(--t2);font-size:11px;cursor:pointer;font-family:inherit;transition:all .15s;text-align:center}
+.toc-btn:hover{border-color:var(--acc);color:var(--acc)}
+
+#main{margin-left:260px;flex:1;min-height:100vh}
+#topbar{position:sticky;top:0;z-index:50;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 32px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.breadcrumb{font-size:12px;color:var(--t2);font-family:'JetBrains Mono',monospace}
+.breadcrumb a{color:var(--acc);text-decoration:none}
+.topbar-right{display:flex;gap:8px}
+.tb-btn{background:var(--bg4);border:1px solid var(--border);border-radius:7px;padding:5px 12px;font-size:12px;color:var(--t2);cursor:pointer;font-family:inherit;transition:all .15s;display:flex;align-items:center;gap:5px;text-decoration:none}
+.tb-btn:hover{border-color:var(--acc);color:var(--t1)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;color:var(--t2);font-size:20px}
+
+#content{max-width:900px;margin:0 auto;padding:40px 32px 80px}
+.module-hero{margin-bottom:48px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+.module-hero-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.module-hero h1{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;line-height:1.1;margin-bottom:16px;background:linear-gradient(135deg,var(--t1) 0%,var(--t2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.module-hero p{font-size:16px;color:var(--t2);max-width:680px;line-height:1.7}
+.module-meta-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}
+.meta-chip{background:var(--bg4);border:1px solid var(--border);border-radius:20px;padding:4px 14px;font-size:12px;color:var(--t2);display:flex;align-items:center;gap:5px}
+
+.topic-section{margin-bottom:64px;scroll-margin-top:70px}
+.topic-section h2{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--t1);margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.section-num{font-size:12px;color:var(--acc);font-family:'JetBrains Mono',monospace;background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.2);border-radius:4px;padding:2px 8px}
+.topic-divider{height:1px;background:var(--border);margin-bottom:24px}
+h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--t1);margin:28px 0 12px}
+h4{font-size:14px;font-weight:600;color:var(--acc2);text-transform:uppercase;letter-spacing:.8px;margin:20px 0 8px;font-family:'JetBrains Mono',monospace}
+p{color:var(--t2);margin-bottom:14px;font-size:14.5px;line-height:1.8}
+strong{color:var(--t1);font-weight:600}
+em{color:var(--acc2);font-style:italic}
+ul,ol{color:var(--t2);padding-left:22px;margin-bottom:14px}
+li{margin-bottom:6px;font-size:14.5px;line-height:1.7}
+li::marker{color:var(--acc)}
+
+pre{background:var(--code-bg);border:1px solid var(--code-border);border-radius:10px;padding:20px 22px;overflow-x:auto;margin:16px 0 20px;position:relative;font-size:13px;line-height:1.7}
+pre::before{content:attr(data-lang);position:absolute;top:10px;right:14px;font-size:10px;color:var(--t3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1px}
+code{font-family:'JetBrains Mono',monospace;font-size:13px}
+p code,li code{background:var(--bg4);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:12.5px;color:var(--cyan)}
+
+.kw{color:#c792ea}.ty{color:#82aaff}.fn{color:#82aaff}
+.st{color:#c3e88d}.cm{color:#546e7a;font-style:italic}
+.nm{color:#f78c6c}.op{color:#89ddff}.kw2{color:#89ddff}
+
+.box{border-radius:10px;padding:16px 20px;margin:16px 0 20px;border-left:3px solid;font-size:14px}
+.box-info{background:rgba(59,130,246,.07);border-color:var(--blue)}
+.box-warn{background:rgba(255,107,53,.07);border-color:var(--orange)}
+.box-danger{background:rgba(255,71,87,.07);border-color:var(--red)}
+.box-success{background:rgba(0,230,118,.07);border-color:var(--green)}
+.box-note{background:rgba(0,212,255,.07);border-color:var(--cyan)}
+.box-title{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;font-family:'JetBrains Mono',monospace}
+.box-info .box-title{color:var(--blue)}
+.box-warn .box-title{color:var(--orange)}
+.box-danger .box-title{color:var(--red)}
+.box-success .box-title{color:var(--green)}
+.box-note .box-title{color:var(--cyan)}
+
+.diagram{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:24px;margin:20px 0;overflow-x:auto}
+.diagram-title{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:16px;font-family:'JetBrains Mono',monospace}
+
+table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:13.5px}
+th{background:var(--bg4);border:1px solid var(--border);padding:10px 14px;text-align:left;font-weight:600;color:var(--t1);font-family:'Syne',sans-serif;font-size:13px}
+td{border:1px solid var(--border);padding:9px 14px;color:var(--t2);vertical-align:top}
+tr:hover td{background:var(--bg4)}
+td code{font-size:12px}
+
+.interview-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.iq-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px;cursor:pointer;transition:border-color .2s}
+.iq-card:hover{border-color:var(--border2)}
+.iq-q{font-size:13px;color:var(--t1);font-weight:500;margin-bottom:0}
+.iq-a{font-size:12.5px;color:var(--t2);margin-top:8px;display:none;line-height:1.6}
+.iq-card.open .iq-a{display:block}
+.iq-card.open{border-color:var(--acc)}
+.iq-toggle{font-size:10px;color:var(--acc);margin-top:6px;display:block}
+
+.check-list{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:16px 0}
+.check-list-title{font-size:12px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px}
+.check-list ul{list-style:none;padding:0;margin:0}
+.check-list li{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;margin:0}
+.check-list li:last-child{border-bottom:none}
+.check-list li::before{display:none}
+.cl-icon{flex-shrink:0;margin-top:1px}
+
+/* Normalization table visual */
+.norm-table{border-radius:8px;overflow:hidden;margin:12px 0;border:1px solid var(--border)}
+.norm-header{background:var(--bg4);padding:8px 14px;font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--t3);text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid var(--border)}
+.norm-row{display:flex;border-bottom:1px solid var(--border);font-size:13px;font-family:'JetBrains Mono',monospace}
+.norm-row:last-child{border-bottom:none}
+.norm-cell{padding:7px 12px;flex:1;color:var(--t2);border-right:1px solid var(--border)}
+.norm-cell:last-child{border-right:none}
+.norm-cell.pk{color:var(--acc);font-weight:700}
+.norm-cell.fk{color:var(--cyan)}
+.norm-cell.bad{color:var(--red)}
+.norm-cell.good{color:var(--green)}
+
+/* ACID diagram */
+.acid-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.acid-card{border-radius:8px;padding:14px 16px}
+
+/* B-Tree visual */
+.btree{font-family:'JetBrains Mono',monospace;font-size:12px;text-align:center}
+.btree-node{display:inline-flex;border:1px solid var(--border2);border-radius:6px;overflow:hidden;margin:0 4px}
+.btree-key{padding:6px 10px;background:var(--bg4);color:var(--acc);border-right:1px solid var(--border2)}
+.btree-key:last-child{border-right:none}
+.btree-level{display:flex;justify-content:center;align-items:center;margin:6px 0}
+.btree-line{width:1px;height:20px;background:var(--border2);margin:0 auto}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+@media(max-width:960px){
+  #toc{transform:translateX(-100%)}
+  #toc.open{transform:translateX(0)}
+  #main{margin-left:0}
+  .hamburger{display:block}
+  #content{padding:24px 20px 60px}
+  .interview-grid{grid-template-columns:1fr}
+  .module-hero h1{font-size:28px}
+  .acid-grid{grid-template-columns:1fr}
+}
+#toc-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99}
+@media(max-width:960px){#toc-overlay.show{display:block}}
+:target{scroll-margin-top:70px}
+</style>
+</head>
+<body>
+
+<aside id="toc">
+  <div class="toc-header">
+    <a href="../index.html" class="toc-back">← Volver al Dashboard</a>
+    <div class="toc-module-title">🗄️ Bases de Datos</div>
+    <div class="toc-progress-wrap">
+      <div class="toc-progress-label"><span>Progreso</span><span id="toc-pct">0%</span></div>
+      <div class="toc-progress-bar"><div class="toc-progress-fill" id="toc-fill"></div></div>
+    </div>
+  </div>
+  <nav class="toc-list">
+    <div class="toc-section">Fundamentos Teóricos</div>
+    <a class="toc-item" href="#algebra" data-id="t1"><div class="toc-check">✓</div>Álgebra Relacional</a>
+    <a class="toc-item" href="#normalizacion" data-id="t2"><div class="toc-check">✓</div>Normalización</a>
+    <a class="toc-item" href="#acid" data-id="t3"><div class="toc-check">✓</div>ACID</a>
+    <a class="toc-item" href="#cap" data-id="t4"><div class="toc-check">✓</div>Teorema CAP</a>
+    <a class="toc-item" href="#mvcc" data-id="t5"><div class="toc-check">✓</div>MVCC</a>
+    <a class="toc-item" href="#transactions" data-id="t6"><div class="toc-check">✓</div>Transacciones e Isolation</a>
+
+    <div class="toc-section">Índices y Performance</div>
+    <a class="toc-item" href="#indices" data-id="t7"><div class="toc-check">✓</div>Índices — B-Tree, Hash, GIN</a>
+    <a class="toc-item" href="#query-planner" data-id="t8"><div class="toc-check">✓</div>Query Planner y EXPLAIN</a>
+    <a class="toc-item" href="#optimizacion-sql" data-id="t9"><div class="toc-check">✓</div>Optimización de Queries</a>
+
+    <div class="toc-section">PostgreSQL</div>
+    <a class="toc-item" href="#postgresql" data-id="t10"><div class="toc-check">✓</div>PostgreSQL en Profundidad</a>
+    <a class="toc-item" href="#pg-avanzado" data-id="t11"><div class="toc-check">✓</div>Características Avanzadas</a>
+    <a class="toc-item" href="#pg-admin" data-id="t12"><div class="toc-check">✓</div>Administración</a>
+
+    <div class="toc-section">SQL Server / MySQL</div>
+    <a class="toc-item" href="#sqlserver" data-id="t13"><div class="toc-check">✓</div>SQL Server</a>
+    <a class="toc-item" href="#mysql" data-id="t14"><div class="toc-check">✓</div>MySQL / MariaDB</a>
+
+    <div class="toc-section">NoSQL</div>
+    <a class="toc-item" href="#mongodb" data-id="t15"><div class="toc-check">✓</div>MongoDB</a>
+    <a class="toc-item" href="#redis-db" data-id="t16"><div class="toc-check">✓</div>Redis</a>
+
+    <div class="toc-section">Arquitectura de Datos</div>
+    <a class="toc-item" href="#replication" data-id="t17"><div class="toc-check">✓</div>Replicación</a>
+    <a class="toc-item" href="#sharding" data-id="t18"><div class="toc-check">✓</div>Sharding y Particionado</a>
+    <a class="toc-item" href="#backups" data-id="t19"><div class="toc-check">✓</div>Backups y Recovery</a>
+    <a class="toc-item" href="#auditoria" data-id="t20"><div class="toc-check">✓</div>Auditoría</a>
+    <a class="toc-item" href="#interviews" data-id="t21"><div class="toc-check">✓</div>Preguntas de Entrevista</a>
+  </nav>
+  <div class="toc-footer">
+    <button class="toc-btn" onclick="toggleTheme()">🌙 Tema</button>
+    <button class="toc-btn" onclick="markAllDone()">✅ Todo</button>
+    <button class="toc-btn" onclick="resetProgress()">↺ Reset</button>
+  </div>
+</aside>
+
+<div id="toc-overlay" onclick="closeToc()"></div>
+
+<main id="main">
+  <header id="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="openToc()">☰</button>
+      <div class="breadcrumb"><a href="../index.html">TechAcademy</a> › Bases de Datos</div>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn" onclick="toggleTheme()">🌙</button>
+      <a href="../index.html" class="tb-btn">← Dashboard</a>
+    </div>
+  </header>
+
+  <div id="content">
+
+    <div class="module-hero">
+      <div class="module-hero-label">Módulo 04 — Persistencia y Datos</div>
+      <h1>Bases de Datos</h1>
+      <p>Desde álgebra relacional y normalización hasta replicación y sharding. Teoría profunda de ACID, CAP, MVCC, índices y el Query Planner. PostgreSQL, SQL Server, MySQL, MongoDB y Redis en detalle.</p>
+      <div class="module-meta-row">
+        <span class="meta-chip">📖 21 temas</span>
+        <span class="meta-chip">⏱️ ~55 horas</span>
+        <span class="meta-chip">🎯 Intermedio–Avanzado</span>
+        <span class="meta-chip">🔧 PostgreSQL 16 / SQL Server 2022</span>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 1. ÁLGEBRA RELACIONAL -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="algebra">
+      <h2><span class="section-num">01</span>Álgebra Relacional</h2>
+      <div class="topic-divider"></div>
+
+      <p>El <strong>álgebra relacional</strong> es el fundamento matemático de las bases de datos relacionales. Fue definida por <strong>Edgar F. Codd</strong> en 1970 en su paper "A Relational Model of Data for Large Shared Data Banks". SQL es esencialmente una implementación de esta álgebra con sintaxis más amigable.</p>
+
+      <p>El álgebra relacional trabaja sobre <em>relaciones</em> (tablas) y produce nuevas relaciones como resultado. Sus operaciones son <strong>cerradas</strong>: la salida de cualquier operación es otra relación, lo que permite composición.</p>
+
+      <h3>Operaciones Fundamentales</h3>
+
+      <table>
+        <tr><th>Operación</th><th>Símbolo</th><th>SQL equivalente</th><th>Descripción</th></tr>
+        <tr><td>Selección</td><td>σ (sigma)</td><td><code>WHERE</code></td><td>Filtra filas que cumplen una condición</td></tr>
+        <tr><td>Proyección</td><td>π (pi)</td><td><code>SELECT col1, col2</code></td><td>Elige columnas (elimina duplicados)</td></tr>
+        <tr><td>Producto cartesiano</td><td>×</td><td><code>CROSS JOIN</code></td><td>Combina todas las filas de dos relaciones</td></tr>
+        <tr><td>Unión</td><td>∪</td><td><code>UNION</code></td><td>Combina filas de dos relaciones compatibles</td></tr>
+        <tr><td>Diferencia</td><td>−</td><td><code>EXCEPT</code></td><td>Filas en R1 que no están en R2</td></tr>
+        <tr><td>Renombramiento</td><td>ρ (rho)</td><td><code>AS</code></td><td>Renombra una relación o sus atributos</td></tr>
+      </table>
+
+      <h3>Operaciones Derivadas</h3>
+      <table>
+        <tr><th>Operación</th><th>SQL equivalente</th><th>Definición mediante operaciones base</th></tr>
+        <tr><td>Intersección (∩)</td><td><code>INTERSECT</code></td><td>R1 − (R1 − R2)</td></tr>
+        <tr><td>Join Natural (⋈)</td><td><code>JOIN ... ON</code></td><td>σ(condición)(R1 × R2) + proyección</td></tr>
+        <tr><td>División (÷)</td><td>(no hay equivalente directo)</td><td>Filas de R1 que se relacionan con TODAS las de R2</td></tr>
+      </table>
+
+<pre data-lang="SQL"><code><span class="cm">-- Álgebra relacional → SQL</span>
+
+<span class="cm">-- σ_{salario > 50000}(Empleados)   → selección</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> empleados <span class="kw">WHERE</span> salario > <span class="nm">50000</span>;
+
+<span class="cm">-- π_{nombre, departamento}(Empleados)  → proyección</span>
+<span class="kw">SELECT DISTINCT</span> nombre, departamento <span class="kw">FROM</span> empleados;
+
+<span class="cm">-- Empleados ⋈ Departamentos  → join natural</span>
+<span class="kw">SELECT</span> e.nombre, d.nombre_depto
+<span class="kw">FROM</span> empleados e
+<span class="kw">JOIN</span> departamentos d <span class="kw">ON</span> e.depto_id = d.id;
+
+<span class="cm">-- División: empleados que trabajan en TODOS los proyectos</span>
+<span class="kw">SELECT DISTINCT</span> emp_id
+<span class="kw">FROM</span> asignaciones a1
+<span class="kw">WHERE NOT EXISTS</span> (
+    <span class="kw">SELECT</span> proyecto_id <span class="kw">FROM</span> proyectos
+    <span class="kw">EXCEPT</span>
+    <span class="kw">SELECT</span> proyecto_id <span class="kw">FROM</span> asignaciones a2
+    <span class="kw">WHERE</span> a2.emp_id = a1.emp_id
+);</code></pre>
+
+      <h3>Cierre Relacional y Composición</h3>
+      <p>La propiedad de cierre permite anidar operaciones. Una consulta SQL compleja es una composición de operaciones del álgebra relacional que el <em>Query Optimizer</em> reescribe internamente buscando el plan de ejecución más eficiente. Entender el álgebra ayuda a razonar sobre qué hace el optimizador y por qué un query puede ser ineficiente.</p>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 2. NORMALIZACIÓN -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="normalizacion">
+      <h2><span class="section-num">02</span>Normalización</h2>
+      <div class="topic-divider"></div>
+
+      <p>La <strong>normalización</strong> es el proceso de organizar el esquema de una base de datos para reducir la redundancia de datos y mejorar la integridad. Se basa en las <em>Formas Normales</em> definidas por Codd y otros teóricos.</p>
+
+      <h3>Anomalías que Resuelve la Normalización</h3>
+      <ul>
+        <li><strong>Anomalía de inserción</strong>: no se puede insertar un dato sin insertar otro relacionado (ej: no se puede añadir un departamento sin empleados).</li>
+        <li><strong>Anomalía de actualización</strong>: actualizar un dato requiere múltiples cambios para mantener consistencia (ej: el nombre de un departamento está en cada fila de empleados).</li>
+        <li><strong>Anomalía de eliminación</strong>: eliminar un registro borra información no intencionada (ej: eliminar el único empleado de un depto elimina el depto).</li>
+      </ul>
+
+      <h3>Primera Forma Normal (1NF)</h3>
+      <p>Cada celda contiene un valor <strong>atómico</strong> (indivisible). No hay grupos repetitivos ni arrays en columnas.</p>
+
+      <div class="diagram">
+        <div class="diagram-title">Violación de 1NF → Corrección</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex-wrap:wrap">
+          <div>
+            <div style="font-size:11px;color:var(--red);margin-bottom:6px;font-family:'JetBrains Mono',monospace">❌ Viola 1NF</div>
+            <div class="norm-table">
+              <div class="norm-header">pedidos</div>
+              <div class="norm-row"><div class="norm-cell pk">id</div><div class="norm-cell">cliente</div><div class="norm-cell bad">productos (lista)</div></div>
+              <div class="norm-row"><div class="norm-cell pk">1</div><div class="norm-cell">Ana</div><div class="norm-cell bad">Libro, Lápiz</div></div>
+              <div class="norm-row"><div class="norm-cell pk">2</div><div class="norm-cell">Luis</div><div class="norm-cell bad">Cuaderno</div></div>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:11px;color:var(--green);margin-bottom:6px;font-family:'JetBrains Mono',monospace">✅ Cumple 1NF</div>
+            <div class="norm-table">
+              <div class="norm-header">lineas_pedido</div>
+              <div class="norm-row"><div class="norm-cell pk">pedido_id</div><div class="norm-cell pk">producto</div></div>
+              <div class="norm-row"><div class="norm-cell pk">1</div><div class="norm-cell">Libro</div></div>
+              <div class="norm-row"><div class="norm-cell pk">1</div><div class="norm-cell">Lápiz</div></div>
+              <div class="norm-row"><div class="norm-cell pk">2</div><div class="norm-cell">Cuaderno</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Segunda Forma Normal (2NF)</h3>
+      <p>Cumple 1NF y todos los atributos no-clave dependen de la <strong>clave primaria completa</strong> (no de parte de ella). Solo aplica cuando la clave primaria es compuesta.</p>
+
+<pre data-lang="SQL"><code><span class="cm">-- ❌ Viola 2NF: precio_unitario depende solo de producto_id, no de (pedido_id, producto_id)</span>
+<span class="cm">-- lineas_pedido(pedido_id PK, producto_id PK, cantidad, precio_unitario)</span>
+
+<span class="cm">-- ✅ Solución: separar la dependencia parcial</span>
+<span class="cm">-- lineas_pedido(pedido_id PK, producto_id PK, cantidad)</span>
+<span class="cm">-- productos(producto_id PK, nombre, precio_unitario)</span></code></pre>
+
+      <h3>Tercera Forma Normal (3NF)</h3>
+      <p>Cumple 2NF y no hay <strong>dependencias transitivas</strong>: ningún atributo no-clave depende de otro atributo no-clave.</p>
+
+<pre data-lang="SQL"><code><span class="cm">-- ❌ Viola 3NF: ciudad depende de codigo_postal (no de empleado_id)</span>
+<span class="cm">-- empleados(id PK, nombre, codigo_postal, ciudad)</span>
+<span class="cm">--   ciudad → código_postal (dependencia transitiva)</span>
+
+<span class="cm">-- ✅ Solución</span>
+<span class="cm">-- empleados(id PK, nombre, codigo_postal FK)</span>
+<span class="cm">-- codigos_postales(codigo_postal PK, ciudad, provincia)</span></code></pre>
+
+      <h3>Forma Normal de Boyce-Codd (BCNF)</h3>
+      <p>Versión más estricta de 3NF. Para cada dependencia funcional X → Y, X debe ser una <em>superclave</em>. La mayoría de diseños en 3NF ya están en BCNF.</p>
+
+      <h3>Cuarta (4NF) y Quinta (5NF) Formas Normales</h3>
+      <p>4NF elimina las <em>dependencias multivaluadas</em>. 5NF (Project-Join Normal Form) elimina las anomalías de join. En la práctica, llegar a 3NF/BCNF es suficiente para la mayoría de aplicaciones.</p>
+
+      <h3>Desnormalización Estratégica</h3>
+      <p>En sistemas de <strong>lectura intensiva</strong> (OLAP, reporting, dashboards), la desnormalización mejora el rendimiento a costa de algo de redundancia. Se añaden columnas calculadas, tablas de resumen, o datos duplicados para evitar joins costosos. Las <em>vistas materializadas</em> son una forma controlada de desnormalización.</p>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 3. ACID -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="acid">
+      <h2><span class="section-num">03</span>ACID</h2>
+      <div class="topic-divider"></div>
+
+      <p>Las propiedades <strong>ACID</strong> garantizan que las transacciones de base de datos se procesan de forma confiable, incluso ante fallos del sistema. Son el contrato de confiabilidad de las bases de datos relacionales.</p>
+
+      <div class="acid-grid">
+        <div class="acid-card" style="background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.3)">
+          <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--blue);margin-bottom:8px">A — Atomicidad</div>
+          <p style="font-size:13.5px;margin:0">Una transacción es una unidad indivisible. O se ejecutan <strong>todas</strong> sus operaciones, o <strong>ninguna</strong>. No hay estado intermedio visible. Si el sistema falla en medio de una transacción, el motor la deshace completamente (rollback).</p>
+          <div style="margin-top:10px;font-size:12px;color:var(--t3);font-family:'JetBrains Mono',monospace">Implementado con: Write-Ahead Log (WAL)</div>
+        </div>
+        <div class="acid-card" style="background:rgba(0,230,118,.07);border:1px solid rgba(0,230,118,.3)">
+          <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--green);margin-bottom:8px">C — Consistencia</div>
+          <p style="font-size:13.5px;margin:0">Cada transacción lleva la base de datos de un estado <strong>válido</strong> a otro estado válido. Las restricciones de integridad (constraints, foreign keys, checks) nunca se violan. Es responsabilidad conjunta del motor y del desarrollador.</p>
+          <div style="margin-top:10px;font-size:12px;color:var(--t3);font-family:'JetBrains Mono',monospace">Implementado con: constraints, triggers, FK</div>
+        </div>
+        <div class="acid-card" style="background:rgba(255,214,10,.07);border:1px solid rgba(255,214,10,.3)">
+          <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--yellow);margin-bottom:8px">I — Isolation (Aislamiento)</div>
+          <p style="font-size:13.5px;margin:0">Las transacciones concurrentes se ejecutan como si fueran <strong>seriales</strong> (una tras otra). Los efectos de una transacción no son visibles para otras hasta que se hace commit. El nivel de aislamiento es configurable (hay un trade-off con el rendimiento).</p>
+          <div style="margin-top:10px;font-size:12px;color:var(--t3);font-family:'JetBrains Mono',monospace">Implementado con: MVCC, locks</div>
+        </div>
+        <div class="acid-card" style="background:rgba(255,107,53,.07);border:1px solid rgba(255,107,53,.3)">
+          <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--orange);margin-bottom:8px">D — Durabilidad</div>
+          <p style="font-size:13.5px;margin:0">Una vez que una transacción hace <strong>commit</strong>, sus cambios son permanentes incluso si el sistema falla inmediatamente después. Los datos sobreviven reinicios, cortes de luz y crashes del proceso.</p>
+          <div style="margin-top:10px;font-size:12px;color:var(--t3);font-family:'JetBrains Mono',monospace">Implementado con: WAL + fsync a disco</div>
+        </div>
+      </div>
+
+<pre data-lang="SQL"><code><span class="cm">-- Ejemplo clásico: transferencia bancaria</span>
+<span class="cm">-- Ambas operaciones deben ocurrir juntas (Atomicidad)</span>
+<span class="cm">-- o ninguna (para mantener Consistencia)</span>
+
+<span class="kw">BEGIN</span>;
+
+<span class="kw">UPDATE</span> cuentas <span class="kw">SET</span> saldo = saldo - <span class="nm">1000</span>
+<span class="kw">WHERE</span> id = <span class="nm">1</span> <span class="kw">AND</span> saldo >= <span class="nm">1000</span>;
+
+<span class="cm">-- Si la fila no fue actualizada (saldo insuficiente), hacer rollback</span>
+<span class="kw">DO</span> $$
+<span class="kw">BEGIN</span>
+    <span class="kw">IF NOT FOUND THEN</span>
+        <span class="kw">RAISE EXCEPTION</span> <span class="st">'Saldo insuficiente'</span>;
+    <span class="kw">END IF</span>;
+<span class="kw">END</span>$$;
+
+<span class="kw">UPDATE</span> cuentas <span class="kw">SET</span> saldo = saldo + <span class="nm">1000</span>
+<span class="kw">WHERE</span> id = <span class="nm">2</span>;
+
+<span class="kw">COMMIT</span>;  <span class="cm">-- o ROLLBACK si algo falla</span></code></pre>
+
+      <h3>Write-Ahead Log (WAL)</h3>
+      <p>El WAL es el mecanismo que implementa Atomicidad y Durabilidad. Antes de modificar cualquier página de datos en disco, el motor escribe el cambio en el log. Si el sistema falla, al arrancar, el motor reproduce el WAL para recuperar el estado correcto. PostgreSQL, SQL Server, MySQL InnoDB y casi todos los motores serios usan WAL.</p>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 4. CAP THEOREM -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="cap">
+      <h2><span class="section-num">04</span>Teorema CAP</h2>
+      <div class="topic-divider"></div>
+
+      <p>El <strong>Teorema CAP</strong> (Brewer, 2000) establece que en un sistema distribuido es imposible garantizar simultáneamente las tres propiedades siguientes. Solo se pueden garantizar dos de las tres a la vez.</p>
+
+      <div class="diagram">
+        <div class="diagram-title">El Triángulo CAP</div>
+        <div style="display:flex;justify-content:center;align-items:center;padding:10px">
+          <div style="position:relative;width:280px;height:240px;">
+            <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);text-align:center">
+              <div style="background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.3);border-radius:8px;padding:8px 16px">
+                <div style="color:var(--green);font-weight:700;font-family:'Syne',sans-serif">C — Consistency</div>
+                <div style="font-size:11px;color:var(--t2)">Todos los nodos ven los mismos datos</div>
+              </div>
+            </div>
+            <div style="position:absolute;bottom:0;left:0;text-align:center">
+              <div style="background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.3);border-radius:8px;padding:8px 16px">
+                <div style="color:var(--blue);font-weight:700;font-family:'Syne',sans-serif">A — Availability</div>
+                <div style="font-size:11px;color:var(--t2)">Siempre responde (aunque sea stale)</div>
+              </div>
+            </div>
+            <div style="position:absolute;bottom:0;right:0;text-align:center">
+              <div style="background:rgba(191,90,242,.1);border:1px solid rgba(191,90,242,.3);border-radius:8px;padding:8px 16px">
+                <div style="color:var(--purple);font-weight:700;font-family:'Syne',sans-serif">P — Partition Tolerance</div>
+                <div style="font-size:11px;color:var(--t2)">Funciona ante particiones de red</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <table>
+        <tr><th>Combinación</th><th>Bases de datos</th><th>Trade-off</th></tr>
+        <tr>
+          <td><strong>CP</strong> (Consistency + Partition)</td>
+          <td>MongoDB (modo strict), HBase, ZooKeeper</td>
+          <td>Puede rechazar requests durante una partición de red para mantener consistencia</td>
+        </tr>
+        <tr>
+          <td><strong>AP</strong> (Availability + Partition)</td>
+          <td>Cassandra, CouchDB, DynamoDB (por defecto)</td>
+          <td>Siempre responde pero puede dar datos desactualizados durante particiones</td>
+        </tr>
+        <tr>
+          <td><strong>CA</strong> (Consistency + Availability)</td>
+          <td>PostgreSQL, MySQL, SQL Server (sin distribución)</td>
+          <td>Si hay partición de red, el sistema puede volverse indisponible. Solo realista en sistemas de un nodo</td>
+        </tr>
+      </table>
+
+      <div class="box box-info">
+        <div class="box-title">📌 CAP en la Práctica — PACELC</div>
+        <p>El teorema CAP asume que las particiones de red ocurren. Pero la mayoría del tiempo no hay particiones: entonces el trade-off real es entre <strong>Latencia</strong> y <strong>Consistencia</strong>. El modelo <strong>PACELC</strong> (Daniel Abadi, 2012) extiende CAP: "Si hay Partición (P), elige entre A y C. Else (E), elige entre L(atency) y C(onsistency)".</p>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 5. MVCC -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="mvcc">
+      <h2><span class="section-num">05</span>MVCC — Multi-Version Concurrency Control</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>MVCC</strong> es el mecanismo que permite que lecturas y escrituras no se bloqueen mutuamente. En lugar de bloquear una fila para leerla, el motor mantiene <em>múltiples versiones</em> de cada fila y le muestra a cada transacción la versión apropiada según el momento en que empezó.</p>
+
+      <h3>Cómo Funciona en PostgreSQL</h3>
+      <p>Cada fila en PostgreSQL tiene dos campos ocultos:</p>
+      <ul>
+        <li><code>xmin</code>: el ID de la transacción que creó esta versión de la fila.</li>
+        <li><code>xmax</code>: el ID de la transacción que eliminó o actualizó esta fila (0 si sigue vigente).</li>
+      </ul>
+
+      <div class="diagram">
+        <div class="diagram-title">MVCC — Visibilidad de Versiones</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--t2);">
+          <div style="display:flex;gap:20px;flex-wrap:wrap">
+            <div style="flex:1;min-width:200px">
+              <div style="color:var(--t3);margin-bottom:8px;font-size:11px">HEAP (versiones físicas)</div>
+              <div style="background:var(--bg4);border:1px solid var(--border);border-radius:6px;padding:10px;margin-bottom:6px">
+                <div style="color:var(--green)">xmin=100, xmax=0</div>
+                <div>nombre = "Ana", saldo = 500</div>
+                <div style="font-size:10px;color:var(--acc)">(versión actual)</div>
+              </div>
+              <div style="background:var(--bg4);border:1px solid var(--border);border-radius:6px;padding:10px;opacity:0.5">
+                <div style="color:var(--t3)">xmin=80, xmax=100</div>
+                <div>nombre = "Ana", saldo = 400</div>
+                <div style="font-size:10px;color:var(--t3)">(versión antigua)</div>
+              </div>
+            </div>
+            <div style="flex:1;min-width:200px">
+              <div style="color:var(--t3);margin-bottom:8px;font-size:11px">TRANSACCIONES ACTIVAS</div>
+              <div style="background:rgba(0,230,118,.08);border:1px solid rgba(0,230,118,.3);border-radius:6px;padding:10px;margin-bottom:6px">
+                <div style="color:var(--green)">TXN 105 (nueva)</div>
+                <div>Ve: xmin=100 ✓ (antes de su start)</div>
+                <div>Ve saldo: 500</div>
+              </div>
+              <div style="background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.3);border-radius:6px;padding:10px">
+                <div style="color:var(--blue)">TXN 90 (vieja, en vuelo)</div>
+                <div>Ve: xmin=80 ✓, xmin=100 ✗ (posterior)</div>
+                <div>Ve saldo: 400</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p>Con MVCC, los lectores nunca bloquean a los escritores y viceversa. Cada transacción ve un <strong>snapshot consistente</strong> del momento en que empezó.</p>
+
+      <h3>Vacuuming — El Lado Oscuro de MVCC</h3>
+      <p>El problema: las versiones antiguas de las filas (llamadas <em>dead tuples</em>) no se eliminan inmediatamente — podrían ser necesarias para otras transacciones activas. El proceso <strong>VACUUM</strong> de PostgreSQL las elimina periódicamente. Si VACUUM no se ejecuta con suficiente frecuencia en tablas de alta actividad, el <em>table bloat</em> (hinchazón) degrada el rendimiento.</p>
+
+<pre data-lang="SQL"><code><span class="cm">-- Ver dead tuples y cuando fue el último vacuum</span>
+<span class="kw">SELECT</span>
+    schemaname, tablename,
+    n_dead_tup, n_live_tup,
+    <span class="kw">round</span>(n_dead_tup::numeric / <span class="kw">nullif</span>(n_live_tup + n_dead_tup, <span class="nm">0</span>) * <span class="nm">100</span>, <span class="nm">2</span>) <span class="kw">AS</span> pct_dead,
+    last_vacuum, last_autovacuum, last_analyze
+<span class="kw">FROM</span> pg_stat_user_tables
+<span class="kw">ORDER BY</span> n_dead_tup <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="nm">10</span>;
+
+<span class="cm">-- Ejecutar vacuum manualmente en una tabla problemática</span>
+<span class="kw">VACUUM</span> (<span class="kw">ANALYZE</span>, <span class="kw">VERBOSE</span>) mi_tabla;</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 6. TRANSACCIONES E ISOLATION -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="transactions">
+      <h2><span class="section-num">06</span>Transacciones e Isolation Levels</h2>
+      <div class="topic-divider"></div>
+
+      <p>El nivel de aislamiento (<strong>Isolation Level</strong>) controla qué fenómenos de concurrencia son visibles para una transacción. Hay un trade-off directo: mayor aislamiento = mayor consistencia pero menor concurrencia y rendimiento.</p>
+
+      <h3>Fenómenos de Concurrencia</h3>
+      <table>
+        <tr><th>Fenómeno</th><th>Descripción</th><th>Ejemplo</th></tr>
+        <tr>
+          <td><strong>Dirty Read</strong></td>
+          <td>Leer datos no confirmados de otra transacción</td>
+          <td>TXN A lee saldo=500 que TXN B modificó pero aún no hizo commit. Si B hace rollback, A leyó un dato que nunca existió.</td>
+        </tr>
+        <tr>
+          <td><strong>Non-repeatable Read</strong></td>
+          <td>Dos lecturas de la misma fila dan resultados distintos</td>
+          <td>TXN A lee saldo=500. TXN B hace UPDATE y commit. TXN A vuelve a leer y ve saldo=600.</td>
+        </tr>
+        <tr>
+          <td><strong>Phantom Read</strong></td>
+          <td>Una consulta con WHERE devuelve filas distintas en dos ejecuciones</td>
+          <td>TXN A cuenta 10 pedidos pendientes. TXN B inserta uno y hace commit. TXN A cuenta 11 pedidos.</td>
+        </tr>
+        <tr>
+          <td><strong>Serialization Anomaly</strong></td>
+          <td>El resultado es imposible si las transacciones hubieran corrido en serie</td>
+          <td>Dos TXN leen el mismo valor y cada una escribe basándose en él, produciendo un resultado inconsistente.</td>
+        </tr>
+      </table>
+
+      <h3>Niveles de Aislamiento (SQL Standard)</h3>
+      <table>
+        <tr><th>Nivel</th><th>Dirty Read</th><th>Non-Repeatable</th><th>Phantom</th><th>Serial. Anomaly</th></tr>
+        <tr><td>READ UNCOMMITTED</td><td>Posible</td><td>Posible</td><td>Posible</td><td>Posible</td></tr>
+        <tr><td>READ COMMITTED</td><td>No</td><td>Posible</td><td>Posible</td><td>Posible</td></tr>
+        <tr><td>REPEATABLE READ</td><td>No</td><td>No</td><td>Posible</td><td>Posible</td></tr>
+        <tr><td>SERIALIZABLE</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+      </table>
+
+<pre data-lang="SQL"><code><span class="cm">-- Establecer el nivel de aislamiento</span>
+<span class="kw">BEGIN</span>;
+<span class="kw">SET</span> TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+
+<span class="cm">-- Ejemplo: detectar y prevenir condición de carrera</span>
+<span class="cm">-- Con SERIALIZABLE, PostgreSQL detecta si hubo conflicto</span>
+<span class="cm">-- y hace rollback automático con error "could not serialize access"</span>
+
+<span class="kw">BEGIN</span> ISOLATION LEVEL REPEATABLE READ;
+<span class="kw">SELECT</span> stock <span class="kw">FROM</span> productos <span class="kw">WHERE</span> id = <span class="nm">1</span>;
+<span class="cm">-- ... verificar stock en aplicación ...</span>
+<span class="kw">UPDATE</span> productos <span class="kw">SET</span> stock = stock - <span class="nm">1</span> <span class="kw">WHERE</span> id = <span class="nm">1</span> <span class="kw">AND</span> stock > <span class="nm">0</span>;
+<span class="kw">COMMIT</span>;
+
+<span class="cm">-- Locking explícito: SELECT FOR UPDATE</span>
+<span class="cm">-- Bloquea la fila para que otras transacciones no puedan modificarla</span>
+<span class="kw">BEGIN</span>;
+<span class="kw">SELECT</span> saldo <span class="kw">FROM</span> cuentas <span class="kw">WHERE</span> id = <span class="nm">1</span> <span class="kw">FOR UPDATE</span>;
+<span class="cm">-- La fila queda bloqueada hasta COMMIT o ROLLBACK</span>
+<span class="kw">UPDATE</span> cuentas <span class="kw">SET</span> saldo = saldo - <span class="nm">100</span> <span class="kw">WHERE</span> id = <span class="nm">1</span>;
+<span class="kw">COMMIT</span>;</code></pre>
+
+      <div class="box box-note">
+        <div class="box-title">💡 PostgreSQL no implementa READ UNCOMMITTED</div>
+        <p style="margin:0">PostgreSQL implementa los 4 niveles del estándar SQL, pero READ UNCOMMITTED se comporta igual que READ COMMITTED (nunca permite dirty reads). Gracias a MVCC, PostgreSQL puede dar READ COMMITTED con alto rendimiento sin usar locks de lectura.</p>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 7. ÍNDICES -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="indices">
+      <h2><span class="section-num">07</span>Índices — B-Tree, Hash, GIN, GiST</h2>
+      <div class="topic-divider"></div>
+
+      <p>Un <strong>índice</strong> es una estructura de datos adicional que el motor mantiene en paralelo a la tabla para acelerar las búsquedas. El costo de un índice es espacio adicional en disco y overhead en cada INSERT/UPDATE/DELETE (hay que actualizar el índice).</p>
+
+      <h3>B-Tree (Balanced Tree) — El Índice por Defecto</h3>
+      <p>El B-Tree es la estructura de índice más universal. Mantiene los datos ordenados en un árbol balanceado de manera que cualquier búsqueda, inserción o eliminación toma O(log n) tiempo. Es eficiente para: igualdad (<code>=</code>), rangos (<code>&lt;</code>, <code>&gt;</code>, <code>BETWEEN</code>), y ordenamiento (<code>ORDER BY</code>).</p>
+
+      <div class="diagram">
+        <div class="diagram-title">B-Tree — Estructura (simplificada)</div>
+        <div class="btree">
+          <div class="btree-level">
+            <div class="btree-node">
+              <div class="btree-key">30</div>
+              <div class="btree-key">70</div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-around;margin:0 40px">
+            <div class="btree-line"></div>
+            <div class="btree-line"></div>
+            <div class="btree-line"></div>
+          </div>
+          <div class="btree-level" style="gap:8px">
+            <div class="btree-node">
+              <div class="btree-key">10</div>
+              <div class="btree-key">20</div>
+            </div>
+            <div class="btree-node">
+              <div class="btree-key">40</div>
+              <div class="btree-key">60</div>
+            </div>
+            <div class="btree-node">
+              <div class="btree-key">80</div>
+              <div class="btree-key">90</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--t3);margin-top:12px">Nodo raíz → nodos intermedios → hojas con punteros a las filas de la tabla</div>
+        </div>
+      </div>
+
+      <h3>Tipos de Índices en PostgreSQL</h3>
+      <table>
+        <tr><th>Tipo</th><th>Cuándo usar</th><th>Operadores soportados</th></tr>
+        <tr><td>B-Tree</td><td>Casos generales (default)</td><td>=, &lt;, &gt;, BETWEEN, LIKE 'abc%'</td></tr>
+        <tr><td>Hash</td><td>Solo búsquedas de igualdad exacta</td><td>=</td></tr>
+        <tr><td>GIN (Generalized Inverted Index)</td><td>Arrays, JSONB, Full-Text Search</td><td>@&gt;, &lt;@, @@, ANY</td></tr>
+        <tr><td>GiST (Generalized Search Tree)</td><td>Geometría, rangos, texto fuzzy</td><td>&amp;&amp;, @&gt;, &lt;&lt;, |&gt;&gt;</td></tr>
+        <tr><td>BRIN (Block Range Index)</td><td>Tablas muy grandes con datos ordenados naturalmente</td><td>=, &lt;, &gt;</td></tr>
+        <tr><td>SP-GiST</td><td>Datos no balanceados (quadtrees, tries)</td><td>Geométricos, rangos</td></tr>
+      </table>
+
+<pre data-lang="SQL"><code><span class="cm">-- Índice B-Tree simple</span>
+<span class="kw">CREATE INDEX</span> idx_pedidos_cliente <span class="kw">ON</span> pedidos(cliente_id);
+
+<span class="cm">-- Índice compuesto: columnas más selectivas primero</span>
+<span class="kw">CREATE INDEX</span> idx_pedidos_estado_fecha <span class="kw">ON</span> pedidos(estado, fecha_creacion DESC);
+
+<span class="cm">-- Índice parcial: solo indexar filas relevantes</span>
+<span class="cm">-- Mucho más pequeño si solo el 10% de pedidos está pendiente</span>
+<span class="kw">CREATE INDEX</span> idx_pedidos_pendientes <span class="kw">ON</span> pedidos(fecha_creacion)
+<span class="kw">WHERE</span> estado = <span class="st">'pendiente'</span>;
+
+<span class="cm">-- Índice de expresión (funcional)</span>
+<span class="kw">CREATE INDEX</span> idx_email_lower <span class="kw">ON</span> usuarios(LOWER(email));
+<span class="cm">-- Permite: WHERE LOWER(email) = 'user@ejemplo.com'</span>
+
+<span class="cm">-- Índice GIN para JSONB</span>
+<span class="kw">CREATE INDEX</span> idx_metadata_gin <span class="kw">ON</span> pedidos <span class="kw">USING</span> GIN(metadata);
+<span class="cm">-- Permite: WHERE metadata @> '{"tipo": "urgente"}'</span>
+
+<span class="cm">-- Índice UNIQUE: garantiza unicidad</span>
+<span class="kw">CREATE UNIQUE INDEX</span> idx_email_unique <span class="kw">ON</span> usuarios(email);
+
+<span class="cm">-- Ver tamaño de índices</span>
+<span class="kw">SELECT</span>
+    indexname,
+    pg_size_pretty(pg_relation_size(indexname::regclass)) <span class="kw">AS</span> tamaño
+<span class="kw">FROM</span> pg_indexes
+<span class="kw">WHERE</span> tablename = <span class="st">'pedidos'</span>
+<span class="kw">ORDER BY</span> pg_relation_size(indexname::regclass) <span class="kw">DESC</span>;</code></pre>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Cuándo los índices NO ayudan</div>
+        <ul style="margin:0">
+          <li>Tablas muy pequeñas (el scan completo es más rápido que el índice).</li>
+          <li>Columnas con poca cardinalidad (pocos valores distintos, ej: boolean, género). El planner puede preferir un seq scan.</li>
+          <li><code>WHERE LOWER(email) = ?</code> si el índice es sobre <code>email</code> (sin la expresión). El índice no se usa.</li>
+          <li>Demasiados índices en tablas con muchos writes: cada INSERT/UPDATE/DELETE actualiza todos los índices.</li>
+          <li>Índices sobre columnas que no aparecen en WHERE, JOIN, o ORDER BY.</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 8. QUERY PLANNER -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="query-planner">
+      <h2><span class="section-num">08</span>Query Planner y EXPLAIN</h2>
+      <div class="topic-divider"></div>
+
+      <p>El <strong>Query Planner</strong> (también llamado Query Optimizer) es uno de los componentes más sofisticados de una base de datos. Recibe una consulta SQL y determina el <em>plan de ejecución</em> más eficiente entre múltiples posibilidades equivalentes.</p>
+
+      <h3>Proceso del Query Planner</h3>
+      <ol>
+        <li><strong>Parsing</strong>: tokenizar y construir el árbol de la query.</li>
+        <li><strong>Rewriting</strong>: aplicar reglas de reescritura (expandir vistas, simplificar expresiones).</li>
+        <li><strong>Planning</strong>: generar múltiples planes de ejecución posibles, estimar sus costos y elegir el más barato.</li>
+        <li><strong>Executing</strong>: ejecutar el plan elegido.</li>
+      </ol>
+
+      <p>El planner estima costos basándose en <strong>estadísticas</strong> que mantiene sobre cada tabla: número de filas, distribución de valores, histogramas. Estas estadísticas se actualizan con <code>ANALYZE</code>. Si están desactualizadas, el planner puede elegir malos planes.</p>
+
+<pre data-lang="SQL"><code><span class="cm">-- EXPLAIN muestra el plan sin ejecutar</span>
+<span class="kw">EXPLAIN</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> pedidos <span class="kw">WHERE</span> cliente_id = <span class="nm">42</span>;
+
+<span class="cm">-- Resultado típico:</span>
+<span class="cm">-- Index Scan using idx_pedidos_cliente on pedidos</span>
+<span class="cm">--   (cost=0.43..8.45 rows=3 width=120)</span>
+<span class="cm">--   Index Cond: (cliente_id = 42)</span>
+
+<span class="cm">-- EXPLAIN ANALYZE: ejecuta y muestra tiempos reales</span>
+<span class="kw">EXPLAIN</span> (<span class="kw">ANALYZE</span>, BUFFERS, FORMAT JSON)
+<span class="kw">SELECT</span>
+    p.id, p.estado, c.nombre AS cliente
+<span class="kw">FROM</span> pedidos p
+<span class="kw">JOIN</span> clientes c <span class="kw">ON</span> c.id = p.cliente_id
+<span class="kw">WHERE</span> p.estado = <span class="st">'pendiente'</span>
+<span class="kw">ORDER BY</span> p.fecha_creacion
+<span class="kw">LIMIT</span> <span class="nm">20</span>;</code></pre>
+
+      <h3>Cómo Leer un Plan de Ejecución</h3>
+      <p>El plan se lee de <strong>adentro hacia afuera, de abajo hacia arriba</strong>. Los nodos internos producen filas que los nodos externos consumen.</p>
+
+      <table>
+        <tr><th>Nodo</th><th>Descripción</th><th>Cuándo aparece</th></tr>
+        <tr><td>Seq Scan</td><td>Escaneo secuencial de toda la tabla</td><td>Tabla pequeña, poca selectividad del WHERE</td></tr>
+        <tr><td>Index Scan</td><td>Usa el índice para localizar filas, luego va al heap</td><td>Alta selectividad, ORDER BY sobre índice</td></tr>
+        <tr><td>Index Only Scan</td><td>Todo lo necesario está en el índice (no va al heap)</td><td>Columnas proyectadas están en el índice</td></tr>
+        <tr><td>Bitmap Heap Scan</td><td>Primero construye un bitmap de páginas, luego lee el heap en orden</td><td>Condiciones múltiples, baja-media selectividad</td></tr>
+        <tr><td>Nested Loop</td><td>Para cada fila del outer, busca en el inner (eficiente si el inner es pequeño)</td><td>Joins con índice disponible en la tabla interna</td></tr>
+        <tr><td>Hash Join</td><td>Construye un hash de la tabla más pequeña, prueba cada fila del outer</td><td>Joins sin índice, tablas medianas</td></tr>
+        <tr><td>Merge Join</td><td>Ordena ambas tablas y hace merge (como merge sort)</td><td>Ambas tablas ya están ordenadas por la clave de join</td></tr>
+        <tr><td>Sort</td><td>Ordenamiento explícito</td><td>ORDER BY sin índice adecuado</td></tr>
+        <tr><td>Aggregate</td><td>GROUP BY, COUNT, SUM...</td><td>Queries de agregación</td></tr>
+      </table>
+
+<pre data-lang="SQL"><code><span class="cm">-- Forzar al planner a usar un índice (solo para debugging)</span>
+<span class="kw">SET</span> enable_seqscan = <span class="kw">off</span>;
+<span class="kw">EXPLAIN SELECT</span> * <span class="kw">FROM</span> mi_tabla <span class="kw">WHERE</span> columna = <span class="nm">42</span>;
+<span class="kw">SET</span> enable_seqscan = <span class="kw">on</span>;
+
+<span class="cm">-- Actualizar estadísticas</span>
+<span class="kw">ANALYZE</span> pedidos;
+
+<span class="cm">-- Ver estadísticas de columnas</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> pg_stats
+<span class="kw">WHERE</span> tablename = <span class="st">'pedidos'</span> <span class="kw">AND</span> attname = <span class="st">'estado'</span>;</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 9. OPTIMIZACIÓN SQL -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="optimizacion-sql">
+      <h2><span class="section-num">09</span>Optimización de Queries</h2>
+      <div class="topic-divider"></div>
+
+<pre data-lang="SQL"><code><span class="cm">-- ❌ PROBLEMA: N+1 en SQL puro</span>
+<span class="cm">-- Un SELECT por cada pedido para obtener sus líneas</span>
+<span class="cm">-- En aplicación: loop sobre pedidos → SELECT lineas WHERE pedido_id = ?</span>
+
+<span class="cm">-- ✅ SOLUCIÓN: JOIN o CTE</span>
+<span class="kw">SELECT</span>
+    p.id,
+    p.estado,
+    <span class="kw">json_agg</span>(<span class="kw">json_build_object</span>(
+        <span class="st">'producto_id'</span>, l.producto_id,
+        <span class="st">'cantidad'</span>, l.cantidad
+    )) <span class="kw">AS</span> lineas
+<span class="kw">FROM</span> pedidos p
+<span class="kw">JOIN</span> lineas_pedido l <span class="kw">ON</span> l.pedido_id = p.id
+<span class="kw">WHERE</span> p.cliente_id = <span class="nm">42</span>
+<span class="kw">GROUP BY</span> p.id, p.estado;
+
+<span class="cm">-- CTEs para queries legibles</span>
+<span class="kw">WITH</span> pedidos_recientes <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> id, cliente_id, total
+    <span class="kw">FROM</span> pedidos
+    <span class="kw">WHERE</span> fecha_creacion >= <span class="kw">NOW</span>() - <span class="kw">INTERVAL</span> <span class="st">'30 days'</span>
+),
+top_clientes <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> cliente_id, <span class="kw">SUM</span>(total) <span class="kw">AS</span> total_mes
+    <span class="kw">FROM</span> pedidos_recientes
+    <span class="kw">GROUP BY</span> cliente_id
+    <span class="kw">HAVING SUM</span>(total) > <span class="nm">10000</span>
+)
+<span class="kw">SELECT</span> c.nombre, tc.total_mes
+<span class="kw">FROM</span> top_clientes tc
+<span class="kw">JOIN</span> clientes c <span class="kw">ON</span> c.id = tc.cliente_id
+<span class="kw">ORDER BY</span> tc.total_mes <span class="kw">DESC</span>;
+
+<span class="cm">-- Window Functions: agregados sin GROUP BY</span>
+<span class="kw">SELECT</span>
+    nombre,
+    departamento,
+    salario,
+    <span class="kw">AVG</span>(salario) <span class="kw">OVER</span> (<span class="kw">PARTITION BY</span> departamento) <span class="kw">AS</span> salario_promedio_depto,
+    <span class="kw">RANK</span>() <span class="kw">OVER</span> (<span class="kw">PARTITION BY</span> departamento <span class="kw">ORDER BY</span> salario <span class="kw">DESC</span>) <span class="kw">AS</span> ranking,
+    <span class="kw">LAG</span>(salario) <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> fecha_contratacion) <span class="kw">AS</span> salario_anterior
+<span class="kw">FROM</span> empleados;
+
+<span class="cm">-- UPSERT: insert o update atómico</span>
+<span class="kw">INSERT INTO</span> productos (id, nombre, stock)
+<span class="kw">VALUES</span> (<span class="nm">1</span>, <span class="st">'Widget'</span>, <span class="nm">100</span>)
+<span class="kw">ON CONFLICT</span> (id) <span class="kw">DO UPDATE</span>
+    <span class="kw">SET</span> stock = EXCLUDED.stock,
+        nombre = EXCLUDED.nombre;
+
+<span class="cm">-- Paginación eficiente: keyset en lugar de OFFSET</span>
+<span class="cm">-- ❌ OFFSET escala mal: escanea y descarta las primeras N filas</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> pedidos <span class="kw">ORDER BY</span> id <span class="kw">LIMIT</span> <span class="nm">20</span> <span class="kw">OFFSET</span> <span class="nm">10000</span>;
+
+<span class="cm">-- ✅ Keyset pagination: usa el último id de la página anterior</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> pedidos
+<span class="kw">WHERE</span> id > <span class="nm">10020</span>  <span class="cm">-- último id de la página anterior</span>
+<span class="kw">ORDER BY</span> id
+<span class="kw">LIMIT</span> <span class="nm">20</span>;</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 10. POSTGRESQL -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="postgresql">
+      <h2><span class="section-num">10</span>PostgreSQL en Profundidad</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>PostgreSQL</strong> es el sistema de base de datos relacional open source más avanzado del mundo. Es completamente ACID, soporta SQL estándar, extensiones, tipos de datos personalizados, y ha incorporado características NoSQL (JSONB, arrays, full-text search) sin sacrificar la consistencia relacional.</p>
+
+      <h3>Tipos de Datos Únicos de PostgreSQL</h3>
+<pre data-lang="SQL"><code><span class="cm">-- JSONB: JSON binario con indexación</span>
+<span class="kw">CREATE TABLE</span> eventos (
+    id <span class="kw">SERIAL</span> <span class="kw">PRIMARY KEY</span>,
+    tipo <span class="kw">VARCHAR</span>(<span class="nm">50</span>),
+    payload <span class="kw">JSONB</span>,          <span class="cm">-- binario, indexable con GIN</span>
+    creado_en <span class="kw">TIMESTAMPTZ</span>  <span class="cm">-- timestamp con timezone</span>
+);
+
+<span class="kw">INSERT INTO</span> eventos (tipo, payload) <span class="kw">VALUES</span>
+(<span class="st">'pedido_creado'</span>, <span class="st">'{"pedido_id": 1, "cliente": "Ana", "total": 99.99, "items": [1,2,3]}'</span>);
+
+<span class="cm">-- Consultar JSONB</span>
+<span class="kw">SELECT</span>
+    payload-><span class="st">'cliente'</span> <span class="kw">AS</span> cliente,      <span class="cm">-- retorna JSON</span>
+    payload->><span class="st">'cliente'</span> <span class="kw">AS</span> cliente_str,  <span class="cm">-- retorna TEXT</span>
+    payload-><span class="st">'items'</span>->><span class="nm">0</span> <span class="kw">AS</span> primer_item <span class="cm">-- acceso anidado</span>
+<span class="kw">FROM</span> eventos
+<span class="kw">WHERE</span> payload @> <span class="st">'{"tipo_extra": "urgente"}'</span>     <span class="cm">-- contiene</span>
+   <span class="kw">OR</span> payload ? <span class="st">'descuento'</span>                       <span class="cm">-- tiene la clave</span>
+   <span class="kw">OR</span> (payload->><span class="st">'total'</span>)::<span class="kw">numeric</span> > <span class="nm">50</span>;
+
+<span class="cm">-- Arrays nativos</span>
+<span class="kw">CREATE TABLE</span> articulos (
+    id <span class="kw">SERIAL</span> <span class="kw">PRIMARY KEY</span>,
+    tags <span class="kw">TEXT</span>[],
+    puntuaciones <span class="kw">INTEGER</span>[]
+);
+
+<span class="kw">INSERT INTO</span> articulos (tags, puntuaciones) <span class="kw">VALUES</span>
+(<span class="st">'{postgresql, bases-datos, sql}'</span>, <span class="st">'{5,4,5,3}'</span>);
+
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> articulos <span class="kw">WHERE</span> <span class="st">'postgresql'</span> = <span class="kw">ANY</span>(tags);
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> articulos <span class="kw">WHERE</span> tags @> <span class="st">'{sql, postgresql}'</span>;
+
+<span class="cm">-- Rangos</span>
+<span class="kw">CREATE TABLE</span> reservas (
+    id <span class="kw">SERIAL</span> <span class="kw">PRIMARY KEY</span>,
+    habitacion_id <span class="kw">INT</span>,
+    periodo <span class="kw">DATERANGE</span>,
+    <span class="kw">EXCLUDE USING</span> GIST (habitacion_id <span class="kw">WITH</span> =, periodo <span class="kw">WITH</span> &&) <span class="cm">-- no se solapan</span>
+);
+
+<span class="cm">-- Full Text Search</span>
+<span class="kw">CREATE INDEX</span> idx_articulos_fts <span class="kw">ON</span> articulos
+<span class="kw">USING</span> GIN(<span class="kw">to_tsvector</span>(<span class="st">'spanish'</span>, titulo || <span class="st">' '</span> || contenido));
+
+<span class="kw">SELECT</span> titulo, <span class="kw">ts_rank</span>(<span class="kw">to_tsvector</span>(<span class="st">'spanish'</span>, contenido), consulta) <span class="kw">AS</span> relevancia
+<span class="kw">FROM</span> articulos, <span class="kw">to_tsquery</span>(<span class="st">'spanish'</span>, <span class="st">'postgresql & índice'</span>) consulta
+<span class="kw">WHERE</span> <span class="kw">to_tsvector</span>(<span class="st">'spanish'</span>, contenido) @@ consulta
+<span class="kw">ORDER BY</span> relevancia <span class="kw">DESC</span>;</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 11. POSTGRESQL AVANZADO -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="pg-avanzado">
+      <h2><span class="section-num">11</span>Características Avanzadas de PostgreSQL</h2>
+      <div class="topic-divider"></div>
+
+      <h3>Vistas Materializadas</h3>
+<pre data-lang="SQL"><code><span class="cm">-- Vista materializada: resultado almacenado en disco</span>
+<span class="kw">CREATE MATERIALIZED VIEW</span> resumen_ventas_mensuales <span class="kw">AS</span>
+<span class="kw">SELECT</span>
+    DATE_TRUNC(<span class="st">'month'</span>, fecha_creacion) <span class="kw">AS</span> mes,
+    <span class="kw">COUNT</span>(*) <span class="kw">AS</span> total_pedidos,
+    <span class="kw">SUM</span>(total) <span class="kw">AS</span> ingresos,
+    <span class="kw">AVG</span>(total) <span class="kw">AS</span> ticket_promedio
+<span class="kw">FROM</span> pedidos
+<span class="kw">WHERE</span> estado = <span class="st">'completado'</span>
+<span class="kw">GROUP BY</span> <span class="nm">1</span>
+<span class="kw">ORDER BY</span> <span class="nm">1</span>;
+
+<span class="kw">CREATE UNIQUE INDEX ON</span> resumen_ventas_mensuales(mes);
+
+<span class="cm">-- Refrescar (con o sin bloqueo)</span>
+<span class="kw">REFRESH MATERIALIZED VIEW CONCURRENTLY</span> resumen_ventas_mensuales;</code></pre>
+
+      <h3>Particionado de Tablas</h3>
+<pre data-lang="SQL"><code><span class="cm">-- Tabla particionada por rango (muy útil para tablas de eventos/logs)</span>
+<span class="kw">CREATE TABLE</span> eventos (
+    id <span class="kw">BIGSERIAL</span>,
+    tipo <span class="kw">TEXT</span>,
+    payload <span class="kw">JSONB</span>,
+    creado_en <span class="kw">TIMESTAMPTZ</span> <span class="kw">NOT NULL</span>
+) <span class="kw">PARTITION BY RANGE</span> (creado_en);
+
+<span class="cm">-- Crear particiones por mes</span>
+<span class="kw">CREATE TABLE</span> eventos_2024_01 <span class="kw">PARTITION OF</span> eventos
+    <span class="kw">FOR VALUES FROM</span> (<span class="st">'2024-01-01'</span>) <span class="kw">TO</span> (<span class="st">'2024-02-01'</span>);
+
+<span class="kw">CREATE TABLE</span> eventos_2024_02 <span class="kw">PARTITION OF</span> eventos
+    <span class="kw">FOR VALUES FROM</span> (<span class="st">'2024-02-01'</span>) <span class="kw">TO</span> (<span class="st">'2024-03-01'</span>);
+
+<span class="cm">-- PostgreSQL elige la partición automáticamente en INSERT y WHERE</span>
+<span class="cm">-- Eliminar datos viejos es O(1): DROP TABLE eventos_2023_01</span></code></pre>
+
+      <h3>Funciones y Procedimientos</h3>
+<pre data-lang="SQL"><code><span class="cm">-- Función PL/pgSQL</span>
+<span class="kw">CREATE OR REPLACE FUNCTION</span> calcular_descuento(
+    p_total <span class="kw">NUMERIC</span>,
+    p_cliente_id <span class="kw">INT</span>
+) <span class="kw">RETURNS NUMERIC</span>
+<span class="kw">LANGUAGE plpgsql</span>
+<span class="kw">AS</span> $$
+<span class="kw">DECLARE</span>
+    v_es_premium <span class="kw">BOOLEAN</span>;
+    v_descuento <span class="kw">NUMERIC</span>;
+<span class="kw">BEGIN</span>
+    <span class="kw">SELECT</span> es_premium <span class="kw">INTO</span> v_es_premium
+    <span class="kw">FROM</span> clientes <span class="kw">WHERE</span> id = p_cliente_id;
+
+    <span class="kw">v_descuento := CASE</span>
+        <span class="kw">WHEN</span> v_es_premium <span class="kw">AND</span> p_total > <span class="nm">1000</span> <span class="kw">THEN</span> <span class="nm">0.15</span>
+        <span class="kw">WHEN</span> v_es_premium <span class="kw">THEN</span> <span class="nm">0.10</span>
+        <span class="kw">WHEN</span> p_total > <span class="nm">500</span> <span class="kw">THEN</span> <span class="nm">0.05</span>
+        <span class="kw">ELSE</span> <span class="nm">0</span>
+    <span class="kw">END</span>;
+
+    <span class="kw">RETURN</span> p_total * (<span class="nm">1</span> - v_descuento);
+<span class="kw">END</span>;
+$$;
+
+<span class="cm">-- Trigger para auditoría automática</span>
+<span class="kw">CREATE OR REPLACE FUNCTION</span> auditoria_trigger()
+<span class="kw">RETURNS TRIGGER LANGUAGE plpgsql AS</span> $$
+<span class="kw">BEGIN</span>
+    <span class="kw">INSERT INTO</span> auditoria_log (tabla, operacion, datos_antes, datos_despues, usuario, ts)
+    <span class="kw">VALUES</span> (TG_TABLE_NAME, TG_OP, row_to_json(OLD), row_to_json(NEW),
+            current_user, now());
+    <span class="kw">RETURN NEW</span>;
+<span class="kw">END</span>;
+$$;
+
+<span class="kw">CREATE TRIGGER</span> tr_pedidos_auditoria
+    <span class="kw">AFTER UPDATE OR DELETE ON</span> pedidos
+    <span class="kw">FOR EACH ROW EXECUTE FUNCTION</span> auditoria_trigger();</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 12. ADMINISTRACIÓN PG -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="pg-admin">
+      <h2><span class="section-num">12</span>Administración de PostgreSQL</h2>
+      <div class="topic-divider"></div>
+
+<pre data-lang="SQL"><code><span class="cm">-- Conexiones activas y queries en ejecución</span>
+<span class="kw">SELECT</span>
+    pid, usename, application_name, state,
+    <span class="kw">now</span>() - pg_stat_activity.query_start <span class="kw">AS</span> duracion,
+    query
+<span class="kw">FROM</span> pg_stat_activity
+<span class="kw">WHERE</span> state != <span class="st">'idle'</span>
+<span class="kw">ORDER BY</span> duracion <span class="kw">DESC</span>;
+
+<span class="cm">-- Queries más lentas (requiere pg_stat_statements)</span>
+<span class="kw">SELECT</span>
+    round(total_exec_time::numeric, <span class="nm">2</span>) <span class="kw">AS</span> total_ms,
+    calls,
+    round(mean_exec_time::numeric, <span class="nm">2</span>) <span class="kw">AS</span> mean_ms,
+    round(stddev_exec_time::numeric, <span class="nm">2</span>) <span class="kw">AS</span> stddev_ms,
+    query
+<span class="kw">FROM</span> pg_stat_statements
+<span class="kw">ORDER BY</span> mean_exec_time <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="nm">10</span>;
+
+<span class="cm">-- Locks y bloqueos</span>
+<span class="kw">SELECT</span>
+    l.pid, l.locktype, l.relation::regclass, l.mode, l.granted,
+    a.query
+<span class="kw">FROM</span> pg_locks l
+<span class="kw">JOIN</span> pg_stat_activity a <span class="kw">ON</span> a.pid = l.pid
+<span class="kw">WHERE NOT</span> l.granted;
+
+<span class="cm">-- Terminar una query bloqueada</span>
+<span class="kw">SELECT</span> pg_cancel_backend(<span class="nm">12345</span>);  <span class="cm">-- cancelar amablemente</span>
+<span class="kw">SELECT</span> pg_terminate_backend(<span class="nm">12345</span>); <span class="cm">-- terminar la conexión</span>
+
+<span class="cm">-- Configuración crítica (postgresql.conf)</span>
+<span class="cm">-- shared_buffers = 25% de la RAM (caché de páginas)</span>
+<span class="cm">-- work_mem = RAM por operación de sort/hash (cuidado: por conexión)</span>
+<span class="cm">-- max_connections = típicamente 100-200 (usar PgBouncer para más)</span>
+<span class="cm">-- checkpoint_completion_target = 0.9</span>
+<span class="cm">-- wal_buffers = 64MB</span>
+<span class="cm">-- effective_cache_size = 75% de la RAM</span>
+
+<span class="cm">-- Tamaños de tablas e índices</span>
+<span class="kw">SELECT</span>
+    tablename,
+    pg_size_pretty(pg_total_relation_size(tablename::regclass)) <span class="kw">AS</span> total,
+    pg_size_pretty(pg_relation_size(tablename::regclass)) <span class="kw">AS</span> tabla,
+    pg_size_pretty(pg_indexes_size(tablename::regclass)) <span class="kw">AS</span> indices
+<span class="kw">FROM</span> pg_tables
+<span class="kw">WHERE</span> schemaname = <span class="st">'public'</span>
+<span class="kw">ORDER BY</span> pg_total_relation_size(tablename::regclass) <span class="kw">DESC</span>;</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 13. SQL SERVER -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="sqlserver">
+      <h2><span class="section-num">13</span>SQL Server</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>Microsoft SQL Server</strong> es el motor de base de datos relacional de Microsoft, ampliamente usado en entornos empresariales Windows/.NET. Ofrece integración profunda con Azure, herramientas de BI (SSRS, SSIS, SSAS), y características avanzadas de alta disponibilidad.</p>
+
+      <h3>Características Específicas de SQL Server</h3>
+<pre data-lang="SQL"><code><span class="cm">-- T-SQL: extensión propietaria de SQL</span>
+<span class="cm">-- Variables, control de flujo, manejo de errores</span>
+<span class="kw">BEGIN TRY</span>
+    <span class="kw">BEGIN TRANSACTION</span>;
+
+    <span class="kw">DECLARE</span> @saldo <span class="kw">DECIMAL</span>(<span class="nm">10</span>,<span class="nm">2</span>);
+
+    <span class="kw">SELECT</span> @saldo = saldo <span class="kw">FROM</span> cuentas <span class="kw">WHERE</span> id = <span class="nm">1</span>;
+
+    <span class="kw">IF</span> @saldo < <span class="nm">100</span>
+        <span class="kw">THROW</span> <span class="nm">50001</span>, <span class="st">'Saldo insuficiente'</span>, <span class="nm">1</span>;
+
+    <span class="kw">UPDATE</span> cuentas <span class="kw">SET</span> saldo -= <span class="nm">100</span> <span class="kw">WHERE</span> id = <span class="nm">1</span>;
+    <span class="kw">UPDATE</span> cuentas <span class="kw">SET</span> saldo += <span class="nm">100</span> <span class="kw">WHERE</span> id = <span class="nm">2</span>;
+
+    <span class="kw">COMMIT TRANSACTION</span>;
+<span class="kw">END TRY</span>
+<span class="kw">BEGIN CATCH</span>
+    <span class="kw">ROLLBACK TRANSACTION</span>;
+    <span class="kw">THROW</span>;
+<span class="kw">END CATCH</span>;
+
+<span class="cm">-- MERGE (UPSERT)</span>
+<span class="kw">MERGE</span> INTO productos <span class="kw">AS</span> target
+<span class="kw">USING</span> (SELECT id, nombre, precio FROM staging_productos) <span class="kw">AS</span> source
+<span class="kw">ON</span> target.id = source.id
+<span class="kw">WHEN MATCHED THEN</span>
+    <span class="kw">UPDATE SET</span> target.nombre = source.nombre, target.precio = source.precio
+<span class="kw">WHEN NOT MATCHED THEN</span>
+    <span class="kw">INSERT</span> (id, nombre, precio) <span class="kw">VALUES</span> (source.id, source.nombre, source.precio);
+
+<span class="cm">-- Tablas temporales y variables de tabla</span>
+<span class="kw">SELECT</span> * <span class="kw">INTO</span> #temp_pedidos <span class="kw">FROM</span> pedidos <span class="kw">WHERE</span> estado = <span class="st">'pendiente'</span>;
+<span class="kw">DECLARE</span> @tabla <span class="kw">TABLE</span> (id <span class="kw">INT</span>, valor <span class="kw">DECIMAL</span>);
+
+<span class="cm">-- Always On Availability Groups: HA nativa</span>
+<span class="cm">-- Read replicas: descargar lecturas al secondary</span>
+<span class="cm">-- Columnstore Index: para queries analíticos OLAP</span>
+<span class="kw">CREATE CLUSTERED COLUMNSTORE INDEX</span> cci_ventas <span class="kw">ON</span> ventas;</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 14. MYSQL -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="mysql">
+      <h2><span class="section-num">14</span>MySQL / MariaDB</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>MySQL</strong> es el motor de base de datos open source más popular del mundo (especialmente en aplicaciones web). <strong>MariaDB</strong> es un fork completamente compatible creado por el fundador original de MySQL tras la adquisición de Sun/MySQL por Oracle.</p>
+
+      <h3>InnoDB — El Motor de Almacenamiento Principal</h3>
+      <p>MySQL soporta múltiples storage engines. <strong>InnoDB</strong> es el default desde MySQL 5.5 y el único que soporta ACID y foreign keys. Usa <em>clustered index</em>: la tabla se almacena físicamente ordenada por la clave primaria dentro del índice B-Tree.</p>
+
+<pre data-lang="SQL"><code><span class="cm">-- MySQL específico</span>
+<span class="cm">-- AUTO_INCREMENT vs PostgreSQL SERIAL/GENERATED</span>
+<span class="kw">CREATE TABLE</span> pedidos (
+    id <span class="kw">INT UNSIGNED</span> <span class="kw">NOT NULL AUTO_INCREMENT</span>,
+    cliente_id <span class="kw">INT UNSIGNED</span> <span class="kw">NOT NULL</span>,
+    total <span class="kw">DECIMAL</span>(<span class="nm">10</span>,<span class="nm">2</span>),
+    estado <span class="kw">ENUM</span>(<span class="st">'pendiente'</span>,<span class="st">'confirmado'</span>,<span class="st">'cancelado'</span>), <span class="cm">-- tipo ENUM nativo</span>
+    <span class="kw">PRIMARY KEY</span> (id),
+    <span class="kw">INDEX</span> idx_cliente (cliente_id),
+    <span class="kw">FOREIGN KEY</span> (cliente_id) <span class="kw">REFERENCES</span> clientes(id)
+        <span class="kw">ON DELETE RESTRICT ON UPDATE CASCADE</span>
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+<span class="cm">-- JSON nativo (MySQL 5.7+)</span>
+<span class="kw">SELECT</span> JSON_EXTRACT(metadata, <span class="st">'$.tipo'</span>) <span class="kw">FROM</span> pedidos;
+<span class="cm">-- o con operador:</span>
+<span class="kw">SELECT</span> metadata-><span class="st">'$.tipo'</span> <span class="kw">FROM</span> pedidos;
+
+<span class="cm">-- Ver slow queries</span>
+<span class="kw">SET</span> GLOBAL slow_query_log = <span class="st">'ON'</span>;
+<span class="kw">SET</span> GLOBAL long_query_time = <span class="nm">1</span>;  <span class="cm">-- queries de más de 1 segundo</span>
+
+<span class="cm">-- EXPLAIN en MySQL</span>
+<span class="kw">EXPLAIN FORMAT=JSON SELECT</span> * <span class="kw">FROM</span> pedidos <span class="kw">WHERE</span> cliente_id = <span class="nm">1</span>;</code></pre>
+
+      <h3>MySQL vs PostgreSQL — Diferencias Clave</h3>
+      <table>
+        <tr><th></th><th>MySQL/MariaDB</th><th>PostgreSQL</th></tr>
+        <tr><td>JSON</td><td>JSON funcional, menos potente</td><td>JSONB con indexación GIN completa</td></tr>
+        <tr><td>Full Text Search</td><td>Básico (MATCH AGAINST)</td><td>Avanzado (tsvector, ranking, diccionarios)</td></tr>
+        <tr><td>Window Functions</td><td>Disponibles (MySQL 8+)</td><td>Más completas y eficientes</td></tr>
+        <tr><td>Extensiones</td><td>No hay sistema de extensiones</td><td>PostGIS, TimescaleDB, pgvector, etc.</td></tr>
+        <tr><td>Tipos de dato</td><td>Básicos + JSON, ENUM</td><td>Arrays, rangos, hstore, tipos personalizados</td></tr>
+        <tr><td>Replicación</td><td>Binlog, GTID, Group Replication</td><td>WAL streaming, logical replication</td></tr>
+        <tr><td>Adoption</td><td>LAMP, apps web legacy</td><td>Estándar actual para nuevos proyectos</td></tr>
+      </table>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 15. MONGODB -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="mongodb">
+      <h2><span class="section-num">15</span>MongoDB</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>MongoDB</strong> es la base de datos de documentos más popular. Almacena datos en documentos BSON (Binary JSON), que son estructuras flexibles sin esquema fijo. No hay tablas ni filas: hay <em>colecciones</em> y <em>documentos</em>.</p>
+
+      <h3>Cuándo Usar MongoDB</h3>
+      <ul>
+        <li>Datos con esquema variable o en evolución constante.</li>
+        <li>Documentos que se acceden y modifican juntos (alta cohesión del documento).</li>
+        <li>Jerarquías de datos naturalmente anidadas (sin joins necesarios).</li>
+        <li>Write-heavy workloads donde la flexibilidad importa más que las garantías transaccionales.</li>
+        <li>Catálogos de productos con atributos muy diferentes entre categorías.</li>
+      </ul>
+
+<pre data-lang="javascript"><code><span class="cm">// MongoDB — Operaciones básicas</span>
+<span class="kw">const</span> db = client.<span class="fn">db</span>(<span class="st">"tienda"</span>);
+<span class="kw">const</span> pedidos = db.<span class="fn">collection</span>(<span class="st">"pedidos"</span>);
+
+<span class="cm">// Insert</span>
+<span class="kw">await</span> pedidos.<span class="fn">insertOne</span>({
+    clienteId: <span class="st">"user123"</span>,
+    estado: <span class="st">"pendiente"</span>,
+    lineas: [
+        { productoId: <span class="st">"p1"</span>, nombre: <span class="st">"Widget"</span>, cantidad: <span class="nm">2</span>, precio: <span class="nm">9.99</span> },
+        { productoId: <span class="st">"p2"</span>, nombre: <span class="st">"Gadget"</span>, cantidad: <span class="nm">1</span>, precio: <span class="nm">49.99</span> }
+    ],
+    direccion: { calle: <span class="st">"Av. Principal 123"</span>, ciudad: <span class="st">"Madrid"</span> },
+    creadoEn: <span class="kw">new</span> <span class="ty">Date</span>()
+});
+
+<span class="cm">// Query</span>
+<span class="kw">const</span> resultado = <span class="kw">await</span> pedidos.<span class="fn">find</span>({
+    estado: <span class="st">"pendiente"</span>,
+    <span class="st">"direccion.ciudad"</span>: <span class="st">"Madrid"</span>,
+    <span class="st">"lineas.precio"</span>: { $gt: <span class="nm">20</span> }
+}).<span class="fn">sort</span>({ creadoEn: -<span class="nm">1</span> }).<span class="fn">limit</span>(<span class="nm">10</span>).<span class="fn">toArray</span>();
+
+<span class="cm">// Update con operadores</span>
+<span class="kw">await</span> pedidos.<span class="fn">updateOne</span>(
+    { _id: pedidoId },
+    {
+        $set: { estado: <span class="st">"confirmado"</span> },
+        $push: { historial: { estado: <span class="st">"confirmado"</span>, ts: <span class="kw">new</span> <span class="ty">Date</span>() } },
+        $inc: { intentos: <span class="nm">1</span> }
+    }
+);
+
+<span class="cm">// Aggregation Pipeline</span>
+<span class="kw">const</span> ventas = <span class="kw">await</span> pedidos.<span class="fn">aggregate</span>([
+    { $match: { estado: <span class="st">"completado"</span> } },
+    { $unwind: <span class="st">"$lineas"</span> },
+    { $group: {
+        _id: <span class="st">"$lineas.productoId"</span>,
+        totalVendido: { $sum: { $multiply: [<span class="st">"$lineas.cantidad"</span>, <span class="st">"$lineas.precio"</span>] } },
+        unidades: { $sum: <span class="st">"$lineas.cantidad"</span> }
+    }},
+    { $sort: { totalVendido: -<span class="nm">1</span> } },
+    { $limit: <span class="nm">10</span> }
+]).<span class="fn">toArray</span>();
+
+<span class="cm">// Índice en MongoDB</span>
+<span class="kw">await</span> pedidos.<span class="fn">createIndex</span>({ clienteId: <span class="nm">1</span>, creadoEn: -<span class="nm">1</span> });
+<span class="kw">await</span> pedidos.<span class="fn">createIndex</span>({ <span class="st">"direccion.ciudad"</span>: <span class="nm">1</span> });
+<span class="kw">await</span> pedidos.<span class="fn">createIndex</span>({ <span class="st">"lineas.productoId"</span>: <span class="nm">1</span> });  <span class="cm">// index on array field</span></code></pre>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Anti-patterns en MongoDB</div>
+        <ul style="margin:0">
+          <li><strong>Unbounded arrays</strong>: documentos con arrays que crecen sin límite. Un documento en MongoDB tiene límite de 16MB y los arrays grandes degradan el rendimiento.</li>
+          <li><strong>References manuales sin $lookup</strong>: MongoDB no tiene JOINs reales. Si siempre necesitas datos de otra colección, quizás deberías usar una BD relacional.</li>
+          <li><strong>Schema libre sin validación</strong>: usar JSON Schema validation para evitar datos inconsistentes.</li>
+          <li><strong>_id personalizado con alta cardinalidad aleatoria</strong>: fragmenta el índice de la clave primaria. Los ObjectIds son ordenados por tiempo, lo cual es eficiente.</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 16. REDIS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="redis-db">
+      <h2><span class="section-num">16</span>Redis</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>Redis</strong> (Remote Dictionary Server) es un almacén de estructuras de datos en memoria de alto rendimiento. Opera principalmente en RAM, lo que lo hace extremadamente rápido (sub-milisegundo). Soporta persistencia opcional en disco.</p>
+
+      <h3>Estructuras de Datos de Redis</h3>
+      <table>
+        <tr><th>Tipo</th><th>Comandos clave</th><th>Casos de uso</th></tr>
+        <tr><td>String</td><td>GET, SET, INCR, EXPIRE</td><td>Caché simple, contadores, sessions, feature flags</td></tr>
+        <tr><td>Hash</td><td>HGET, HSET, HMGET, HGETALL</td><td>Objetos, perfiles de usuario, configuraciones</td></tr>
+        <tr><td>List</td><td>LPUSH, RPOP, LRANGE, BLPOP</td><td>Colas FIFO, historial, feeds</td></tr>
+        <tr><td>Set</td><td>SADD, SMEMBERS, SINTER, SUNION</td><td>Tags, seguidores únicos, deduplicación</td></tr>
+        <tr><td>Sorted Set (ZSet)</td><td>ZADD, ZRANGE, ZRANK, ZREVRANGEBYSCORE</td><td>Leaderboards, rate limiting, priority queues</td></tr>
+        <tr><td>Bitmap</td><td>SETBIT, GETBIT, BITCOUNT</td><td>Tracking de presencia, feature rollouts</td></tr>
+        <tr><td>HyperLogLog</td><td>PFADD, PFCOUNT</td><td>Conteo de únicos aproximado (muy eficiente)</td></tr>
+        <tr><td>Stream</td><td>XADD, XREAD, XGROUP</td><td>Log de eventos, pub/sub persistente</td></tr>
+      </table>
+
+<pre data-lang="bash"><code><span class="cm"># Redis CLI — Ejemplos</span>
+
+<span class="cm"># Strings con TTL</span>
+SET session:user:123 <span class="st">'{"userId":123,"roles":["admin"]}'</span> EX 3600
+GET session:user:123
+TTL session:user:123
+
+<span class="cm"># Contador atómico (rate limiting)</span>
+INCR requests:user:123
+EXPIRE requests:user:123 60
+<span class="cm"># Si INCR > 100 → rate limited</span>
+
+<span class="cm"># Sorted Set: leaderboard</span>
+ZADD leaderboard 1500 "usuario_a"
+ZADD leaderboard 2300 "usuario_b"
+ZADD leaderboard 800  "usuario_c"
+ZREVRANGE leaderboard 0 9 WITHSCORES  <span class="cm"># top 10</span>
+ZRANK leaderboard "usuario_a"          <span class="cm"># posición</span>
+
+<span class="cm"># Pub/Sub básico</span>
+SUBSCRIBE canal_notificaciones
+PUBLISH canal_notificaciones <span class="st">'{"tipo":"pedido_listo","id":42}'</span>
+
+<span class="cm"># Transacciones en Redis (MULTI/EXEC)</span>
+MULTI
+INCR saldo:cuenta_1
+DECR saldo:cuenta_2
+EXEC</code></pre>
+
+      <h3>Persistencia en Redis</h3>
+      <ul>
+        <li><strong>RDB (Redis Database)</strong>: snapshots periódicos en disco. Menor durabilidad, mayor rendimiento, archivos más compactos.</li>
+        <li><strong>AOF (Append Only File)</strong>: log de cada operación de escritura. Mayor durabilidad, archivos más grandes.</li>
+        <li><strong>Sin persistencia</strong>: pura memoria. Máxima velocidad, datos volátiles. Útil para caché.</li>
+        <li><strong>RDB + AOF</strong>: la combinación más segura para producción.</li>
+      </ul>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 17. REPLICACIÓN -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="replication">
+      <h2><span class="section-num">17</span>Replicación</h2>
+      <div class="topic-divider"></div>
+
+      <p>La <strong>replicación</strong> copia los datos de un servidor (primary/master) a uno o más servidores secundarios (replicas/standbys). Provee alta disponibilidad, distribución de carga de lectura, y recuperación ante desastres.</p>
+
+      <h3>Tipos de Replicación</h3>
+      <table>
+        <tr><th>Tipo</th><th>Descripción</th><th>Trade-off</th></tr>
+        <tr><td>Síncrona</td><td>El primary espera confirmación de los standbys antes de hacer commit</td><td>Mayor consistencia, mayor latencia de escritura</td></tr>
+        <tr><td>Asíncrona</td><td>El primary hace commit sin esperar a los standbys</td><td>Menor latencia, posible pérdida de datos si cae el primary</td></tr>
+        <tr><td>Streaming Replication (PG)</td><td>Replica el WAL en tiempo real</td><td>Muy eficiente, bajo lag</td></tr>
+        <tr><td>Logical Replication (PG)</td><td>Replica a nivel de cambios lógicos (tabla por tabla)</td><td>Permite replicar a versiones distintas o selectivamente</td></tr>
+      </table>
+
+<pre data-lang="SQL"><code><span class="cm">-- PostgreSQL: configurar replicación streaming</span>
+
+<span class="cm">-- En postgresql.conf del primary:</span>
+<span class="cm">-- wal_level = replica</span>
+<span class="cm">-- max_wal_senders = 5</span>
+<span class="cm">-- synchronous_standby_names = 'standby1'  (síncrono)</span>
+
+<span class="cm">-- Crear usuario de replicación</span>
+<span class="kw">CREATE USER</span> replicator <span class="kw">REPLICATION LOGIN</span>
+    ENCRYPTED <span class="kw">PASSWORD</span> <span class="st">'password_seguro'</span>;
+
+<span class="cm">-- Ver estado de réplicas</span>
+<span class="kw">SELECT</span>
+    application_name, state, sync_state,
+    pg_size_pretty(pg_wal_lsn_diff(sent_lsn, replay_lsn)) <span class="kw">AS</span> lag
+<span class="kw">FROM</span> pg_stat_replication;
+
+<span class="cm">-- Logical replication: publicar cambios de tablas específicas</span>
+<span class="kw">CREATE PUBLICATION</span> mi_publicacion
+    <span class="kw">FOR TABLE</span> pedidos, clientes;
+
+<span class="cm">-- En el subscriber:</span>
+<span class="kw">CREATE SUBSCRIPTION</span> mi_subscripcion
+    CONNECTION <span class="st">'host=primary_host dbname=mi_db user=replicator'</span>
+    PUBLICATION mi_publicacion;</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 18. SHARDING -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="sharding">
+      <h2><span class="section-num">18</span>Sharding y Particionado</h2>
+      <div class="topic-divider"></div>
+
+      <p>El <strong>sharding</strong> divide los datos horizontalmente entre múltiples servidores de base de datos independientes. Es la solución a las limitaciones de escala vertical cuando una sola máquina no puede manejar la carga.</p>
+
+      <h3>Estrategias de Sharding</h3>
+      <ul>
+        <li><strong>Hash sharding</strong>: <code>hash(clave) % num_shards</code>. Distribución uniforme, pero redirigir todos los shards al añadir uno nuevo (consistent hashing resuelve esto).</li>
+        <li><strong>Range sharding</strong>: shard 1 tiene IDs 1-1M, shard 2 tiene 1M-2M... Simple de entender pero puede generar hot spots (si los IDs son secuenciales, el último shard recibe toda la carga).</li>
+        <li><strong>Directory sharding</strong>: una tabla de lookup dice en qué shard está cada registro. Flexible pero la tabla de lookup es un punto único de fallo.</li>
+        <li><strong>Geo sharding</strong>: datos de EU en servidores europeos, datos de US en servidores americanos. Para compliance (GDPR) y latencia.</li>
+      </ul>
+
+      <div class="box box-danger">
+        <div class="box-title">🚫 Los Problemas del Sharding</div>
+        <ul style="margin:0">
+          <li><strong>Cross-shard joins</strong>: un JOIN entre tablas en distintos shards requiere traer datos a la aplicación. Extremadamente costoso.</li>
+          <li><strong>Cross-shard transactions</strong>: las transacciones ACID que abarcan múltiples shards requieren 2PC (Two-Phase Commit), que es complejo y lento.</li>
+          <li><strong>Resharding</strong>: añadir o eliminar shards requiere mover datos, lo que puede llevar días en tablas grandes.</li>
+          <li><strong>Complejidad operacional</strong>: backups, monitoring, y gestión se multiplican por el número de shards.</li>
+        </ul>
+        <p style="margin-top:8px;margin-bottom:0"><strong>Recomendación</strong>: agotar opciones de escala vertical, particionado de tabla, y réplicas de lectura antes de implementar sharding.</p>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 19. BACKUPS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="backups">
+      <h2><span class="section-num">19</span>Backups y Recovery</h2>
+      <div class="topic-divider"></div>
+
+<pre data-lang="bash"><code><span class="cm"># PostgreSQL — Estrategia de backup completa</span>
+
+<span class="cm"># 1. pg_dump: backup lógico (SQL) de una base de datos</span>
+pg_dump -h localhost -U postgres -d mi_db \
+    --format=custom \          <span class="cm"># formato comprimido y restaurable en paralelo</span>
+    --compress=9 \
+    --file=backup_$(date +%Y%m%d_%H%M%S).dump
+
+<span class="cm"># Restaurar</span>
+pg_restore -h localhost -U postgres -d mi_db_nueva \
+    --jobs=4 \                 <span class="cm"># restaurar en paralelo</span>
+    backup_20240101_120000.dump
+
+<span class="cm"># 2. pg_basebackup: backup físico completo (para PITR)</span>
+pg_basebackup -h localhost -U replicator \
+    -D /backups/base \
+    --format=tar --gzip \
+    --wal-method=stream \      <span class="cm"># incluir WAL necesario</span>
+    --checkpoint=fast
+
+<span class="cm"># 3. Archivado continuo de WAL (para Point-In-Time Recovery)</span>
+<span class="cm"># En postgresql.conf:</span>
+<span class="cm"># archive_mode = on</span>
+<span class="cm"># archive_command = 'aws s3 cp %p s3://mi-bucket/wal/%f'</span>
+
+<span class="cm"># Restaurar a un punto específico en el tiempo</span>
+<span class="cm"># En recovery.conf / postgresql.conf:</span>
+<span class="cm"># restore_command = 'aws s3 cp s3://mi-bucket/wal/%f %p'</span>
+<span class="cm"># recovery_target_time = '2024-01-15 14:30:00'</span>
+
+<span class="cm"># pgBackRest: herramienta avanzada para backup/restore</span>
+pgbackrest --stanza=mi_db backup --type=full
+pgbackrest --stanza=mi_db backup --type=incr
+pgbackrest --stanza=mi_db restore --target="2024-01-15 14:30:00"</code></pre>
+
+      <div class="check-list">
+        <div class="check-list-title">Checklist de Backup Strategy</div>
+        <ul>
+          <li><span class="cl-icon">✅</span>Backups automatizados con schedule probado</li>
+          <li><span class="cl-icon">✅</span>Backups almacenados en ubicación diferente al servidor (S3, otra región)</li>
+          <li><span class="cl-icon">✅</span>Retención: daily 7 días, weekly 4 semanas, monthly 12 meses</li>
+          <li><span class="cl-icon">✅</span>PITR (Point-In-Time Recovery) configurado con archivado de WAL</li>
+          <li><span class="cl-icon">✅</span>Restauración probada regularmente (al menos mensualmente)</li>
+          <li><span class="cl-icon">✅</span>RTO y RPO definidos y cumplidos (Recovery Time/Point Objective)</li>
+          <li><span class="cl-icon">✅</span>Alertas de backup fallido</li>
+          <li><span class="cl-icon">✅</span>Backups cifrados en reposo</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 20. AUDITORÍA -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="auditoria">
+      <h2><span class="section-num">20</span>Auditoría de Bases de Datos</h2>
+      <div class="topic-divider"></div>
+
+      <p>La auditoría registra quién hizo qué cambio, cuándo, y desde dónde. Es obligatoria en sistemas financieros, de salud, y cualquier aplicación con datos sensibles.</p>
+
+<pre data-lang="SQL"><code><span class="cm">-- Tabla de auditoría</span>
+<span class="kw">CREATE TABLE</span> auditoria_log (
+    id <span class="kw">BIGSERIAL</span> <span class="kw">PRIMARY KEY</span>,
+    tabla <span class="kw">TEXT</span> <span class="kw">NOT NULL</span>,
+    operacion <span class="kw">TEXT</span> <span class="kw">NOT NULL</span>,   <span class="cm">-- INSERT, UPDATE, DELETE</span>
+    registro_id <span class="kw">TEXT</span>,           <span class="cm">-- id del registro afectado</span>
+    datos_antes <span class="kw">JSONB</span>,
+    datos_despues <span class="kw">JSONB</span>,
+    usuario_db <span class="kw">TEXT DEFAULT</span> <span class="kw">current_user</span>,
+    usuario_app <span class="kw">TEXT</span>,          <span class="cm">-- pasar desde la aplicación</span>
+    ip_origen <span class="kw">INET</span>,
+    ts <span class="kw">TIMESTAMPTZ DEFAULT NOW</span>(),
+    session_id <span class="kw">TEXT</span>
+);
+
+<span class="cm">-- Hacer la tabla de auditoría append-only</span>
+<span class="kw">REVOKE DELETE, UPDATE ON</span> auditoria_log <span class="kw">FROM</span> app_user;
+
+<span class="cm">-- Trigger genérico para cualquier tabla</span>
+<span class="kw">CREATE OR REPLACE FUNCTION</span> fn_auditoria()
+<span class="kw">RETURNS TRIGGER LANGUAGE plpgsql SECURITY DEFINER AS</span> $$
+<span class="kw">DECLARE</span>
+    v_registro_id TEXT;
+<span class="kw">BEGIN</span>
+    <span class="cm">-- Obtener el id del registro</span>
+    v_registro_id := CASE TG_OP
+        <span class="kw">WHEN</span> <span class="st">'DELETE'</span> <span class="kw">THEN</span> (row_to_json(OLD)->><span class="st">'id'</span>)
+        <span class="kw">ELSE</span> (row_to_json(NEW)->><span class="st">'id'</span>)
+    <span class="kw">END</span>;
+
+    <span class="kw">INSERT INTO</span> auditoria_log
+        (tabla, operacion, registro_id, datos_antes, datos_despues, usuario_app)
+    <span class="kw">VALUES</span> (
+        TG_TABLE_NAME, TG_OP, v_registro_id,
+        CASE <span class="kw">WHEN</span> TG_OP = <span class="st">'INSERT'</span> <span class="kw">THEN NULL ELSE</span> row_to_json(OLD)::jsonb <span class="kw">END</span>,
+        CASE <span class="kw">WHEN</span> TG_OP = <span class="st">'DELETE'</span> <span class="kw">THEN NULL ELSE</span> row_to_json(NEW)::jsonb <span class="kw">END</span>,
+        current_setting(<span class="st">'app.usuario_actual'</span>, true)  <span class="cm">-- seteado desde la app</span>
+    );
+
+    <span class="kw">RETURN</span> COALESCE(NEW, OLD);
+<span class="kw">END</span>;
+$$;
+
+<span class="cm">-- Aplicar a tabla de pedidos</span>
+<span class="kw">CREATE TRIGGER</span> tr_pedidos_auditoria
+    <span class="kw">AFTER INSERT OR UPDATE OR DELETE ON</span> pedidos
+    <span class="kw">FOR EACH ROW EXECUTE FUNCTION</span> fn_auditoria();
+
+<span class="cm">-- Desde la aplicación, pasar el usuario:</span>
+<span class="cm">-- SET LOCAL app.usuario_actual = 'usuario@empresa.com';</span>
+<span class="cm">-- (dentro de una transacción)</span></code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 21. ENTREVISTAS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="interviews">
+      <h2><span class="section-num">21</span>Preguntas de Entrevista</h2>
+      <div class="topic-divider"></div>
+
+      <div class="interview-grid">
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué significa ACID y qué garantiza cada propiedad?</div>
+          <div class="iq-a">Atomicidad: todo o nada, la transacción es indivisible. Consistencia: la BD va de estado válido a estado válido, respetando constraints. Isolation: las transacciones concurrentes no se interfieren entre sí. Durabilidad: el commit sobrevive a cualquier fallo. Implementado con WAL (Atomicidad/Durabilidad), MVCC/locks (Isolation), y constraints (Consistencia).</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué es MVCC y cómo mejora la concurrencia?</div>
+          <div class="iq-a">Multi-Version Concurrency Control mantiene múltiples versiones de cada fila. Los lectores ven el snapshot de su momento de inicio sin bloquear a los escritores. Los escritores no bloquean a los lectores. Cada fila tiene xmin (quién la creó) y xmax (quién la anuló). Las versiones antiguas se limpian por VACUUM. Permite READ COMMITTED y REPEATABLE READ sin locks de lectura.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Cuándo usarías un índice parcial?</div>
+          <div class="iq-a">Cuando solo una porción de la tabla se consulta frecuentemente. Ejemplo: tabla de pedidos con millones de registros pero solo el 1% está en estado 'pendiente'. Un índice parcial WHERE estado='pendiente' es mucho más pequeño, más rápido de mantener, y ocupa menos espacio que un índice completo sobre estado. El Query Planner lo usa automáticamente cuando la condición WHERE coincide.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué es el problema N+1 en bases de datos?</div>
+          <div class="iq-a">El N+1 ocurre cuando para obtener N entidades padre se hace 1 query inicial, y luego N queries adicionales para obtener los hijos de cada padre. Ejemplo: SELECT para obtener 100 pedidos, luego 100 SELECTs para obtener las líneas de cada uno. Solución: usar JOIN o carga con include/eager loading (EF Core Include, LINQ SelectMany). Herramientas como MiniProfiler detectan N+1 automáticamente.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Cuándo usar NoSQL en lugar de SQL?</div>
+          <div class="iq-a">NoSQL conviene cuando: el esquema es muy variable o cambia frecuentemente (MongoDB), necesitas escala horizontal masiva con eventual consistency aceptable (Cassandra), los datos son pares clave-valor de alta velocidad (Redis), o el modelo natural es de documentos con acceso unido (MongoDB). SQL sigue siendo mejor para: relaciones complejas entre entidades, consistencia transaccional, queries ad-hoc complejos y reporting.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué es el Teorema CAP?</div>
+          <div class="iq-a">En un sistema distribuido, solo puedes garantizar 2 de 3: Consistency (todos los nodos ven los mismos datos), Availability (el sistema siempre responde), Partition Tolerance (funciona aunque haya particiones de red). Como las particiones de red ocurren en sistemas distribuidos reales, prácticamente debes elegir entre CP (consistente pero puede no estar disponible) o AP (disponible pero puede dar datos stale).</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué OFFSET es ineficiente para paginación?</div>
+          <div class="iq-a">OFFSET N hace que el motor escanee y descarte las primeras N filas antes de retornar las siguientes. En la página 1000 con pageSize 20, se escanean 20.000 filas para devolver 20. La alternativa es keyset pagination (cursor-based): WHERE id > ultimo_id_visto LIMIT 20. Usa el índice directamente y es O(1) independientemente de la "página". La limitación: no permite saltar a páginas arbitrarias.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué es la tercera forma normal (3NF)?</div>
+          <div class="iq-a">Una tabla está en 3NF si: está en 2NF (sin dependencias parciales de la clave compuesta) y no hay dependencias transitivas (ningún atributo no-clave depende de otro atributo no-clave). Ejemplo de violación: tabla empleado con columna 'codigo_postal' y 'ciudad', donde ciudad depende del código postal, no del empleado. Solución: separar codigos_postales en su propia tabla.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+      </div>
+
+      <div class="check-list" style="margin-top:20px;">
+        <div class="check-list-title">Checklist — Conocimientos de BD para Entrevistas Senior</div>
+        <ul>
+          <li><span class="cl-icon">📌</span>ACID: explicar cada propiedad y cómo se implementa</li>
+          <li><span class="cl-icon">📌</span>MVCC: versiones de filas, xmin/xmax, VACUUM</li>
+          <li><span class="cl-icon">📌</span>Isolation levels y qué fenómenos previene cada uno</li>
+          <li><span class="cl-icon">📌</span>B-Tree: estructura, por qué O(log n), cuándo no usar índice</li>
+          <li><span class="cl-icon">📌</span>EXPLAIN ANALYZE: leer un plan de ejecución completo</li>
+          <li><span class="cl-icon">📌</span>N+1 problem: detectar y resolver</li>
+          <li><span class="cl-icon">📌</span>CAP theorem y ejemplos reales de BD en cada categoría</li>
+          <li><span class="cl-icon">📌</span>Diferencia SQL vs NoSQL con criterios de elección</li>
+          <li><span class="cl-icon">📌</span>Replicación: síncrona vs asíncrona, usos</li>
+          <li><span class="cl-icon">📌</span>Estrategia de backup y PITR</li>
+        </ul>
+      </div>
+
+    </section>
+
+  </div>
+</main>
+
+<script>
+const TODOS = document.querySelectorAll('.toc-item[data-id]').length;
+let done_count = 0;
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('db_module_progress') || '{}');
+    document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+      if (saved[item.dataset.id]) { item.classList.add('done'); done_count++; }
+    });
+    updateProgress();
+  } catch(e) {}
+}
+function saveProgress() {
+  const state = {};
+  document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+    if (item.classList.contains('done')) state[item.dataset.id] = true;
+  });
+  try { localStorage.setItem('db_module_progress', JSON.stringify(state)); } catch(e) {}
+}
+function updateProgress() {
+  const pct = TODOS > 0 ? Math.round((done_count / TODOS) * 100) : 0;
+  document.getElementById('toc-pct').textContent = pct + '%';
+  document.getElementById('toc-fill').style.width = pct + '%';
+}
+document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+  item.addEventListener('click', () => {
+    if (!item.classList.contains('done')) { item.classList.add('done'); done_count++; saveProgress(); updateProgress(); }
+    closeToc();
+    document.querySelectorAll('.toc-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+function markAllDone() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.add('done'));
+  done_count = TODOS; saveProgress(); updateProgress();
+}
+function resetProgress() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.remove('done'));
+  done_count = 0; try { localStorage.removeItem('db_module_progress'); } catch(e) {} updateProgress();
+}
+function toggleTheme() {
+  const h = document.documentElement;
+  h.setAttribute('data-theme', h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  try { localStorage.setItem('theme', h.getAttribute('data-theme')); } catch(e) {}
+}
+function openToc() { document.getElementById('toc').classList.add('open'); document.getElementById('toc-overlay').classList.add('show'); }
+function closeToc() { document.getElementById('toc').classList.remove('open'); document.getElementById('toc-overlay').classList.remove('show'); }
+function toggleIQ(card) {
+  card.classList.toggle('open');
+  card.querySelector('.iq-toggle').textContent = card.classList.contains('open') ? '▼ Ocultar' : '▶ Ver respuesta';
+}
+const sections = document.querySelectorAll('.topic-section[id]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      document.querySelectorAll('.toc-item').forEach(item => {
+        item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+try { const t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch(e) {}
+loadProgress();
+</script>
+</body>
+</html>

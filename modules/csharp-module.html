@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C# / .NET — TechAcademy Pro</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+:root[data-theme="dark"] {
+  --bg: #0a0a0f; --bg2: #0f0f1a; --bg3: #12121e; --bg4: #1a1a2e;
+  --border: #1e1e35; --border2: #2a2a4a;
+  --t1: #e8e8f0; --t2: #8888aa; --t3: #44445a;
+  --acc: #7c3aed; --acc2: #a78bfa;
+  --green: #00e676; --orange: #ff6b35; --red: #ff4757;
+  --yellow: #ffd60a; --purple: #bf5af2; --cyan: #00d4ff;
+  --blue: #3b82f6;
+  --code-bg: #0d0d1a; --code-border: #1a1a35;
+}
+:root[data-theme="light"] {
+  --bg: #f0f0f6; --bg2: #ffffff; --bg3: #ffffff; --bg4: #eaeaf4;
+  --border: #dddde8; --border2: #c0c0d8;
+  --t1: #0f0f1a; --t2: #555570; --t3: #aaaacc;
+  --acc: #6d28d9; --acc2: #7c3aed;
+  --green: #00aa55; --orange: #dd5500; --red: #cc2233;
+  --yellow: #bb8800; --purple: #8833cc; --cyan: #0088cc;
+  --blue: #2563eb;
+  --code-bg: #1a1a2e; --code-border: #2a2a4a;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--t1); line-height: 1.7; display: flex; }
+
+#toc {
+  width: 260px; min-height: 100vh; background: var(--bg2);
+  border-right: 1px solid var(--border);
+  position: fixed; top: 0; left: 0; bottom: 0;
+  overflow-y: auto; z-index: 100; transition: transform .3s;
+  display: flex; flex-direction: column;
+}
+.toc-header {
+  padding: 18px 16px 12px; border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; background: var(--bg2); z-index: 2;
+}
+.toc-back { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--t2); text-decoration: none; margin-bottom: 10px; transition: color .15s; }
+.toc-back:hover { color: var(--acc); }
+.toc-module-title { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 800; color: var(--t1); }
+.toc-progress-wrap { margin-top: 10px; }
+.toc-progress-label { display: flex; justify-content: space-between; font-size: 10px; color: var(--t3); margin-bottom: 4px; font-family: 'JetBrains Mono', monospace; }
+.toc-progress-bar { height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.toc-progress-fill { height: 100%; background: linear-gradient(90deg, var(--acc), var(--purple)); border-radius: 2px; transition: width .4s ease; }
+.toc-list { padding: 8px; flex: 1; }
+.toc-section { font-size: 10px; font-weight: 600; color: var(--t3); letter-spacing: 1.2px; text-transform: uppercase; padding: 10px 8px 4px; }
+.toc-item { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 7px; font-size: 12.5px; color: var(--t2); cursor: pointer; text-decoration: none; transition: all .15s; margin-bottom: 1px; position: relative; }
+.toc-item:hover { background: var(--bg4); color: var(--t1); }
+.toc-item.active { background: rgba(124,58,237,.1); color: var(--acc); }
+.toc-item.active::before { content: ''; position: absolute; left: 0; top: 20%; height: 60%; width: 3px; background: var(--acc); border-radius: 0 3px 3px 0; }
+.toc-check { width: 14px; height: 14px; flex-shrink: 0; border: 1.5px solid var(--border2); border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 8px; color: transparent; transition: all .2s; }
+.toc-item.done .toc-check { background: var(--green); border-color: var(--green); color: #fff; }
+.toc-footer { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; gap: 8px; }
+.toc-btn { flex: 1; padding: 6px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg4); color: var(--t2); font-size: 11px; cursor: pointer; font-family: inherit; transition: all .15s; text-align: center; }
+.toc-btn:hover { border-color: var(--acc); color: var(--acc); }
+
+#main { margin-left: 260px; flex: 1; min-height: 100vh; }
+#topbar { position: sticky; top: 0; z-index: 50; background: var(--bg2); border-bottom: 1px solid var(--border); padding: 0 32px; height: 52px; display: flex; align-items: center; justify-content: space-between; }
+.topbar-left { display: flex; align-items: center; gap: 10px; }
+.breadcrumb { font-size: 12px; color: var(--t2); font-family: 'JetBrains Mono', monospace; }
+.breadcrumb a { color: var(--acc); text-decoration: none; }
+.topbar-right { display: flex; gap: 8px; }
+.tb-btn { background: var(--bg4); border: 1px solid var(--border); border-radius: 7px; padding: 5px 12px; font-size: 12px; color: var(--t2); cursor: pointer; font-family: inherit; transition: all .15s; display: flex; align-items: center; gap: 5px; text-decoration: none; }
+.tb-btn:hover { border-color: var(--acc); color: var(--t1); }
+.hamburger { display: none; background: none; border: none; cursor: pointer; color: var(--t2); font-size: 20px; }
+
+#content { max-width: 900px; margin: 0 auto; padding: 40px 32px 80px; }
+
+.module-hero { margin-bottom: 48px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+.module-hero-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--acc); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
+.module-hero h1 { font-family: 'Syne', sans-serif; font-size: 40px; font-weight: 800; line-height: 1.1; margin-bottom: 16px; background: linear-gradient(135deg, var(--t1) 0%, var(--t2) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.module-hero p { font-size: 16px; color: var(--t2); max-width: 680px; line-height: 1.7; }
+.module-meta-row { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 20px; }
+.meta-chip { background: var(--bg4); border: 1px solid var(--border); border-radius: 20px; padding: 4px 14px; font-size: 12px; color: var(--t2); display: flex; align-items: center; gap: 5px; }
+
+.topic-section { margin-bottom: 64px; scroll-margin-top: 70px; }
+.topic-section h2 { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: var(--t1); margin-bottom: 8px; display: flex; align-items: center; gap: 12px; }
+.topic-section h2 .section-num { font-size: 12px; color: var(--acc); font-family: 'JetBrains Mono', monospace; background: rgba(124,58,237,.1); border: 1px solid rgba(124,58,237,.2); border-radius: 4px; padding: 2px 8px; }
+.topic-divider { height: 1px; background: var(--border); margin-bottom: 24px; }
+h3 { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; color: var(--t1); margin: 28px 0 12px; }
+h4 { font-size: 14px; font-weight: 600; color: var(--acc2); text-transform: uppercase; letter-spacing: .8px; margin: 20px 0 8px; font-family: 'JetBrains Mono', monospace; }
+p { color: var(--t2); margin-bottom: 14px; font-size: 14.5px; line-height: 1.8; }
+strong { color: var(--t1); font-weight: 600; }
+em { color: var(--acc2); font-style: italic; }
+ul, ol { color: var(--t2); padding-left: 22px; margin-bottom: 14px; }
+li { margin-bottom: 6px; font-size: 14.5px; line-height: 1.7; }
+li::marker { color: var(--acc); }
+
+pre { background: var(--code-bg); border: 1px solid var(--code-border); border-radius: 10px; padding: 20px 22px; overflow-x: auto; margin: 16px 0 20px; position: relative; font-size: 13px; line-height: 1.7; }
+pre::before { content: attr(data-lang); position: absolute; top: 10px; right: 14px; font-size: 10px; color: var(--t3); font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 1px; }
+code { font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+p code, li code { background: var(--bg4); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; font-size: 12.5px; color: var(--cyan); }
+
+.kw { color: #c792ea; } .ty { color: #82aaff; } .fn { color: #82aaff; }
+.st { color: #c3e88d; } .cm { color: #546e7a; font-style: italic; }
+.nm { color: #f78c6c; } .op { color: #89ddff; } .pp { color: #c792ea; }
+.at { color: #ffcb6b; } .bool { color: #ff9cac; }
+
+.box { border-radius: 10px; padding: 16px 20px; margin: 16px 0 20px; border-left: 3px solid; font-size: 14px; }
+.box-info    { background: rgba(59,130,246,.07); border-color: var(--blue); }
+.box-warn    { background: rgba(255,107,53,.07);  border-color: var(--orange); }
+.box-danger  { background: rgba(255,71,87,.07);   border-color: var(--red); }
+.box-success { background: rgba(0,230,118,.07);   border-color: var(--green); }
+.box-note    { background: rgba(124,58,237,.07);  border-color: var(--acc); }
+.box-title { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .8px; margin-bottom: 6px; font-family: 'JetBrains Mono', monospace; }
+.box-info .box-title    { color: var(--blue); }
+.box-warn .box-title    { color: var(--orange); }
+.box-danger .box-title  { color: var(--red); }
+.box-success .box-title { color: var(--green); }
+.box-note .box-title    { color: var(--acc); }
+
+.diagram { background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; padding: 24px; margin: 20px 0; overflow-x: auto; }
+.diagram-title { font-size: 11px; color: var(--t3); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px; font-family: 'JetBrains Mono', monospace; }
+
+table { width: 100%; border-collapse: collapse; margin: 16px 0 20px; font-size: 13.5px; }
+th { background: var(--bg4); border: 1px solid var(--border); padding: 10px 14px; text-align: left; font-weight: 600; color: var(--t1); font-family: 'Syne', sans-serif; font-size: 13px; }
+td { border: 1px solid var(--border); padding: 9px 14px; color: var(--t2); vertical-align: top; }
+tr:hover td { background: var(--bg4); }
+td code { font-size: 12px; }
+
+.interview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+.iq-card { background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 14px; cursor: pointer; transition: border-color .2s; }
+.iq-card:hover { border-color: var(--border2); }
+.iq-q { font-size: 13px; color: var(--t1); font-weight: 500; margin-bottom: 0; }
+.iq-a { font-size: 12.5px; color: var(--t2); margin-top: 8px; display: none; line-height: 1.6; }
+.iq-card.open .iq-a { display: block; }
+.iq-card.open { border-color: var(--acc); }
+.iq-toggle { font-size: 10px; color: var(--acc); margin-top: 6px; display: block; }
+
+.check-list { background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin: 16px 0; }
+.check-list-title { font-size: 12px; font-weight: 600; color: var(--t2); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 12px; }
+.check-list ul { list-style: none; padding: 0; margin: 0; }
+.check-list li { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 13px; margin: 0; }
+.check-list li:last-child { border-bottom: none; }
+.check-list li::before { display: none; }
+.cl-icon { flex-shrink: 0; margin-top: 1px; }
+
+/* GC diagram */
+.gc-gen { display: flex; gap: 12px; flex-wrap: wrap; }
+.gc-box { border-radius: 8px; padding: 14px 18px; flex: 1; min-width: 130px; text-align: center; }
+.gc-label { font-size: 11px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.gc-size { font-size: 13px; color: var(--t1); font-weight: 600; margin-bottom: 4px; }
+.gc-desc { font-size: 11px; color: var(--t2); line-height: 1.4; }
+
+/* async diagram */
+.async-timeline { position: relative; padding: 12px 0; }
+.at-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.at-label { width: 100px; font-size: 11px; font-family: 'JetBrains Mono', monospace; color: var(--t2); text-align: right; flex-shrink: 0; }
+.at-bar { flex: 1; position: relative; height: 28px; background: var(--bg4); border-radius: 4px; border: 1px solid var(--border); overflow: hidden; }
+.at-fill { position: absolute; height: 100%; border-radius: 3px; display: flex; align-items: center; padding: 0 8px; font-size: 10px; font-family: 'JetBrains Mono', monospace; }
+.at-wait { background: rgba(124,58,237,.15); border: 1px solid rgba(124,58,237,.3); color: var(--acc2); }
+.at-work { background: rgba(0,230,118,.15); border: 1px solid rgba(0,230,118,.3); color: var(--green); }
+.at-free { background: var(--bg3); }
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+@media (max-width: 960px) {
+  #toc { transform: translateX(-100%); }
+  #toc.open { transform: translateX(0); }
+  #main { margin-left: 0; }
+  .hamburger { display: block; }
+  #content { padding: 24px 20px 60px; }
+  .interview-grid { grid-template-columns: 1fr; }
+  .module-hero h1 { font-size: 28px; }
+}
+#toc-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 99; }
+@media (max-width: 960px) { #toc-overlay.show { display: block; } }
+:target { scroll-margin-top: 70px; }
+</style>
+</head>
+<body>
+
+<aside id="toc">
+  <div class="toc-header">
+    <a href="../index.html" class="toc-back">← Volver al Dashboard</a>
+    <div class="toc-module-title">🔷 C# / .NET</div>
+    <div class="toc-progress-wrap">
+      <div class="toc-progress-label"><span>Progreso</span><span id="toc-pct">0%</span></div>
+      <div class="toc-progress-bar"><div class="toc-progress-fill" id="toc-fill"></div></div>
+    </div>
+  </div>
+  <nav class="toc-list">
+    <div class="toc-section">Historia y Runtime</div>
+    <a class="toc-item" href="#historia" data-id="t1"><div class="toc-check">✓</div>Historia de .NET y C#</a>
+    <a class="toc-item" href="#clr" data-id="t2"><div class="toc-check">✓</div>El CLR — Common Language Runtime</a>
+    <a class="toc-item" href="#cts-cls" data-id="t3"><div class="toc-check">✓</div>CTS, CLS y CIL</a>
+    <a class="toc-item" href="#jit-aot" data-id="t4"><div class="toc-check">✓</div>JIT vs AOT Compilation</a>
+
+    <div class="toc-section">Memoria y GC</div>
+    <a class="toc-item" href="#gc" data-id="t5"><div class="toc-check">✓</div>Garbage Collector</a>
+    <a class="toc-item" href="#value-ref" data-id="t6"><div class="toc-check">✓</div>Value Types vs Reference Types</a>
+    <a class="toc-item" href="#memory-model" data-id="t7"><div class="toc-check">✓</div>Modelo de Memoria .NET</a>
+    <a class="toc-item" href="#span" data-id="t8"><div class="toc-check">✓</div>Span&lt;T&gt; y Memory&lt;T&gt;</a>
+
+    <div class="toc-section">Lenguaje C#</div>
+    <a class="toc-item" href="#delegates" data-id="t9"><div class="toc-check">✓</div>Delegates y Events</a>
+    <a class="toc-item" href="#linq" data-id="t10"><div class="toc-check">✓</div>LINQ en Profundidad</a>
+    <a class="toc-item" href="#generics" data-id="t11"><div class="toc-check">✓</div>Generics</a>
+    <a class="toc-item" href="#reflection" data-id="t12"><div class="toc-check">✓</div>Reflection y Metadatos</a>
+    <a class="toc-item" href="#attributes" data-id="t13"><div class="toc-check">✓</div>Attributes</a>
+    <a class="toc-item" href="#pattern-matching" data-id="t14"><div class="toc-check">✓</div>Pattern Matching</a>
+    <a class="toc-item" href="#records" data-id="t15"><div class="toc-check">✓</div>Records y Tipos Inmutables</a>
+
+    <div class="toc-section">Concurrencia</div>
+    <a class="toc-item" href="#async" data-id="t16"><div class="toc-check">✓</div>Async / Await</a>
+    <a class="toc-item" href="#tpl" data-id="t17"><div class="toc-check">✓</div>Task Parallel Library</a>
+    <a class="toc-item" href="#threading" data-id="t18"><div class="toc-check">✓</div>Threading y Sincronización</a>
+    <a class="toc-item" href="#channels" data-id="t19"><div class="toc-check">✓</div>Channels y Dataflow</a>
+
+    <div class="toc-section">DI y Testing</div>
+    <a class="toc-item" href="#di" data-id="t20"><div class="toc-check">✓</div>Dependency Injection</a>
+    <a class="toc-item" href="#testing" data-id="t21"><div class="toc-check">✓</div>Testing en .NET</a>
+
+    <div class="toc-section">Seguridad y Best Practices</div>
+    <a class="toc-item" href="#security" data-id="t22"><div class="toc-check">✓</div>Seguridad en .NET</a>
+    <a class="toc-item" href="#performance" data-id="t23"><div class="toc-check">✓</div>Performance y Profiling</a>
+    <a class="toc-item" href="#interviews" data-id="t24"><div class="toc-check">✓</div>Preguntas de Entrevista</a>
+  </nav>
+  <div class="toc-footer">
+    <button class="toc-btn" onclick="toggleTheme()">🌙 Tema</button>
+    <button class="toc-btn" onclick="markAllDone()">✅ Todo</button>
+    <button class="toc-btn" onclick="resetProgress()">↺ Reset</button>
+  </div>
+</aside>
+
+<div id="toc-overlay" onclick="closeToc()"></div>
+
+<main id="main">
+  <header id="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="openToc()">☰</button>
+      <div class="breadcrumb"><a href="../index.html">TechAcademy</a> › C# / .NET</div>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn" onclick="toggleTheme()">🌙</button>
+      <a href="../index.html" class="tb-btn">← Dashboard</a>
+    </div>
+  </header>
+
+  <div id="content">
+
+    <div class="module-hero">
+      <div class="module-hero-label">Módulo 02 — Plataforma .NET</div>
+      <h1>C# / .NET</h1>
+      <p>Desde la arquitectura interna del CLR hasta las características más modernas de C# 12. Este módulo cubre el runtime, gestión de memoria con GC, el sistema de tipos, LINQ, programación asíncrona, concurrencia y patrones de diseño específicos del ecosistema .NET.</p>
+      <div class="module-meta-row">
+        <span class="meta-chip">📖 24 temas</span>
+        <span class="meta-chip">⏱️ ~65 horas</span>
+        <span class="meta-chip">🎯 Intermedio–Avanzado</span>
+        <span class="meta-chip">🔧 .NET 8 / C# 12</span>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 1. HISTORIA -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="historia">
+      <h2><span class="section-num">01</span>Historia de .NET y C#</h2>
+      <div class="topic-divider"></div>
+
+      <h3>El Origen de la Plataforma</h3>
+      <p>A finales de los años 90, Microsoft se encontraba ante el desafío de unificar su fragmentado ecosistema de desarrollo. Existían tecnologías dispares: COM, DCOM, VBScript, JScript, ASP, MFC, ATL, Win32. El desarrollo de aplicaciones Windows era complejo y la interoperabilidad entre lenguajes era limitada.</p>
+      <p>En 1998, <strong>Anders Hejlsberg</strong> (creador de Turbo Pascal y Delphi) lideró el diseño de un nuevo lenguaje. La propuesta interna se llamó inicialmente <em>COOL</em> (C-like Object Oriented Language). Paralelamente, el equipo de James Gosling (Java) había demandado a Microsoft por modificaciones a la JVM, lo que aceleró la decisión de crear una plataforma propia.</p>
+      <p>En el año 2000, Microsoft anunció la plataforma <strong>.NET</strong> y el lenguaje <strong>C#</strong> (pronunciado "C sharp"). En 2002 se lanzó la versión 1.0.</p>
+
+      <h3>Evolución de las Versiones</h3>
+      <table>
+        <tr><th>Versión C#</th><th>.NET</th><th>Año</th><th>Características clave</th></tr>
+        <tr><td>C# 1.0</td><td>.NET 1.0</td><td>2002</td><td>Clases, interfaces, structs, delegates, eventos, excepciones.</td></tr>
+        <tr><td>C# 2.0</td><td>.NET 2.0</td><td>2005</td><td>Generics, iteradores (<code>yield</code>), tipos anulables, clases parciales.</td></tr>
+        <tr><td>C# 3.0</td><td>.NET 3.5</td><td>2007</td><td>LINQ, lambdas, expresiones de consulta, métodos de extensión, tipos anónimos, <code>var</code>.</td></tr>
+        <tr><td>C# 4.0</td><td>.NET 4.0</td><td>2010</td><td>Parámetros opcionales, <code>dynamic</code>, covarianza y contravarianza.</td></tr>
+        <tr><td>C# 5.0</td><td>.NET 4.5</td><td>2012</td><td><code>async</code>/<code>await</code>, caller info attributes.</td></tr>
+        <tr><td>C# 6.0</td><td>.NET 4.6</td><td>2015</td><td>String interpolation, <code>nameof</code>, operador <code>?.</code>, expression-bodied members.</td></tr>
+        <tr><td>C# 7.x</td><td>.NET 4.7 / Core</td><td>2017</td><td>Tuples, pattern matching básico, <code>out</code> variables, local functions, <code>ref returns</code>.</td></tr>
+        <tr><td>C# 8.0</td><td>.NET Core 3</td><td>2019</td><td>Nullable reference types, switch expressions, async streams, índices y rangos.</td></tr>
+        <tr><td>C# 9.0</td><td>.NET 5</td><td>2020</td><td>Records, init-only properties, pattern matching mejorado, top-level statements.</td></tr>
+        <tr><td>C# 10</td><td>.NET 6</td><td>2021</td><td>Global usings, file-scoped namespaces, record structs.</td></tr>
+        <tr><td>C# 11</td><td>.NET 7</td><td>2022</td><td>Required members, generic math, raw string literals, list patterns.</td></tr>
+        <tr><td>C# 12</td><td>.NET 8</td><td>2023</td><td>Primary constructors, collection expressions, default lambda params, alias any type.</td></tr>
+      </table>
+
+      <h3>El Giro Open Source</h3>
+      <p>Durante años, .NET Framework fue exclusivamente Windows y de código cerrado. En 2014, Satya Nadella lideró un cambio estratégico: Microsoft lanzó <strong>.NET Core</strong>, una reimplementación multiplataforma y open source. En 2020, unificó ambas ramas en <strong>.NET 5</strong> (sin el sufijo "Core"). Hoy, el repositorio de .NET en GitHub es uno de los más activos del mundo open source.</p>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 2. CLR -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="clr">
+      <h2><span class="section-num">02</span>El CLR — Common Language Runtime</h2>
+      <div class="topic-divider"></div>
+
+      <p>El <strong>Common Language Runtime</strong> es el motor de ejecución de .NET. Es el equivalente a la JVM de Java. Todo código C# compilado no se convierte directamente a código máquina nativo, sino a un lenguaje intermedio llamado <strong>CIL</strong> (Common Intermediate Language), que el CLR ejecuta en tiempo de ejecución.</p>
+
+      <div class="diagram">
+        <div class="diagram-title">Pipeline de Ejecución .NET</div>
+        <div style="display:flex; align-items:center; gap:0; flex-wrap:wrap; overflow-x:auto;">
+          <div style="background:rgba(124,58,237,.1); border:1px solid rgba(124,58,237,.3); border-radius:8px; padding:12px 16px; text-align:center; min-width:110px;">
+            <div style="font-size:11px; color:var(--acc); font-family:'JetBrains Mono',monospace;">CÓDIGO C#</div>
+            <div style="font-size:12px; color:var(--t2); margin-top:4px;">.cs fuente</div>
+          </div>
+          <div style="padding:0 8px; color:var(--acc); font-size:18px;">→</div>
+          <div style="background:rgba(0,212,255,.1); border:1px solid rgba(0,212,255,.3); border-radius:8px; padding:12px 16px; text-align:center; min-width:110px;">
+            <div style="font-size:11px; color:var(--cyan); font-family:'JetBrains Mono',monospace;">COMPILADOR ROSLYN</div>
+            <div style="font-size:12px; color:var(--t2); margin-top:4px;">csc / dotnet build</div>
+          </div>
+          <div style="padding:0 8px; color:var(--acc); font-size:18px;">→</div>
+          <div style="background:rgba(0,230,118,.1); border:1px solid rgba(0,230,118,.3); border-radius:8px; padding:12px 16px; text-align:center; min-width:110px;">
+            <div style="font-size:11px; color:var(--green); font-family:'JetBrains Mono',monospace;">CIL / MSIL</div>
+            <div style="font-size:12px; color:var(--t2); margin-top:4px;">Assembly .dll/.exe</div>
+          </div>
+          <div style="padding:0 8px; color:var(--acc); font-size:18px;">→</div>
+          <div style="background:rgba(255,214,10,.1); border:1px solid rgba(255,214,10,.3); border-radius:8px; padding:12px 16px; text-align:center; min-width:110px;">
+            <div style="font-size:11px; color:var(--yellow); font-family:'JetBrains Mono',monospace;">JIT / AOT</div>
+            <div style="font-size:12px; color:var(--t2); margin-top:4px;">CLR lo compila</div>
+          </div>
+          <div style="padding:0 8px; color:var(--acc); font-size:18px;">→</div>
+          <div style="background:rgba(255,107,53,.1); border:1px solid rgba(255,107,53,.3); border-radius:8px; padding:12px 16px; text-align:center; min-width:110px;">
+            <div style="font-size:11px; color:var(--orange); font-family:'JetBrains Mono',monospace;">CÓDIGO NATIVO</div>
+            <div style="font-size:12px; color:var(--t2); margin-top:4px;">x86-64 / ARM</div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Servicios que Provee el CLR</h3>
+      <ul>
+        <li><strong>Gestión de memoria</strong>: el Garbage Collector libera automáticamente la memoria no utilizada.</li>
+        <li><strong>Sistema de tipos</strong>: el CTS (Common Type System) define los tipos disponibles para todos los lenguajes .NET.</li>
+        <li><strong>Seguridad de tipos</strong>: el CLR verifica la validez de las operaciones en tiempo de ejecución (type safety).</li>
+        <li><strong>Manejo de excepciones</strong>: soporte nativo de SEH (Structured Exception Handling).</li>
+        <li><strong>Interoperabilidad</strong>: P/Invoke para llamar código nativo (C/C++), COM interop.</li>
+        <li><strong>Metadatos y Reflection</strong>: los assemblies contienen metadatos sobre tipos y métodos, accesibles en tiempo de ejecución.</li>
+        <li><strong>Multithreading</strong>: gestión del thread pool y sincronización.</li>
+        <li><strong>Compilación JIT</strong>: transforma CIL a código nativo en el primer uso.</li>
+      </ul>
+
+      <h3>El Assembly .NET</h3>
+      <p>Un <strong>Assembly</strong> en .NET es la unidad de despliegue (un archivo <code>.dll</code> o <code>.exe</code>). Contiene:</p>
+      <ul>
+        <li><strong>Manifest</strong>: nombre del assembly, versión, cultura, y referencias a otros assemblies.</li>
+        <li><strong>Metadatos de tipos</strong>: descripción de todas las clases, métodos, propiedades y sus firmas.</li>
+        <li><strong>Código CIL</strong>: las instrucciones del programa en lenguaje intermedio.</li>
+        <li><strong>Recursos</strong>: imágenes, strings localizados, etc.</li>
+      </ul>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 3. CTS / CLS / CIL -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="cts-cls">
+      <h2><span class="section-num">03</span>CTS, CLS y CIL</h2>
+      <div class="topic-divider"></div>
+
+      <h3>Common Type System (CTS)</h3>
+      <p>El CTS define las reglas que deben seguir todos los lenguajes que corren sobre .NET. Especifica cómo se declaran los tipos, cómo funcionan, su jerarquía y su representación en memoria. Gracias al CTS, un tipo definido en C# puede ser consumido desde F# o VB.NET sin conversiones.</p>
+
+      <p>El CTS divide todos los tipos en dos categorías fundamentales:</p>
+      <ul>
+        <li><strong>Value types</strong>: almacenados por valor en el stack (o inline en otros objetos). Incluyen: primitivos (<code>int</code>, <code>double</code>, <code>bool</code>), <code>struct</code>, y <code>enum</code>.</li>
+        <li><strong>Reference types</strong>: almacenados en el heap; la variable contiene una referencia (puntero). Incluyen: <code>class</code>, <code>interface</code>, <code>delegate</code>, arrays, <code>string</code>.</li>
+      </ul>
+
+      <h3>Common Language Specification (CLS)</h3>
+      <p>El CLS es un subconjunto del CTS. Define las reglas mínimas que debe seguir un tipo para ser consumible desde cualquier lenguaje .NET compatible. Por ejemplo, un método <code>public</code> no debería exponer tipos sin signo (<code>uint</code>) en su interfaz pública, porque VB.NET no los soportaba históricamente.</p>
+
+      <h3>Common Intermediate Language (CIL)</h3>
+      <p>CIL (antes llamado MSIL) es el lenguaje de bytecode que genera el compilador de C#. Es orientado a stack: las operaciones toman operandos de una pila virtual y depositan resultados en ella. El JIT transforma CIL a instrucciones nativas.</p>
+
+<pre data-lang="CIL"><code><span class="cm">// C# original:</span>
+<span class="cm">// static int Sumar(int a, int b) => a + b;</span>
+
+<span class="cm">// CIL generado (simplificado):</span>
+.method static int32 Sumar(int32 a, int32 b) cil managed {
+    ldarg.0    <span class="cm">// cargar 'a' en la pila</span>
+    ldarg.1    <span class="cm">// cargar 'b' en la pila</span>
+    add        <span class="cm">// pop 'a' y 'b', push 'a+b'</span>
+    ret        <span class="cm">// retornar el valor de la pila</span>
+}</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 4. JIT vs AOT -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="jit-aot">
+      <h2><span class="section-num">04</span>JIT vs AOT Compilation</h2>
+      <div class="topic-divider"></div>
+
+      <h3>Just-In-Time (JIT)</h3>
+      <p>El compilador JIT de .NET (llamado <strong>RyuJIT</strong> desde .NET 4.6) compila métodos CIL a código nativo la primera vez que son invocados. El código nativo se cachea en memoria; las siguientes invocaciones del mismo método usan el código ya compilado.</p>
+
+      <p>Ventajas del JIT:</p>
+      <ul>
+        <li>Puede optimizar para el hardware exacto donde se ejecuta (instrucciones AVX512, etc.).</li>
+        <li>Puede hacer optimizaciones Profile-Guided en caliente (con <strong>tiered compilation</strong>).</li>
+        <li>No requiere compilar por anticipado para cada plataforma.</li>
+      </ul>
+
+      <h3>Tiered Compilation</h3>
+      <p>Desde .NET Core 3.0, el JIT usa compilación por niveles: la primera compilación es rápida (Tier 0, poca optimización). Si el método se llama con frecuencia, el runtime lo recompila con optimizaciones agresivas (Tier 1). Esto equilibra tiempo de startup vs rendimiento en caliente.</p>
+
+      <h3>Ahead-of-Time (AOT) — Native AOT</h3>
+      <p>Desde .NET 7, .NET soporta <strong>Native AOT</strong>: el código C# se compila directamente a código nativo en tiempo de build, eliminando el JIT completamente. Esto produce:</p>
+      <ul>
+        <li>Ejecutables completamente autónomos (sin runtime instalado).</li>
+        <li>Startup casi instantáneo (crítico en lambdas serverless).</li>
+        <li>Menor uso de memoria (sin metadata de JIT).</li>
+        <li>Limitaciones: sin Reflection plena, sin generación de código en runtime, sin <code>dynamic</code>.</li>
+      </ul>
+
+      <table>
+        <tr><th></th><th>JIT</th><th>Native AOT</th><th>ReadyToRun (R2R)</th></tr>
+        <tr><td>Cuando se compila</td><td>En ejecución</td><td>En build</td><td>En build (parcial)</td></tr>
+        <tr><td>Startup</td><td>Lento</td><td>Muy rápido</td><td>Moderado</td></tr>
+        <tr><td>Rendimiento peak</td><td>Alto (tiered)</td><td>Alto</td><td>Moderado</td></tr>
+        <tr><td>Reflection</td><td>Completa</td><td>Limitada</td><td>Completa</td></tr>
+        <tr><td>Tamaño</td><td>Pequeño (solo CIL)</td><td>Grande (incluye runtime)</td><td>Mediano</td></tr>
+      </table>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 5. GARBAGE COLLECTOR -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="gc">
+      <h2><span class="section-num">05</span>Garbage Collector</h2>
+      <div class="topic-divider"></div>
+
+      <p>El Garbage Collector (GC) de .NET es uno de los más sofisticados del mundo. Libera automáticamente memoria de objetos que ya no son accesibles, sin acción del programador. Pero entender cómo funciona internamente es crítico para escribir código de alto rendimiento.</p>
+
+      <h3>El Managed Heap y las Generaciones</h3>
+      <p>El GC divide el heap en <strong>tres generaciones</strong> basándose en la hipótesis generacional: <em>la mayoría de los objetos mueren jóvenes</em>.</p>
+
+      <div class="diagram">
+        <div class="diagram-title">Generaciones del GC</div>
+        <div class="gc-gen">
+          <div class="gc-box" style="background:rgba(0,230,118,.08); border:1px solid rgba(0,230,118,.3);">
+            <div class="gc-label" style="color:var(--green)">Gen 0</div>
+            <div class="gc-size">~256 KB</div>
+            <div class="gc-desc">Objetos recién asignados. GC aquí es muy frecuente y muy rápido (&lt;1ms). La mayoría mueren aquí.</div>
+          </div>
+          <div class="gc-box" style="background:rgba(255,214,10,.08); border:1px solid rgba(255,214,10,.3);">
+            <div class="gc-label" style="color:var(--yellow)">Gen 1</div>
+            <div class="gc-size">~2 MB</div>
+            <div class="gc-desc">Objetos que sobrevivieron un GC de Gen 0. Buffer entre Gen 0 y Gen 2. GC menos frecuente.</div>
+          </div>
+          <div class="gc-box" style="background:rgba(255,107,53,.08); border:1px solid rgba(255,107,53,.3);">
+            <div class="gc-label" style="color:var(--orange)">Gen 2</div>
+            <div class="gc-size">Sin límite</div>
+            <div class="gc-desc">Objetos de larga vida: cachés, singletons, datos de aplicación. GC aquí es costoso (puede tardar ms o segundos en apps grandes).</div>
+          </div>
+          <div class="gc-box" style="background:rgba(191,90,242,.08); border:1px solid rgba(191,90,242,.3);">
+            <div class="gc-label" style="color:var(--purple)">LOH</div>
+            <div class="gc-size">&gt;85 KB</div>
+            <div class="gc-desc">Large Object Heap. Objetos grandes van directamente aquí. No se compacta por defecto. Causa fragmentación.</div>
+          </div>
+        </div>
+      </div>
+
+      <h3>El Algoritmo del GC — Mark and Compact</h3>
+      <p>Cuando el GC se activa para una generación, ejecuta tres fases:</p>
+      <ol>
+        <li><strong>Mark (Marcado)</strong>: comenzando desde las <em>GC roots</em> (variables estáticas, variables locales en stack, handles de GC), el GC recorre el grafo de objetos marcando todos los alcanzables.</li>
+        <li><strong>Sweep (Barrido)</strong>: los objetos no marcados son considerados muertos. Su memoria queda disponible.</li>
+        <li><strong>Compact (Compactación)</strong>: los objetos vivos se mueven para eliminar huecos, actualizando todas las referencias. Esto evita fragmentación y mejora la localidad.</li>
+      </ol>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ GC y Pausas (Stop-The-World)</div>
+        <p style="margin:0">Durante la mayoría de las fases del GC, los threads de la aplicación se <strong>pausan</strong> ("stop-the-world"). En .NET el GC es parcialmente concurrente (puede hacer parte del trabajo con los threads corriendo), pero las pausas completas son inevitables. Para aplicaciones de baja latencia (trading, tiempo real), esto importa: diseña para minimizar allocations en el hot path.</p>
+      </div>
+
+      <h3>Modos del GC</h3>
+      <table>
+        <tr><th>Modo</th><th>Descripción</th><th>Cuándo usar</th></tr>
+        <tr><td>Workstation GC</td><td>Un único heap, colecciones frecuentes, pausas cortas</td><td>Aplicaciones de escritorio, baja concurrencia</td></tr>
+        <tr><td>Server GC</td><td>Un heap por core de CPU, mayor throughput, posibles pausas más largas</td><td>APIs web, servicios, alta concurrencia</td></tr>
+        <tr><td>Background GC</td><td>Gen 2 se colecta en background mientras Gen 0/1 siguen funcionando</td><td>Default en .NET moderno</td></tr>
+      </table>
+
+      <h3>IDisposable y el Finalizer</h3>
+      <p>Para recursos no gestionados (file handles, sockets, conexiones), el GC solo libera la memoria del objeto, pero no el recurso externo. El patrón <code>IDisposable</code> + <code>using</code> permite liberación determinista:</p>
+
+<pre data-lang="C#"><code><span class="cm">// El patrón IDisposable correcto (Dispose Pattern)</span>
+<span class="kw">public class</span> <span class="ty">GestorRecurso</span> : <span class="ty">IDisposable</span>
+{
+    <span class="kw">private bool</span> _disposed = <span class="bool">false</span>;
+    <span class="kw">private</span> <span class="ty">SafeHandle</span> _recurso = <span class="kw">new</span> <span class="ty">SafeFileHandle</span>(<span class="ty">IntPtr</span>.Zero, <span class="bool">true</span>);
+
+    <span class="kw">public void</span> <span class="fn">Dispose</span>()
+    {
+        <span class="fn">Dispose</span>(<span class="kw">true</span>);
+        <span class="ty">GC</span>.<span class="fn">SuppressFinalize</span>(<span class="kw">this</span>); <span class="cm">// evitar doble liberación</span>
+    }
+
+    <span class="kw">protected virtual void</span> <span class="fn">Dispose</span>(<span class="kw">bool</span> disposing)
+    {
+        <span class="kw">if</span> (!_disposed)
+        {
+            <span class="kw">if</span> (disposing)
+                _recurso.<span class="fn">Dispose</span>(); <span class="cm">// liberar recursos gestionados</span>
+            _disposed = <span class="kw">true</span>;
+        }
+    }
+}
+
+<span class="cm">// Uso idiomático con using (garantiza Dispose incluso ante excepciones)</span>
+<span class="kw">using var</span> gestor = <span class="kw">new</span> <span class="ty">GestorRecurso</span>(); <span class="cm">// C# 8+ using declaration</span>
+<span class="cm">// gestor.Dispose() se llama al salir del scope</span></code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 6. VALUE TYPES vs REFERENCE TYPES -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="value-ref">
+      <h2><span class="section-num">06</span>Value Types vs Reference Types</h2>
+      <div class="topic-divider"></div>
+
+      <p>Esta distinción es central en .NET y afecta el rendimiento, semántica de copia y gestión de memoria de forma fundamental.</p>
+
+      <table>
+        <tr><th></th><th>Value Types</th><th>Reference Types</th></tr>
+        <tr><td>Declarados con</td><td><code>struct</code>, <code>enum</code>, primitivos</td><td><code>class</code>, <code>interface</code>, <code>delegate</code>, arrays</td></tr>
+        <tr><td>Almacenamiento</td><td>Stack (variables locales) o inline en heap (como campo de clase)</td><td>Heap; la variable es un puntero al objeto</td></tr>
+        <tr><td>Semántica de copia</td><td>Copia por valor (deep copy del struct)</td><td>Copia la referencia (ambas variables apuntan al mismo objeto)</td></tr>
+        <tr><td>Valor por defecto</td><td>Ceros (0, false, \0...)</td><td><code>null</code></td></tr>
+        <tr><td>Herencia</td><td>Solo de interfaces (implícitamente de <code>System.ValueType</code>)</td><td>Herencia de clases e interfaces</td></tr>
+        <tr><td>Nullability</td><td>No nullable por defecto (usar <code>Nullable&lt;T&gt;</code> / <code>int?</code>)</td><td>Nullable por defecto</td></tr>
+      </table>
+
+<pre data-lang="C#"><code><span class="cm">// Value type: copia independiente</span>
+<span class="kw">struct</span> <span class="ty">Punto</span> { <span class="kw">public int</span> X, Y; }
+
+<span class="ty">Punto</span> p1 = <span class="kw">new</span> <span class="ty">Punto</span> { X = <span class="nm">1</span>, Y = <span class="nm">2</span> };
+<span class="ty">Punto</span> p2 = p1;  <span class="cm">// copia completa</span>
+p2.X = <span class="nm">99</span>;      <span class="cm">// p1.X sigue siendo 1</span>
+
+<span class="cm">// Reference type: referencia compartida</span>
+<span class="kw">class</span> <span class="ty">Rectangulo</span> { <span class="kw">public int</span> Ancho, Alto; }
+
+<span class="ty">Rectangulo</span> r1 = <span class="kw">new</span> <span class="ty">Rectangulo</span> { Ancho = <span class="nm">10</span>, Alto = <span class="nm">5</span> };
+<span class="ty">Rectangulo</span> r2 = r1;  <span class="cm">// copia la referencia</span>
+r2.Ancho = <span class="nm">99</span>;       <span class="cm">// r1.Ancho TAMBIÉN es 99 (mismo objeto)</span></code></pre>
+
+      <h3>Boxing y Unboxing</h3>
+      <p>Cuando un value type se almacena en una variable de tipo <code>object</code> (o interface), ocurre <strong>boxing</strong>: se asigna un objeto en el heap que envuelve el valor. Es una operación cara que genera presión sobre el GC. <strong>Unboxing</strong> es la operación inversa.</p>
+
+<pre data-lang="C#"><code><span class="kw">int</span> n = <span class="nm">42</span>;
+<span class="kw">object</span> obj = n;       <span class="cm">// boxing: asignación en heap</span>
+<span class="kw">int</span> m = (<span class="kw">int</span>) obj;    <span class="cm">// unboxing: extracción del valor</span>
+
+<span class="cm">// ❌ Antipatrón: boxing masivo en colecciones no genéricas</span>
+<span class="ty">ArrayList</span> lista = <span class="kw">new</span> <span class="ty">ArrayList</span>();
+lista.<span class="fn">Add</span>(<span class="nm">1</span>);  <span class="cm">// boxing de cada int</span>
+lista.<span class="fn">Add</span>(<span class="nm">2</span>);  <span class="cm">// boxing de cada int</span>
+
+<span class="cm">// ✅ Correcto: generics evitan boxing</span>
+<span class="ty">List</span>&lt;<span class="kw">int</span>&gt; lista2 = <span class="kw">new</span> <span class="ty">List</span>&lt;<span class="kw">int</span>&gt;();
+lista2.<span class="fn">Add</span>(<span class="nm">1</span>);  <span class="cm">// sin boxing</span></code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 7. MODELO DE MEMORIA -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="memory-model">
+      <h2><span class="section-num">07</span>Modelo de Memoria .NET</h2>
+      <div class="topic-divider"></div>
+
+      <p>El modelo de memoria de .NET define las garantías sobre el orden en que las escrituras en memoria son visibles entre threads. A diferencia de C++, .NET provee garantías más fuertes por defecto.</p>
+
+      <h3>Reglas Clave</h3>
+      <ul>
+        <li>Las escrituras en el heap nunca son reordenadas entre sí para el thread que las hace.</li>
+        <li>Las lecturas/escrituras de variables individuales de hasta 4 bytes (8 en 64-bit) en posiciones alineadas son atómicas.</li>
+        <li><code>volatile</code> en C# garantiza: (1) la variable no es cacheada en registros, (2) las operaciones no son reordenadas por encima/debajo de ella por el compilador.</li>
+        <li><code>Interlocked</code> provee operaciones atómicas compuestas.</li>
+      </ul>
+
+<pre data-lang="C#"><code><span class="pp">using</span> <span class="ty">System.Threading</span>;
+
+<span class="kw">private volatile bool</span> _running = <span class="bool">true</span>;
+
+<span class="cm">// Interlocked: incremento, decremento, compare-exchange atómicos</span>
+<span class="kw">private int</span> _contador = <span class="nm">0</span>;
+
+<span class="kw">void</span> <span class="fn">Incrementar</span>() =>
+    <span class="ty">Interlocked</span>.<span class="fn">Increment</span>(<span class="kw">ref</span> _contador);  <span class="cm">// atómico</span>
+
+<span class="cm">// Compare-and-swap</span>
+<span class="kw">int</span> actual = _contador;
+<span class="kw">int</span> nuevo = actual + <span class="nm">10</span>;
+<span class="kw">bool</span> exito = <span class="ty">Interlocked</span>.<span class="fn">CompareExchange</span>(
+    <span class="kw">ref</span> _contador, nuevo, actual) == actual;</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 8. SPAN<T> -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="span">
+      <h2><span class="section-num">08</span>Span&lt;T&gt; y Memory&lt;T&gt;</h2>
+      <div class="topic-divider"></div>
+
+      <p><code>Span&lt;T&gt;</code> (introducido en .NET Core 2.1) es una de las características más importantes para rendimiento en .NET moderno. Es una <strong>vista de una región contigua de memoria</strong> — puede apuntar a heap, stack (<code>stackalloc</code>), o memoria no gestionada — sin hacer copias.</p>
+
+<pre data-lang="C#"><code><span class="cm">// Span sobre un array — sin copia</span>
+<span class="kw">int</span>[] array = { <span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>, <span class="nm">4</span>, <span class="nm">5</span> };
+<span class="ty">Span</span>&lt;<span class="kw">int</span>&gt; span = array;
+<span class="ty">Span</span>&lt;<span class="kw">int</span>&gt; slice = span[<span class="nm">1</span>..<span class="nm">3</span>];  <span class="cm">// {2, 3} — sin copia</span>
+
+<span class="cm">// Span sobre stack — alto rendimiento, sin GC pressure</span>
+<span class="ty">Span</span>&lt;<span class="kw">byte</span>&gt; buffer = <span class="kw">stackalloc byte</span>[<span class="nm">256</span>];
+
+<span class="cm">// String slicing sin allocations</span>
+<span class="ty">ReadOnlySpan</span>&lt;<span class="kw">char</span>&gt; texto = <span class="st">"Hola Mundo"</span>.<span class="fn">AsSpan</span>();
+<span class="ty">ReadOnlySpan</span>&lt;<span class="kw">char</span>&gt; hola = texto[..<span class="nm">4</span>];  <span class="cm">// "Hola" sin alloc</span>
+
+<span class="cm">// Parsear sin crear substrings</span>
+<span class="kw">bool</span> ok = <span class="kw">int</span>.<span class="fn">TryParse</span>(texto[<span class="nm">5</span>..], <span class="kw">out int</span> num);</code></pre>
+
+      <div class="box box-info">
+        <div class="box-title">📌 Span vs Memory</div>
+        <p style="margin:0"><code>Span&lt;T&gt;</code> es un <strong>ref struct</strong>: solo puede vivir en el stack, no puede ser campo de una clase, no puede usarse en métodos <code>async</code>. <code>Memory&lt;T&gt;</code> es su versión heap-compatible, usable en <code>async</code> y como campo de clase. Para operaciones en caliente sin contextos async, usa <code>Span&lt;T&gt;</code>.</p>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 9. DELEGATES Y EVENTS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="delegates">
+      <h2><span class="section-num">09</span>Delegates y Events</h2>
+      <div class="topic-divider"></div>
+
+      <p>Los <strong>delegates</strong> son punteros a funciones tipados y seguros de .NET. Encapsulan una referencia a un método (o conjunto de métodos en el caso de multicast). Son la base de LINQ, async/await, y el patrón observer implementado con <code>event</code>.</p>
+
+<pre data-lang="C#"><code><span class="cm">// Delegate personalizado</span>
+<span class="kw">delegate int</span> <span class="ty">Operacion</span>(<span class="kw">int</span> a, <span class="kw">int</span> b);
+
+<span class="kw">static int</span> <span class="fn">Sumar</span>(<span class="kw">int</span> a, <span class="kw">int</span> b) => a + b;
+
+<span class="ty">Operacion</span> op = <span class="fn">Sumar</span>;
+<span class="ty">Console</span>.<span class="fn">WriteLine</span>(op(<span class="nm">3</span>, <span class="nm">4</span>));  <span class="cm">// 7</span>
+
+<span class="cm">// Delegates del sistema — usar en lugar de definir los propios</span>
+<span class="ty">Func</span>&lt;<span class="kw">int</span>, <span class="kw">int</span>, <span class="kw">int</span>&gt; sumar = (<span class="kw">a</span>, <span class="kw">b</span>) => a + b;  <span class="cm">// retorna valor</span>
+<span class="ty">Action</span>&lt;<span class="ty">string</span>&gt;    imprimir = s => <span class="ty">Console</span>.<span class="fn">WriteLine</span>(s); <span class="cm">// sin retorno</span>
+<span class="ty">Predicate</span>&lt;<span class="kw">int</span>&gt;   esPar = n => n % <span class="nm">2</span> == <span class="nm">0</span>;          <span class="cm">// retorna bool</span>
+
+<span class="cm">// Multicast delegate: apunta a múltiples métodos</span>
+<span class="ty">Action</span> multi = <span class="fn">MetodoA</span>;
+multi += <span class="fn">MetodoB</span>;  <span class="cm">// llamar multi() invoca ambos en orden</span>
+multi -= <span class="fn">MetodoA</span>; <span class="cm">// eliminar del multicast</span></code></pre>
+
+      <h3>Events</h3>
+      <p>Un <code>event</code> es un delegate con restricciones: solo la clase que lo declara puede invocarlo (disparo). Los suscriptores externos solo pueden <code>+=</code> o <code>-=</code>. Implementa el patrón Observer.</p>
+
+<pre data-lang="C#"><code><span class="kw">public class</span> <span class="ty">Boton</span>
+{
+    <span class="cm">// Declaración del evento</span>
+    <span class="kw">public event</span> <span class="ty">EventHandler</span>&lt;<span class="ty">ClickEventArgs</span>&gt; Click;
+
+    <span class="kw">protected virtual void</span> <span class="fn">OnClick</span>(<span class="ty">ClickEventArgs</span> e)
+    {
+        Click?.Invoke(<span class="kw">this</span>, e);  <span class="cm">// disparo thread-safe</span>
+    }
+}
+
+<span class="cm">// Suscripción</span>
+<span class="kw">var</span> btn = <span class="kw">new</span> <span class="ty">Boton</span>();
+btn.Click += (<span class="kw">sender</span>, e) => <span class="ty">Console</span>.<span class="fn">WriteLine</span>(<span class="st">"Clic!"</span>);
+btn.Click += <span class="fn">ManejadorDeClick</span>;</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 10. LINQ -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="linq">
+      <h2><span class="section-num">10</span>LINQ en Profundidad</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>Language Integrated Query</strong> es una de las adiciones más impactantes de C# (3.0, 2007). Permite consultar colecciones, bases de datos, XML, APIs REST y cualquier fuente de datos usando una sintaxis uniforme, con soporte del compilador y verificación de tipos en tiempo de compilación.</p>
+
+      <h3>LINQ to Objects — Evaluación Diferida</h3>
+      <p>La mayoría de los operadores LINQ no ejecutan la consulta inmediatamente. Crean una <strong>pipeline de iteración diferida</strong> que se ejecuta solo cuando se itera el resultado (<code>foreach</code>, <code>ToList()</code>, <code>ToArray()</code>, <code>Count()</code>, etc.).</p>
+
+<pre data-lang="C#"><code><span class="kw">var</span> numeros = <span class="ty">Enumerable</span>.<span class="fn">Range</span>(<span class="nm">1</span>, <span class="nm">1000000</span>); <span class="cm">// no asigna 1M ints aún</span>
+
+<span class="kw">var</span> query = numeros
+    .<span class="fn">Where</span>(n => n % <span class="nm">2</span> == <span class="nm">0</span>)       <span class="cm">// filtrar pares</span>
+    .<span class="fn">Select</span>(n => n * n)            <span class="cm">// elevar al cuadrado</span>
+    .<span class="fn">Take</span>(<span class="nm">5</span>);                     <span class="cm">// tomar solo 5</span>
+<span class="cm">// Hasta aquí: NINGÚN cálculo ocurrió</span>
+
+<span class="kw">foreach</span> (<span class="kw">var</span> x <span class="kw">in</span> query)         <span class="cm">// AQUÍ se ejecuta</span>
+    <span class="ty">Console</span>.<span class="fn">WriteLine</span>(x);       <span class="cm">// 4, 16, 36, 64, 100</span>
+
+<span class="cm">// Sintaxis de consulta (query syntax) — equivalente al anterior</span>
+<span class="kw">var</span> query2 = <span class="kw">from</span> n <span class="kw">in</span> numeros
+             <span class="kw">where</span> n % <span class="nm">2</span> == <span class="nm">0</span>
+             <span class="kw">select</span> n * n;</code></pre>
+
+      <h3>Operadores LINQ Fundamentales</h3>
+      <table>
+        <tr><th>Operador</th><th>Descripción</th><th>Ejecuta inmediatamente</th></tr>
+        <tr><td><code>Where</code></td><td>Filtrar elementos</td><td>No</td></tr>
+        <tr><td><code>Select</code></td><td>Transformar elementos</td><td>No</td></tr>
+        <tr><td><code>SelectMany</code></td><td>Aplanar colecciones de colecciones</td><td>No</td></tr>
+        <tr><td><code>OrderBy/ThenBy</code></td><td>Ordenar</td><td>No</td></tr>
+        <tr><td><code>GroupBy</code></td><td>Agrupar por clave</td><td>No</td></tr>
+        <tr><td><code>Join / GroupJoin</code></td><td>Combinar colecciones</td><td>No</td></tr>
+        <tr><td><code>Skip / Take</code></td><td>Paginación</td><td>No</td></tr>
+        <tr><td><code>Distinct / Union / Intersect</code></td><td>Operaciones de conjuntos</td><td>No</td></tr>
+        <tr><td><code>ToList / ToArray / ToDictionary</code></td><td>Materializar resultados</td><td>Sí</td></tr>
+        <tr><td><code>Count / Sum / Average / Min / Max</code></td><td>Agregados</td><td>Sí</td></tr>
+        <tr><td><code>First / Single / Any / All</code></td><td>Elemento único / predicado</td><td>Sí</td></tr>
+      </table>
+
+<pre data-lang="C#"><code><span class="kw">record</span> <span class="ty">Pedido</span>(<span class="kw">int</span> Id, <span class="ty">string</span> Cliente, <span class="kw">decimal</span> Total, <span class="ty">DateTime</span> Fecha);
+
+<span class="ty">List</span>&lt;<span class="ty">Pedido</span>&gt; pedidos = <span class="fn">ObtenerPedidos</span>();
+
+<span class="cm">// Query compleja</span>
+<span class="kw">var</span> reporte = pedidos
+    .<span class="fn">Where</span>(p => p.Fecha.Year == <span class="nm">2024</span>)
+    .<span class="fn">GroupBy</span>(p => p.Cliente)
+    .<span class="fn">Select</span>(g => <span class="kw">new</span>
+    {
+        Cliente = g.Key,
+        TotalPedidos = g.<span class="fn">Count</span>(),
+        Importe = g.<span class="fn">Sum</span>(p => p.Total),
+        Promedio = g.<span class="fn">Average</span>(p => p.Total)
+    })
+    .<span class="fn">OrderByDescending</span>(x => x.Importe)
+    .<span class="fn">Take</span>(<span class="nm">10</span>)
+    .<span class="fn">ToList</span>();</code></pre>
+
+      <h3>LINQ to SQL / Entity Framework</h3>
+      <p>Los mismos operadores LINQ se traducen a SQL cuando se usan sobre un <code>IQueryable&lt;T&gt;</code> (como el DbSet de EF Core). La consulta se ejecuta en la base de datos, no en memoria. La diferencia entre <code>IEnumerable</code> e <code>IQueryable</code> es fundamental:</p>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ IEnumerable vs IQueryable</div>
+        <p><code>IEnumerable&lt;T&gt;</code>: la pipeline se ejecuta en memoria de .NET. Si tienes 1M registros en BD y usas <code>IEnumerable</code>, los traes todos a memoria y filtras en C#.</p>
+        <p style="margin:0"><code>IQueryable&lt;T&gt;</code>: la pipeline se traduce a SQL y se ejecuta en la BD. Solo traes los datos que necesitas. Siempre usa <code>IQueryable</code> con EF Core hasta que necesites materializar.</p>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 11. GENERICS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="generics">
+      <h2><span class="section-num">11</span>Generics</h2>
+      <div class="topic-divider"></div>
+
+      <p>Los generics de C# permiten definir tipos y métodos parametrizados. A diferencia de Java (borrado de tipos), .NET <strong>mantiene la información de tipo en tiempo de ejecución</strong>: un <code>List&lt;int&gt;</code> es un tipo distinto a <code>List&lt;string&gt;</code> a nivel de CLR.</p>
+
+<pre data-lang="C#"><code><span class="cm">// Clase genérica con constraintss</span>
+<span class="kw">public class</span> <span class="ty">Repositorio</span>&lt;T&gt; <span class="kw">where</span> T : <span class="kw">class</span>, <span class="ty">IEntidad</span>, <span class="kw">new</span>()
+{
+    <span class="kw">private readonly</span> <span class="ty">List</span>&lt;T&gt; _items = <span class="kw">new</span>();
+
+    <span class="kw">public void</span> <span class="fn">Agregar</span>(T item) => _items.<span class="fn">Add</span>(item);
+
+    <span class="kw">public</span> T? <span class="fn">ObtenerPorId</span>(<span class="kw">int</span> id) =>
+        _items.<span class="fn">FirstOrDefault</span>(x => x.Id == id);
+}
+
+<span class="cm">// Constraints disponibles:</span>
+<span class="cm">// where T : class         — reference type</span>
+<span class="cm">// where T : struct        — value type</span>
+<span class="cm">// where T : new()         — tiene constructor sin parámetros</span>
+<span class="cm">// where T : IComparable   — implementa interfaz</span>
+<span class="cm">// where T : BaseClass     — hereda de una clase</span>
+<span class="cm">// where T : notnull       — no puede ser null</span>
+<span class="cm">// where T : unmanaged     — tipo no gestionado (C# 7.3+)</span></code></pre>
+
+      <h3>Covarianza y Contravarianza</h3>
+      <p>Permiten tratar interfaces/delegates genéricos de forma polimórfica:</p>
+<pre data-lang="C#"><code><span class="cm">// out = covarianza: IEnumerable&lt;string&gt; es IEnumerable&lt;object&gt;</span>
+<span class="ty">IEnumerable</span>&lt;<span class="ty">string</span>&gt; strings = <span class="kw">new</span> <span class="ty">List</span>&lt;<span class="ty">string</span>&gt; { <span class="st">"a"</span> };
+<span class="ty">IEnumerable</span>&lt;<span class="kw">object</span>&gt; objs = strings;  <span class="cm">// válido por covarianza</span>
+
+<span class="cm">// in = contravarianza: Action&lt;object&gt; es Action&lt;string&gt;</span>
+<span class="ty">Action</span>&lt;<span class="kw">object</span>&gt; actObj = o => <span class="ty">Console</span>.<span class="fn">WriteLine</span>(o);
+<span class="ty">Action</span>&lt;<span class="ty">string</span>&gt; actStr = actObj; <span class="cm">// válido por contravarianza</span></code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 12. REFLECTION -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="reflection">
+      <h2><span class="section-num">12</span>Reflection y Metadatos</h2>
+      <div class="topic-divider"></div>
+
+      <p>La Reflection permite inspeccionar y manipular tipos, métodos, propiedades y atributos <strong>en tiempo de ejecución</strong>. Es la base de frameworks como ASP.NET Core (DI, routing, model binding), Entity Framework (mapeo de entidades), y herramientas de serialización.</p>
+
+<pre data-lang="C#"><code><span class="pp">using</span> <span class="ty">System.Reflection</span>;
+
+<span class="ty">Type</span> tipo = <span class="kw">typeof</span>(<span class="ty">MiClase</span>);
+
+<span class="cm">// Inspeccionar propiedades</span>
+<span class="kw">foreach</span> (<span class="kw">var</span> prop <span class="kw">in</span> tipo.<span class="fn">GetProperties</span>())
+    <span class="ty">Console</span>.<span class="fn">WriteLine</span>($<span class="st">"{prop.Name}: {prop.PropertyType.Name}"</span>);
+
+<span class="cm">// Invocar método por nombre (invocación dinámica)</span>
+<span class="kw">var</span> instancia = <span class="ty">Activator</span>.<span class="fn">CreateInstance</span>(tipo);
+<span class="kw">var</span> metodo = tipo.<span class="fn">GetMethod</span>(<span class="st">"MiMetodo"</span>);
+metodo?.<span class="fn">Invoke</span>(instancia, <span class="kw">new object</span>[] { <span class="nm">42</span> });
+
+<span class="cm">// Leer atributos custom</span>
+<span class="kw">var</span> attr = tipo.<span class="fn">GetCustomAttribute</span>&lt;<span class="ty">DescripcionAttribute</span>&gt;();
+<span class="ty">Console</span>.<span class="fn">WriteLine</span>(attr?.Texto);
+
+<span class="cm">// Crear instancia desde nombre de tipo (deserialización, plugins)</span>
+<span class="ty">Type</span>? tipoPlugin = <span class="ty">Type</span>.<span class="fn">GetType</span>(<span class="st">"MiNamespace.MiPlugin, MiAssembly"</span>);
+<span class="kw">if</span> (tipoPlugin != <span class="kw">null</span>)
+{
+    <span class="kw">var</span> plugin = (<span class="ty">IPlugin</span>?) <span class="ty">Activator</span>.<span class="fn">CreateInstance</span>(tipoPlugin);
+    plugin?.<span class="fn">Ejecutar</span>();
+}</code></pre>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Reflection tiene Costo</div>
+        <p style="margin:0">La Reflection es significativamente más lenta que el acceso directo. Para hot paths, usa caching de <code>MethodInfo</code>/<code>PropertyInfo</code>, o mejor aún, genera código con <code>Expression trees</code> o <strong>Source Generators</strong> (C# 9+) que producen código en tiempo de compilación sin overhead en runtime.</p>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 13. ATTRIBUTES -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="attributes">
+      <h2><span class="section-num">13</span>Attributes</h2>
+      <div class="topic-divider"></div>
+
+      <p>Los <strong>Attributes</strong> son metadatos declarativos que se aplican a tipos, métodos, propiedades, parámetros, etc. Se leen en tiempo de ejecución via Reflection o en tiempo de compilación via Source Generators o Analyzers.</p>
+
+<pre data-lang="C#"><code><span class="cm">// Definir un attribute personalizado</span>
+[<span class="ty">AttributeUsage</span>(<span class="ty">AttributeTargets</span>.Class | <span class="ty">AttributeTargets</span>.Method)]
+<span class="kw">public class</span> <span class="ty">AuditoriaAttribute</span> : <span class="ty">Attribute</span>
+{
+    <span class="kw">public string</span> Nivel { <span class="kw">get</span>; }
+    <span class="kw">public</span> <span class="fn">AuditoriaAttribute</span>(<span class="kw">string</span> nivel = <span class="st">"Info"</span>) => Nivel = nivel;
+}
+
+<span class="cm">// Uso del attribute</span>
+[<span class="at">Auditoria</span>(<span class="st">"Warning"</span>)]
+<span class="kw">public class</span> <span class="ty">PagoService</span>
+{
+    [<span class="at">Auditoria</span>]
+    <span class="kw">public void</span> <span class="fn">ProcesarPago</span>(<span class="kw">decimal</span> monto) { <span class="cm">/* ... */</span> }
+}
+
+<span class="cm">// Attributes del sistema más importantes:</span>
+[<span class="at">Obsolete</span>(<span class="st">"Usar NuevoMetodo() en su lugar"</span>)]   <span class="cm">// advertencia de compilador</span>
+[<span class="at">Serializable</span>]                                  <span class="cm">// serialización binaria</span>
+[<span class="at">JsonPropertyName</span>(<span class="st">"nombre_json"</span>)]              <span class="cm">// System.Text.Json</span>
+[<span class="at">Required</span>], [<span class="at">Range</span>(<span class="nm">1</span>, <span class="nm">100</span>)]                    <span class="cm">// Data Annotations</span>
+[<span class="at">HttpGet</span>], [<span class="at">Route</span>(<span class="st">"api/v1"</span>)]                   <span class="cm">// ASP.NET Core</span></code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 14. PATTERN MATCHING -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="pattern-matching">
+      <h2><span class="section-num">14</span>Pattern Matching</h2>
+      <div class="topic-divider"></div>
+
+      <p>El pattern matching en C# ha evolucionado enormemente desde C# 7 hasta C# 12. Permite desestructurar y comprobar tipos/valores de forma expresiva y segura.</p>
+
+<pre data-lang="C#"><code><span class="cm">// is patterns</span>
+<span class="kw">object</span> obj = <span class="st">"Hola"</span>;
+<span class="kw">if</span> (obj <span class="kw">is string</span> s && s.<span class="fn">Length</span> > <span class="nm">0</span>)
+    <span class="ty">Console</span>.<span class="fn">WriteLine</span>(s.<span class="fn">ToUpper</span>());
+
+<span class="cm">// switch expression (C# 8)</span>
+<span class="kw">string</span> <span class="fn">Clasificar</span>(<span class="kw">int</span> n) => n <span class="kw">switch</span>
+{
+    < <span class="nm">0</span>         => <span class="st">"negativo"</span>,
+    <span class="nm">0</span>           => <span class="st">"cero"</span>,
+    >= <span class="nm">1</span> and < <span class="nm">10</span> => <span class="st">"pequeño"</span>,  <span class="cm">// relational + and pattern (C# 9)</span>
+    _           => <span class="st">"grande"</span>
+};
+
+<span class="cm">// Type pattern con desestructuración</span>
+<span class="kw">string</span> <span class="fn">Describir</span>(<span class="kw">object</span> forma) => forma <span class="kw">switch</span>
+{
+    <span class="ty">Circulo</span> { Radio: > <span class="nm">5</span> } c    => $<span class="st">"Círculo grande r={c.Radio}"</span>,
+    <span class="ty">Circulo</span> c                    => $<span class="st">"Círculo r={c.Radio}"</span>,
+    <span class="ty">Rectangulo</span> { Ancho: <span class="kw">var</span> w, Alto: <span class="kw">var</span> h } => $<span class="st">"Rect {w}x{h}"</span>,
+    <span class="kw">null</span>                         => <span class="st">"nulo"</span>,
+    _                            => <span class="st">"desconocido"</span>
+};
+
+<span class="cm">// List pattern (C# 11)</span>
+<span class="kw">int</span>[] nums = { <span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span> };
+<span class="kw">if</span> (nums <span class="kw">is</span> [<span class="nm">1</span>, .., <span class="nm">3</span>])  <span class="cm">// empieza en 1, termina en 3</span>
+    <span class="ty">Console</span>.<span class="fn">WriteLine</span>(<span class="st">"Match"</span>);</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 15. RECORDS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="records">
+      <h2><span class="section-num">15</span>Records y Tipos Inmutables</h2>
+      <div class="topic-divider"></div>
+
+      <p><code>record</code> (C# 9) es un tipo especial de clase diseñado para <strong>inmutabilidad y comparación por valor</strong>. El compilador genera automáticamente: constructor, propiedades <code>init</code>-only, <code>Equals</code>, <code>GetHashCode</code>, <code>ToString</code>, y el operador <code>with</code>.</p>
+
+<pre data-lang="C#"><code><span class="cm">// Record class (reference type)</span>
+<span class="kw">public record</span> <span class="ty">Persona</span>(<span class="ty">string</span> Nombre, <span class="kw">int</span> Edad);
+
+<span class="kw">var</span> p1 = <span class="kw">new</span> <span class="ty">Persona</span>(<span class="st">"Ana"</span>, <span class="nm">30</span>);
+<span class="kw">var</span> p2 = <span class="kw">new</span> <span class="ty">Persona</span>(<span class="st">"Ana"</span>, <span class="nm">30</span>);
+
+<span class="ty">Console</span>.<span class="fn">WriteLine</span>(p1 == p2);      <span class="cm">// true — comparación por valor</span>
+<span class="ty">Console</span>.<span class="fn">WriteLine</span>(p1);            <span class="cm">// Persona { Nombre = Ana, Edad = 30 }</span>
+
+<span class="cm">// with expression: clonar con modificaciones</span>
+<span class="kw">var</span> p3 = p1 <span class="kw">with</span> { Edad = <span class="nm">31</span> };   <span class="cm">// nuevo objeto, Nombre copiado</span>
+
+<span class="cm">// Record struct (value type, C# 10)</span>
+<span class="kw">public record struct</span> <span class="ty">Punto</span>(<span class="kw">double</span> X, <span class="kw">double</span> Y);
+
+<span class="cm">// Ideal para: DTOs, Value Objects en DDD, resultados inmutables</span></code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 16. ASYNC / AWAIT -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="async">
+      <h2><span class="section-num">16</span>Async / Await</h2>
+      <div class="topic-divider"></div>
+
+      <p><code>async</code>/<code>await</code> es la característica más transformadora de C# 5. Permite escribir código asíncrono con la estructura visual del código síncrono, sin callbacks anidados ni complejidad explícita de threads.</p>
+
+      <h3>¿Qué Ocurre Internamente?</h3>
+      <p>El compilador transforma un método <code>async</code> en una <strong>máquina de estados</strong>. Cada <code>await</code> es un punto de suspensión. Cuando la operación esperada aún no ha terminado, el método retorna el control al llamador (sin bloquear el thread). Cuando la operación completa, la máquina de estados se reanuda, posiblemente en un thread diferente del thread pool.</p>
+
+      <div class="diagram">
+        <div class="diagram-title">Thread Principal vs Async — Comparación de Uso de Thread</div>
+        <div class="async-timeline">
+          <div class="at-row">
+            <div class="at-label">Síncrono</div>
+            <div class="at-bar">
+              <div class="at-fill at-work" style="left:0; width:30%">Trabajo</div>
+              <div class="at-fill" style="left:30%; width:40%; background:rgba(255,71,87,.15); border:1px solid rgba(255,71,87,.3); color:var(--red)">⏳ Bloqueado (I/O)</div>
+              <div class="at-fill at-work" style="left:70%; width:30%">Trabajo</div>
+            </div>
+          </div>
+          <div class="at-row">
+            <div class="at-label">Async/Await</div>
+            <div class="at-bar">
+              <div class="at-fill at-work" style="left:0; width:30%">Trabajo</div>
+              <div class="at-fill at-free" style="left:30%; width:40%"></div>
+              <div class="at-fill at-work" style="left:70%; width:30%">Reanuda</div>
+            </div>
+          </div>
+        </div>
+        <div style="font-size:11px; color:var(--t3); margin-top:8px; font-family:'JetBrains Mono',monospace;">
+          En async: durante el I/O el thread está libre para otras tareas del thread pool
+        </div>
+      </div>
+
+<pre data-lang="C#"><code><span class="cm">// Método async retorna Task&lt;T&gt;</span>
+<span class="kw">public async</span> <span class="ty">Task</span>&lt;<span class="ty">string</span>&gt; <span class="fn">ObtenerDatosAsync</span>(<span class="ty">string</span> url)
+{
+    <span class="cm">// await libera el thread durante la petición HTTP</span>
+    <span class="kw">using var</span> client = <span class="kw">new</span> <span class="ty">HttpClient</span>();
+    <span class="ty">string</span> contenido = <span class="kw">await</span> client.<span class="fn">GetStringAsync</span>(url);
+    
+    <span class="cm">// Este código corre en el thread pool (o mismo contexto si hay SynchronizationContext)</span>
+    <span class="kw">return</span> contenido.<span class="fn">ToUpper</span>();
+}
+
+<span class="cm">// Paralelismo: esperar múltiples tasks</span>
+<span class="kw">var</span> t1 = <span class="fn">ObtenerDatosAsync</span>(<span class="st">"url1"</span>);
+<span class="kw">var</span> t2 = <span class="fn">ObtenerDatosAsync</span>(<span class="st">"url2"</span>);
+<span class="kw">var</span> t3 = <span class="fn">ObtenerDatosAsync</span>(<span class="st">"url3"</span>);
+
+<span class="kw">string</span>[] resultados = <span class="kw">await</span> <span class="ty">Task</span>.<span class="fn">WhenAll</span>(t1, t2, t3); <span class="cm">// 3 en paralelo</span>
+
+<span class="cm">// Async sin capturar SynchronizationContext (mejor rendimiento en libraries)</span>
+<span class="kw">await</span> <span class="fn">OperacionAsync</span>().<span class="fn">ConfigureAwait</span>(<span class="bool">false</span>);</code></pre>
+
+      <div class="box box-danger">
+        <div class="box-title">🚫 Antipatrones Async Comunes</div>
+        <ul style="margin:0">
+          <li><strong>async void</strong>: solo aceptable en event handlers. Las excepciones no se pueden capturar. Usar <code>async Task</code>.</li>
+          <li><strong>.Result / .Wait()</strong>: bloquea el thread sincrónicamente. Puede causar <strong>deadlock</strong> en ASP.NET clásico o contextos con SynchronizationContext.</li>
+          <li><strong>Olvidar await</strong>: <code>var t = MetodoAsync();</code> sin <code>await</code> dispara la tarea pero no espera el resultado. El compilador advierte de esto.</li>
+          <li><strong>Async over sync</strong>: hacer <code>Task.Run(() =&gt; MetodoSincrono())</code> para "simular" async solo mueve el trabajo al thread pool, no libera threads.</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 17. TPL -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="tpl">
+      <h2><span class="section-num">17</span>Task Parallel Library (TPL)</h2>
+      <div class="topic-divider"></div>
+
+      <p>La <strong>Task Parallel Library</strong> provee abstracciones de alto nivel para paralelismo de datos y tareas. Maneja automáticamente el particionado del trabajo y la gestión del thread pool.</p>
+
+<pre data-lang="C#"><code><span class="pp">using</span> <span class="ty">System.Threading.Tasks</span>;
+
+<span class="cm">// Parallel.ForEach: paralelismo de datos</span>
+<span class="kw">var</span> numeros = <span class="ty">Enumerable</span>.<span class="fn">Range</span>(<span class="nm">1</span>, <span class="nm">1000000</span>).<span class="fn">ToList</span>();
+<span class="kw">long</span> suma = <span class="nm">0</span>;
+
+<span class="ty">Parallel</span>.<span class="fn">ForEach</span>(numeros,
+    <span class="kw">new</span> <span class="ty">ParallelOptions</span> { MaxDegreeOfParallelism = <span class="ty">Environment</span>.ProcessorCount },
+    n => <span class="ty">Interlocked</span>.<span class="fn">Add</span>(<span class="kw">ref</span> suma, n));
+
+<span class="cm">// PLINQ: LINQ paralelo</span>
+<span class="kw">var</span> resultado = numeros
+    .<span class="fn">AsParallel</span>()
+    .<span class="fn">WithDegreeOfParallelism</span>(<span class="nm">4</span>)
+    .<span class="fn">Where</span>(n => <span class="fn">EsPrimo</span>(n))
+    .<span class="fn">ToList</span>();
+
+<span class="cm">// Task.Run: ejecutar en thread pool</span>
+<span class="ty">Task</span>&lt;<span class="kw">int</span>&gt; task = <span class="ty">Task</span>.<span class="fn">Run</span>(() => <span class="fn">CalculoIntensivo</span>());
+<span class="kw">int</span> res = <span class="kw">await</span> task;
+
+<span class="cm">// CancellationToken: cancelación cooperativa</span>
+<span class="kw">using var</span> cts = <span class="kw">new</span> <span class="ty">CancellationTokenSource</span>(<span class="fn">TimeSpan</span>.<span class="fn">FromSeconds</span>(<span class="nm">5</span>));
+<span class="kw">await</span> <span class="fn">OperacionLargaAsync</span>(cts.Token);</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 18. THREADING -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="threading">
+      <h2><span class="section-num">18</span>Threading y Sincronización</h2>
+      <div class="topic-divider"></div>
+
+<pre data-lang="C#"><code><span class="pp">using</span> <span class="ty">System.Threading</span>;
+
+<span class="cm">// SemaphoreSlim: limitar concurrencia</span>
+<span class="kw">private</span> <span class="kw">readonly</span> <span class="ty">SemaphoreSlim</span> _semaforo = <span class="kw">new</span>(<span class="nm">3</span>); <span class="cm">// max 3 concurrentes</span>
+
+<span class="kw">async</span> <span class="ty">Task</span> <span class="fn">ProcesarAsync</span>()
+{
+    <span class="kw">await</span> _semaforo.<span class="fn">WaitAsync</span>();
+    <span class="kw">try</span>
+    {
+        <span class="kw">await</span> <span class="fn">TrabajoAsync</span>();
+    }
+    <span class="kw">finally</span>
+    {
+        _semaforo.<span class="fn">Release</span>();  <span class="cm">// siempre liberar</span>
+    }
+}
+
+<span class="cm">// ReaderWriterLockSlim: múltiples lectores, un escritor</span>
+<span class="kw">private</span> <span class="kw">readonly</span> <span class="ty">ReaderWriterLockSlim</span> _lock = <span class="kw">new</span>();
+<span class="kw">private</span> <span class="ty">Dictionary</span>&lt;<span class="ty">string</span>, <span class="kw">int</span>&gt; _cache = <span class="kw">new</span>();
+
+<span class="kw">public int</span> <span class="fn">Leer</span>(<span class="ty">string</span> key)
+{
+    _lock.<span class="fn">EnterReadLock</span>();
+    <span class="kw">try</span> { <span class="kw">return</span> _cache[key]; }
+    <span class="kw">finally</span> { _lock.<span class="fn">ExitReadLock</span>(); }
+}
+
+<span class="kw">public void</span> <span class="fn">Escribir</span>(<span class="ty">string</span> key, <span class="kw">int</span> value)
+{
+    _lock.<span class="fn">EnterWriteLock</span>();
+    <span class="kw">try</span> { _cache[key] = value; }
+    <span class="kw">finally</span> { _lock.<span class="fn">ExitWriteLock</span>(); }
+}
+
+<span class="cm">// ConcurrentDictionary: colección thread-safe</span>
+<span class="kw">var</span> dict = <span class="kw">new</span> <span class="ty">ConcurrentDictionary</span>&lt;<span class="ty">string</span>, <span class="kw">int</span>&gt;();
+dict.<span class="fn">AddOrUpdate</span>(<span class="st">"clave"</span>, <span class="nm">1</span>, (key, old) => old + <span class="nm">1</span>);</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 19. CHANNELS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="channels">
+      <h2><span class="section-num">19</span>Channels y Dataflow</h2>
+      <div class="topic-divider"></div>
+
+      <p><code>System.Threading.Channels</code> implementa el patrón productor-consumidor de forma eficiente y async-friendly. Es la forma moderna de comunicación entre producers y consumers en .NET.</p>
+
+<pre data-lang="C#"><code><span class="pp">using</span> <span class="ty">System.Threading.Channels</span>;
+
+<span class="cm">// Channel ilimitado (cuidado con memoria)</span>
+<span class="kw">var</span> channel = <span class="ty">Channel</span>.<span class="fn">CreateUnbounded</span>&lt;<span class="kw">int</span>&gt;();
+
+<span class="cm">// Channel acotado: backpressure automático</span>
+<span class="kw">var</span> bounded = <span class="ty">Channel</span>.<span class="fn">CreateBounded</span>&lt;<span class="kw">int</span>&gt;(<span class="kw">new</span> <span class="ty">BoundedChannelOptions</span>(<span class="nm">100</span>)
+{
+    FullMode = <span class="ty">BoundedChannelFullMode</span>.Wait  <span class="cm">// bloqueará al productor si lleno</span>
+});
+
+<span class="cm">// Productor</span>
+<span class="kw">async</span> <span class="ty">Task</span> <span class="fn">ProducirAsync</span>(<span class="ty">ChannelWriter</span>&lt;<span class="kw">int</span>&gt; writer)
+{
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nm">0</span>; i < <span class="nm">100</span>; i++)
+    {
+        <span class="kw">await</span> writer.<span class="fn">WriteAsync</span>(i);
+        <span class="kw">await</span> <span class="ty">Task</span>.<span class="fn">Delay</span>(<span class="nm">10</span>);
+    }
+    writer.<span class="fn">Complete</span>();  <span class="cm">// señalizar fin</span>
+}
+
+<span class="cm">// Consumidor</span>
+<span class="kw">async</span> <span class="ty">Task</span> <span class="fn">ConsumirAsync</span>(<span class="ty">ChannelReader</span>&lt;<span class="kw">int</span>&gt; reader)
+{
+    <span class="kw">await foreach</span> (<span class="kw">var</span> item <span class="kw">in</span> reader.<span class="fn">ReadAllAsync</span>())
+        <span class="ty">Console</span>.<span class="fn">WriteLine</span>(item);
+}</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 20. DI -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="di">
+      <h2><span class="section-num">20</span>Dependency Injection</h2>
+      <div class="topic-divider"></div>
+
+      <p>ASP.NET Core incluye un contenedor de DI de primera clase. La DI elimina el acoplamiento entre componentes, facilita el testing y la composición de sistemas.</p>
+
+<pre data-lang="C#"><code><span class="cm">// Registrar servicios</span>
+<span class="kw">var</span> builder = <span class="ty">WebApplication</span>.<span class="fn">CreateBuilder</span>(args);
+
+builder.Services.<span class="fn">AddSingleton</span>&lt;<span class="ty">ICache</span>, <span class="ty">MemoryCache</span>&gt;();
+builder.Services.<span class="fn">AddScoped</span>&lt;<span class="ty">IUsuarioRepository</span>, <span class="ty">UsuarioRepository</span>&gt;();
+builder.Services.<span class="fn">AddTransient</span>&lt;<span class="ty">IEmailService</span>, <span class="ty">SmtpEmailService</span>&gt;();
+
+<span class="cm">// Lifetimes:
+// Singleton  — una instancia por aplicación
+// Scoped     — una instancia por request HTTP
+// Transient  — nueva instancia cada vez que se solicita</span>
+
+<span class="cm">// Inyección por constructor (la forma preferida)</span>
+<span class="kw">public class</span> <span class="ty">PedidoService</span>
+{
+    <span class="kw">private readonly</span> <span class="ty">IUsuarioRepository</span> _usuarios;
+    <span class="kw">private readonly</span> <span class="ty">IEmailService</span> _email;
+
+    <span class="kw">public</span> <span class="fn">PedidoService</span>(<span class="ty">IUsuarioRepository</span> usuarios, <span class="ty">IEmailService</span> email)
+    {
+        _usuarios = usuarios;
+        _email = email;
+    }
+}</code></pre>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Captive Dependencies</div>
+        <p style="margin:0">No inyectes un servicio <code>Scoped</code> en un <code>Singleton</code>. El Singleton vive para siempre y "captura" el Scoped, que debería tener vida de un request. ASP.NET Core detecta esto en desarrollo y lanza excepción. La solución: inyectar <code>IServiceScopeFactory</code> y crear scopes manualmente.</p>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 21. TESTING -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="testing">
+      <h2><span class="section-num">21</span>Testing en .NET</h2>
+      <div class="topic-divider"></div>
+
+      <table>
+        <tr><th>Framework</th><th>Características</th><th>Uso</th></tr>
+        <tr><td>xUnit</td><td>El más usado en .NET moderno. Paralelo por defecto, fixtures, teorías.</td><td>Estándar de la industria .NET</td></tr>
+        <tr><td>NUnit</td><td>Maduro, amplia documentación, setup/teardown explícito.</td><td>Proyectos legacy, equipos Java</td></tr>
+        <tr><td>MSTest</td><td>Integrado con Visual Studio. Menos potente que xUnit.</td><td>Proyectos Microsoft internos</td></tr>
+        <tr><td>Moq</td><td>Mocking library más popular. Basado en expressions y LINQ.</td><td>Mocks para unit testing</td></tr>
+        <tr><td>NSubstitute</td><td>API más simple que Moq. Popular en TDD.</td><td>Alternativa a Moq</td></tr>
+        <tr><td>FluentAssertions</td><td>Assertions legibles en inglés natural.</td><td>Mejorar legibilidad de tests</td></tr>
+      </table>
+
+<pre data-lang="C#"><code><span class="pp">using</span> <span class="ty">Xunit</span>;
+<span class="pp">using</span> <span class="ty">Moq</span>;
+<span class="pp">using</span> <span class="ty">FluentAssertions</span>;
+
+<span class="kw">public class</span> <span class="ty">PedidoServiceTests</span>
+{
+    <span class="kw">private readonly</span> <span class="ty">Mock</span>&lt;<span class="ty">IUsuarioRepository</span>&gt; _repoMock = <span class="kw">new</span>();
+    <span class="kw">private readonly</span> <span class="ty">Mock</span>&lt;<span class="ty">IEmailService</span>&gt; _emailMock = <span class="kw">new</span>();
+
+    [<span class="at">Fact</span>]
+    <span class="kw">public async</span> <span class="ty">Task</span> <span class="fn">CrearPedido_UsuarioValido_EnviaEmail</span>()
+    {
+        <span class="cm">// Arrange</span>
+        _repoMock.<span class="fn">Setup</span>(r => r.<span class="fn">ExisteAsync</span>(<span class="nm">1</span>)).<span class="fn">ReturnsAsync</span>(<span class="bool">true</span>);
+        <span class="kw">var</span> sut = <span class="kw">new</span> <span class="ty">PedidoService</span>(_repoMock.Object, _emailMock.Object);
+
+        <span class="cm">// Act</span>
+        <span class="kw">await</span> sut.<span class="fn">CrearPedidoAsync</span>(<span class="nm">1</span>, <span class="nm">100.0m</span>);
+
+        <span class="cm">// Assert</span>
+        _emailMock.<span class="fn">Verify</span>(e => e.<span class="fn">EnviarAsync</span>(<span class="ty">It</span>.<span class="fn">IsAny</span>&lt;<span class="ty">string</span>&gt;()), <span class="ty">Times</span>.Once);
+    }
+
+    [<span class="at">Theory</span>]
+    [<span class="at">InlineData</span>(<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>)]
+    [<span class="at">InlineData</span>(-<span class="nm">1</span>, -<span class="nm">2</span>, -<span class="nm">3</span>)]
+    [<span class="at">InlineData</span>(<span class="nm">0</span>, <span class="nm">0</span>, <span class="nm">0</span>)]
+    <span class="kw">public void</span> <span class="fn">Sumar_DeberiaRetornarSuma</span>(<span class="kw">int</span> a, <span class="kw">int</span> b, <span class="kw">int</span> esperado)
+    {
+        <span class="kw">var</span> resultado = <span class="ty">MiCalculadora</span>.<span class="fn">Sumar</span>(a, b);
+        resultado.<span class="fn">Should</span>().<span class="fn">Be</span>(esperado);  <span class="cm">// FluentAssertions</span>
+    }
+}</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 22. SEGURIDAD -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="security">
+      <h2><span class="section-num">22</span>Seguridad en .NET</h2>
+      <div class="topic-divider"></div>
+
+      <h3>Criptografía con System.Security.Cryptography</h3>
+<pre data-lang="C#"><code><span class="pp">using</span> <span class="ty">System.Security.Cryptography</span>;
+
+<span class="cm">// Hash SHA-256</span>
+<span class="kw">byte</span>[] datos = <span class="ty">Encoding</span>.UTF8.<span class="fn">GetBytes</span>(<span class="st">"texto a hashear"</span>);
+<span class="kw">byte</span>[] hash = <span class="ty">SHA256</span>.<span class="fn">HashData</span>(datos); <span class="cm">// .NET 6+ API</span>
+
+<span class="cm">// Password hashing con PBKDF2 (usar BCrypt.Net o ASP.NET Identity en prod)</span>
+<span class="kw">string</span> password = <span class="st">"miPassword123"</span>;
+<span class="kw">byte</span>[] salt = <span class="ty">RandomNumberGenerator</span>.<span class="fn">GetBytes</span>(<span class="nm">32</span>);
+<span class="kw">byte</span>[] hashPwd = <span class="ty">Rfc2898DeriveBytes</span>.<span class="fn">Pbkdf2</span>(
+    password, salt, iterations: <span class="nm">350_000</span>,
+    <span class="ty">HashAlgorithmName</span>.SHA256, outputLength: <span class="nm">32</span>);
+
+<span class="cm">// Cifrado AES-256-GCM (autenticado)</span>
+<span class="kw">using var</span> aes = <span class="kw">new</span> <span class="ty">AesGcm</span>(key, tagSizeInBytes: <span class="nm">16</span>);
+aes.<span class="fn">Encrypt</span>(nonce, plaintext, ciphertext, tag);</code></pre>
+
+      <h3>Data Protection API</h3>
+      <p>ASP.NET Core incluye la <strong>Data Protection API</strong> para cifrado de cookies, tokens CSRF y datos sensibles. Gestiona automáticamente la rotación de claves y compatibilidad entre versiones.</p>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 23. PERFORMANCE -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="performance">
+      <h2><span class="section-num">23</span>Performance y Profiling</h2>
+      <div class="topic-divider"></div>
+
+      <h3>Herramientas de Profiling</h3>
+      <ul>
+        <li><strong>BenchmarkDotNet</strong>: el estándar para microbenchmarks. Controla JIT warmup, estadísticas, comparativas.</li>
+        <li><strong>dotnet-trace</strong>: recolecta eventos del runtime (GC, JIT, threads) para análisis.</li>
+        <li><strong>dotnet-counters</strong>: métricas en tiempo real (GC collections, thread pool queue, etc.).</li>
+        <li><strong>PerfView</strong>: herramienta de Microsoft para análisis profundo de performance y GC.</li>
+        <li><strong>Visual Studio Profiler / JetBrains dotTrace</strong>: CPU, memory y I/O profiling visual.</li>
+      </ul>
+
+<pre data-lang="C#"><code><span class="pp">using</span> <span class="ty">BenchmarkDotNet.Attributes</span>;
+<span class="pp">using</span> <span class="ty">BenchmarkDotNet.Running</span>;
+
+[<span class="at">MemoryDiagnoser</span>]   <span class="cm">// muestra allocations</span>
+[<span class="at">RankColumn</span>]        <span class="cm">// rankea los métodos</span>
+<span class="kw">public class</span> <span class="ty">MisBenchmarks</span>
+{
+    <span class="kw">private readonly</span> <span class="kw">int</span>[] _datos = <span class="ty">Enumerable</span>.<span class="fn">Range</span>(<span class="nm">1</span>, <span class="nm">1000</span>).<span class="fn">ToArray</span>();
+
+    [<span class="at">Benchmark</span>(<span class="at">Baseline</span> = <span class="bool">true</span>)]
+    <span class="kw">public int</span> <span class="fn">ConLinq</span>() => _datos.<span class="fn">Where</span>(n => n % <span class="nm">2</span> == <span class="nm">0</span>).<span class="fn">Sum</span>();
+
+    [<span class="at">Benchmark</span>]
+    <span class="kw">public int</span> <span class="fn">ConFor</span>()
+    {
+        <span class="kw">int</span> suma = <span class="nm">0</span>;
+        <span class="kw">foreach</span> (<span class="kw">var</span> n <span class="kw">in</span> _datos)
+            <span class="kw">if</span> (n % <span class="nm">2</span> == <span class="nm">0</span>) suma += n;
+        <span class="kw">return</span> suma;
+    }
+}
+
+<span class="ty">BenchmarkRunner</span>.<span class="fn">Run</span>&lt;<span class="ty">MisBenchmarks</span>&gt;();</code></pre>
+
+      <h3>Técnicas de Optimización .NET</h3>
+      <div class="check-list">
+        <div class="check-list-title">Hot Path Checklist</div>
+        <ul>
+          <li><span class="cl-icon">✅</span>Usar <code>Span&lt;T&gt;</code> para operaciones sobre buffers, evitar copias</li>
+          <li><span class="cl-icon">✅</span>Usar <code>StringBuilder</code> para concatenaciones en bucles</li>
+          <li><span class="cl-icon">✅</span>Preferir <code>struct</code> para tipos pequeños e inmutables (evita heap alloc)</li>
+          <li><span class="cl-icon">✅</span>Usar <code>ArrayPool&lt;T&gt;</code> para buffers temporales de array</li>
+          <li><span class="cl-icon">✅</span>Evitar LINQ en hot paths si la asignación importa — usar loops manuales</li>
+          <li><span class="cl-icon">✅</span>Usar <code>string.Create()</code> para construir strings sin allocations intermedias</li>
+          <li><span class="cl-icon">✅</span>Cachear <code>MethodInfo</code> / delegates compilados de Reflection</li>
+          <li><span class="cl-icon">✅</span>Habilitar Server GC en producción para servicios de alta concurrencia</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 24. ENTREVISTAS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="interviews">
+      <h2><span class="section-num">24</span>Preguntas de Entrevista</h2>
+      <div class="topic-divider"></div>
+
+      <div class="interview-grid">
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Cuál es la diferencia entre <code>class</code> y <code>struct</code> en C#?</div>
+          <div class="iq-a">Las clases son reference types (heap, null permitido, herencia). Los structs son value types (stack/inline, copia por valor, sin herencia de clases). Los structs son mejores para tipos pequeños e inmutables sin identidad propia. El boxeo ocurre al convertir struct a object/interface.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Cómo funciona el Garbage Collector de .NET?</div>
+          <div class="iq-a">El GC usa colección generacional (Gen 0, 1, 2 y LOH). Aplica mark-and-compact: marca objetos alcanzables desde GC roots, barre los muertos, compacta la memoria. Gen 0 se colecta con frecuencia (ms), Gen 2 raramente (puede ser lento). Los destructores/Finalizers retrasan la colección. Usar IDisposable para recursos deterministas.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué es la evaluación diferida en LINQ?</div>
+          <div class="iq-a">La mayoría de operadores LINQ (Where, Select, Take...) no ejecutan la consulta al definirla, sino al iterar el resultado. Esto permite construir pipelines eficientes y composables. La ejecución ocurre en el primer foreach, ToList(), Count(), etc. Si se itera dos veces una IEnumerable, la consulta se ejecuta dos veces.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué hace <code>async/await</code> internamente?</div>
+          <div class="iq-a">El compilador transforma el método async en una máquina de estados. Cada await es un punto de suspensión: si la Task no está completa, el método retorna y libera el thread. Cuando la Task completa, la máquina de estados se reanuda (generalmente en el thread pool). No crea nuevos threads — libera el actual durante operaciones I/O.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Cuándo usar Singleton vs Scoped vs Transient en DI?</div>
+          <div class="iq-a">Singleton: servicios stateless de alto costo (caché, configuración, HttpClientFactory). Scoped: servicios con estado por request (DbContext, Unit of Work). Transient: servicios ligeros sin estado compartido. Cuidado: no inyectar Scoped en Singleton (captive dependency, causa bugs de estado compartido entre requests).</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué son los Records y cuándo usarlos?</div>
+          <div class="iq-a">Records son tipos con comparación por valor, inmutables por defecto, con constructor de copia y ToString generados. Ideales para: DTOs, Value Objects en DDD, resultados inmutables, objetos que representan datos más que comportamiento. El operador "with" permite crear copias con modificaciones. Record struct para evitar heap allocation.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué es el boxing y por qué evitarlo?</div>
+          <div class="iq-a">Boxing ocurre al convertir un value type (int, struct) a object o una interfaz. Implica asignación en el heap, copia del valor, y presión extra sobre el GC. Evitar usando generics (List&lt;int&gt; en lugar de ArrayList), evitar pasar structs a métodos que aceptan object, y usar Span&lt;T&gt; en lugar de arrays de interfaces.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Cuál es la diferencia entre IEnumerable e IQueryable?</div>
+          <div class="iq-a">IEnumerable ejecuta la consulta en memoria .NET: si tienes 1M registros en BD, los trae todos y filtra en C#. IQueryable traduce la expression tree a SQL (o similar) y ejecuta el filtro en la fuente de datos. Siempre usar IQueryable con EF Core hasta materializar con ToList(). Convertir a IEnumerable antes de tiempo carga todos los datos.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+</main>
+
+<script>
+const TODOS = document.querySelectorAll('.toc-item[data-id]').length;
+let done_count = 0;
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('csharp_module_progress') || '{}');
+    document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+      if (saved[item.dataset.id]) { item.classList.add('done'); done_count++; }
+    });
+    updateProgress();
+  } catch(e) {}
+}
+
+function saveProgress() {
+  const state = {};
+  document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+    if (item.classList.contains('done')) state[item.dataset.id] = true;
+  });
+  try { localStorage.setItem('csharp_module_progress', JSON.stringify(state)); } catch(e) {}
+}
+
+function updateProgress() {
+  const pct = TODOS > 0 ? Math.round((done_count / TODOS) * 100) : 0;
+  document.getElementById('toc-pct').textContent = pct + '%';
+  document.getElementById('toc-fill').style.width = pct + '%';
+}
+
+document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+  item.addEventListener('click', () => {
+    if (!item.classList.contains('done')) { item.classList.add('done'); done_count++; saveProgress(); updateProgress(); }
+    closeToc();
+    document.querySelectorAll('.toc-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+
+function markAllDone() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.add('done'));
+  done_count = TODOS; saveProgress(); updateProgress();
+}
+function resetProgress() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.remove('done'));
+  done_count = 0; try { localStorage.removeItem('csharp_module_progress'); } catch(e) {} updateProgress();
+}
+function toggleTheme() {
+  const h = document.documentElement;
+  h.setAttribute('data-theme', h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  try { localStorage.setItem('theme', h.getAttribute('data-theme')); } catch(e) {}
+}
+function openToc() { document.getElementById('toc').classList.add('open'); document.getElementById('toc-overlay').classList.add('show'); }
+function closeToc() { document.getElementById('toc').classList.remove('open'); document.getElementById('toc-overlay').classList.remove('show'); }
+function toggleIQ(card) {
+  card.classList.toggle('open');
+  card.querySelector('.iq-toggle').textContent = card.classList.contains('open') ? '▼ Ocultar' : '▶ Ver respuesta';
+}
+
+const sections = document.querySelectorAll('.topic-section[id]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      document.querySelectorAll('.toc-item').forEach(item => {
+        item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+
+try {
+  const t = localStorage.getItem('theme');
+  if (t) document.documentElement.setAttribute('data-theme', t);
+} catch(e) {}
+loadProgress();
+</script>
+</body>
+</html>

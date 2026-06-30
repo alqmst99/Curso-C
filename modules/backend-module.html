@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Backend Profesional — TechAcademy Pro</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+:root[data-theme="dark"] {
+  --bg:#0a0a0f;--bg2:#0f0f1a;--bg3:#12121e;--bg4:#1a1a2e;
+  --border:#1e1e35;--border2:#2a2a4a;
+  --t1:#e8e8f0;--t2:#8888aa;--t3:#44445a;
+  --acc:#00b4d8;--acc2:#48cae4;
+  --green:#00e676;--orange:#ff6b35;--red:#ff4757;
+  --yellow:#ffd60a;--purple:#bf5af2;--cyan:#00d4ff;--blue:#3b82f6;
+  --code-bg:#0d0d1a;--code-border:#1a1a35;
+}
+:root[data-theme="light"] {
+  --bg:#f0f0f6;--bg2:#ffffff;--bg3:#ffffff;--bg4:#eaeaf4;
+  --border:#dddde8;--border2:#c0c0d8;
+  --t1:#0f0f1a;--t2:#555570;--t3:#aaaacc;
+  --acc:#0077a8;--acc2:#0096c7;
+  --green:#00aa55;--orange:#dd5500;--red:#cc2233;
+  --yellow:#bb8800;--purple:#8833cc;--cyan:#0088cc;--blue:#2563eb;
+  --code-bg:#1a1a2e;--code-border:#2a2a4a;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);line-height:1.7;display:flex}
+
+#toc{width:260px;min-height:100vh;background:var(--bg2);border-right:1px solid var(--border);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;transition:transform .3s;display:flex;flex-direction:column}
+.toc-header{padding:18px 16px 12px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg2);z-index:2}
+.toc-back{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t2);text-decoration:none;margin-bottom:10px;transition:color .15s}
+.toc-back:hover{color:var(--acc)}
+.toc-module-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--t1)}
+.toc-progress-wrap{margin-top:10px}
+.toc-progress-label{display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-bottom:4px;font-family:'JetBrains Mono',monospace}
+.toc-progress-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.toc-progress-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--cyan));border-radius:2px;transition:width .4s ease}
+.toc-list{padding:8px;flex:1}
+.toc-section{font-size:10px;font-weight:600;color:var(--t3);letter-spacing:1.2px;text-transform:uppercase;padding:10px 8px 4px}
+.toc-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;font-size:12.5px;color:var(--t2);cursor:pointer;text-decoration:none;transition:all .15s;margin-bottom:1px;position:relative}
+.toc-item:hover{background:var(--bg4);color:var(--t1)}
+.toc-item.active{background:rgba(0,180,216,.1);color:var(--acc)}
+.toc-item.active::before{content:'';position:absolute;left:0;top:20%;height:60%;width:3px;background:var(--acc);border-radius:0 3px 3px 0}
+.toc-check{width:14px;height:14px;flex-shrink:0;border:1.5px solid var(--border2);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:transparent;transition:all .2s}
+.toc-item.done .toc-check{background:var(--green);border-color:var(--green);color:#fff}
+.toc-footer{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px}
+.toc-btn{flex:1;padding:6px;border-radius:6px;border:1px solid var(--border);background:var(--bg4);color:var(--t2);font-size:11px;cursor:pointer;font-family:inherit;transition:all .15s;text-align:center}
+.toc-btn:hover{border-color:var(--acc);color:var(--acc)}
+
+#main{margin-left:260px;flex:1;min-height:100vh}
+#topbar{position:sticky;top:0;z-index:50;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 32px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.breadcrumb{font-size:12px;color:var(--t2);font-family:'JetBrains Mono',monospace}
+.breadcrumb a{color:var(--acc);text-decoration:none}
+.topbar-right{display:flex;gap:8px}
+.tb-btn{background:var(--bg4);border:1px solid var(--border);border-radius:7px;padding:5px 12px;font-size:12px;color:var(--t2);cursor:pointer;font-family:inherit;transition:all .15s;display:flex;align-items:center;gap:5px;text-decoration:none}
+.tb-btn:hover{border-color:var(--acc);color:var(--t1)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;color:var(--t2);font-size:20px}
+
+#content{max-width:900px;margin:0 auto;padding:40px 32px 80px}
+
+.module-hero{margin-bottom:48px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+.module-hero-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.module-hero h1{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;line-height:1.1;margin-bottom:16px;background:linear-gradient(135deg,var(--t1) 0%,var(--t2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.module-hero p{font-size:16px;color:var(--t2);max-width:680px;line-height:1.7}
+.module-meta-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}
+.meta-chip{background:var(--bg4);border:1px solid var(--border);border-radius:20px;padding:4px 14px;font-size:12px;color:var(--t2);display:flex;align-items:center;gap:5px}
+
+.topic-section{margin-bottom:64px;scroll-margin-top:70px}
+.topic-section h2{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--t1);margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.section-num{font-size:12px;color:var(--acc);font-family:'JetBrains Mono',monospace;background:rgba(0,180,216,.1);border:1px solid rgba(0,180,216,.2);border-radius:4px;padding:2px 8px}
+.topic-divider{height:1px;background:var(--border);margin-bottom:24px}
+h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--t1);margin:28px 0 12px}
+h4{font-size:14px;font-weight:600;color:var(--acc2);text-transform:uppercase;letter-spacing:.8px;margin:20px 0 8px;font-family:'JetBrains Mono',monospace}
+p{color:var(--t2);margin-bottom:14px;font-size:14.5px;line-height:1.8}
+strong{color:var(--t1);font-weight:600}
+em{color:var(--acc2);font-style:italic}
+ul,ol{color:var(--t2);padding-left:22px;margin-bottom:14px}
+li{margin-bottom:6px;font-size:14.5px;line-height:1.7}
+li::marker{color:var(--acc)}
+
+pre{background:var(--code-bg);border:1px solid var(--code-border);border-radius:10px;padding:20px 22px;overflow-x:auto;margin:16px 0 20px;position:relative;font-size:13px;line-height:1.7}
+pre::before{content:attr(data-lang);position:absolute;top:10px;right:14px;font-size:10px;color:var(--t3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1px}
+code{font-family:'JetBrains Mono',monospace;font-size:13px}
+p code,li code{background:var(--bg4);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:12.5px;color:var(--cyan)}
+
+.kw{color:#c792ea}.ty{color:#82aaff}.fn{color:#82aaff}
+.st{color:#c3e88d}.cm{color:#546e7a;font-style:italic}
+.nm{color:#f78c6c}.op{color:#89ddff}.pp{color:#c792ea}
+.at{color:#ffcb6b}.bool{color:#ff9cac}
+
+.box{border-radius:10px;padding:16px 20px;margin:16px 0 20px;border-left:3px solid;font-size:14px}
+.box-info{background:rgba(59,130,246,.07);border-color:var(--blue)}
+.box-warn{background:rgba(255,107,53,.07);border-color:var(--orange)}
+.box-danger{background:rgba(255,71,87,.07);border-color:var(--red)}
+.box-success{background:rgba(0,230,118,.07);border-color:var(--green)}
+.box-note{background:rgba(0,180,216,.07);border-color:var(--acc)}
+.box-title{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;font-family:'JetBrains Mono',monospace}
+.box-info .box-title{color:var(--blue)}
+.box-warn .box-title{color:var(--orange)}
+.box-danger .box-title{color:var(--red)}
+.box-success .box-title{color:var(--green)}
+.box-note .box-title{color:var(--acc)}
+
+.diagram{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:24px;margin:20px 0;overflow-x:auto}
+.diagram-title{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:16px;font-family:'JetBrains Mono',monospace}
+
+table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:13.5px}
+th{background:var(--bg4);border:1px solid var(--border);padding:10px 14px;text-align:left;font-weight:600;color:var(--t1);font-family:'Syne',sans-serif;font-size:13px}
+td{border:1px solid var(--border);padding:9px 14px;color:var(--t2);vertical-align:top}
+tr:hover td{background:var(--bg4)}
+td code{font-size:12px}
+
+.interview-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.iq-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px;cursor:pointer;transition:border-color .2s}
+.iq-card:hover{border-color:var(--border2)}
+.iq-q{font-size:13px;color:var(--t1);font-weight:500;margin-bottom:0}
+.iq-a{font-size:12.5px;color:var(--t2);margin-top:8px;display:none;line-height:1.6}
+.iq-card.open .iq-a{display:block}
+.iq-card.open{border-color:var(--acc)}
+.iq-toggle{font-size:10px;color:var(--acc);margin-top:6px;display:block}
+
+.check-list{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:16px 0}
+.check-list-title{font-size:12px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px}
+.check-list ul{list-style:none;padding:0;margin:0}
+.check-list li{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;margin:0}
+.check-list li:last-child{border-bottom:none}
+.check-list li::before{display:none}
+.cl-icon{flex-shrink:0;margin-top:1px}
+
+/* Architecture diagrams */
+.arch-layers{display:flex;flex-direction:column;gap:4px}
+.arch-layer{border-radius:7px;padding:12px 18px;text-align:center;position:relative}
+.arch-arrow{text-align:center;color:var(--t3);font-size:16px;line-height:1}
+
+.flow-row{display:flex;align-items:center;gap:0;flex-wrap:wrap;overflow-x:auto}
+.flow-box{border-radius:8px;padding:10px 14px;text-align:center;min-width:90px;flex-shrink:0}
+.flow-arrow{padding:0 6px;color:var(--t3);font-size:16px;flex-shrink:0}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+@media(max-width:960px){
+  #toc{transform:translateX(-100%)}
+  #toc.open{transform:translateX(0)}
+  #main{margin-left:0}
+  .hamburger{display:block}
+  #content{padding:24px 20px 60px}
+  .interview-grid{grid-template-columns:1fr}
+  .module-hero h1{font-size:28px}
+}
+#toc-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99}
+@media(max-width:960px){#toc-overlay.show{display:block}}
+:target{scroll-margin-top:70px}
+</style>
+</head>
+<body>
+
+<aside id="toc">
+  <div class="toc-header">
+    <a href="../index.html" class="toc-back">← Volver al Dashboard</a>
+    <div class="toc-module-title">🖥️ Backend Profesional</div>
+    <div class="toc-progress-wrap">
+      <div class="toc-progress-label"><span>Progreso</span><span id="toc-pct">0%</span></div>
+      <div class="toc-progress-bar"><div class="toc-progress-fill" id="toc-fill"></div></div>
+    </div>
+  </div>
+  <nav class="toc-list">
+    <div class="toc-section">ASP.NET Core</div>
+    <a class="toc-item" href="#aspnet" data-id="t1"><div class="toc-check">✓</div>ASP.NET Core — Fundamentos</a>
+    <a class="toc-item" href="#middleware" data-id="t2"><div class="toc-check">✓</div>Middleware Pipeline</a>
+    <a class="toc-item" href="#minimal-api" data-id="t3"><div class="toc-check">✓</div>Minimal APIs</a>
+    <a class="toc-item" href="#controllers" data-id="t4"><div class="toc-check">✓</div>Controllers y Routing</a>
+
+    <div class="toc-section">Datos y ORM</div>
+    <a class="toc-item" href="#efcore" data-id="t5"><div class="toc-check">✓</div>Entity Framework Core</a>
+    <a class="toc-item" href="#dapper" data-id="t6"><div class="toc-check">✓</div>Dapper y Micro-ORMs</a>
+
+    <div class="toc-section">Seguridad</div>
+    <a class="toc-item" href="#rest" data-id="t7"><div class="toc-check">✓</div>REST APIs — Diseño</a>
+    <a class="toc-item" href="#jwt" data-id="t8"><div class="toc-check">✓</div>JWT — JSON Web Tokens</a>
+    <a class="toc-item" href="#oauth2" data-id="t9"><div class="toc-check">✓</div>OAuth2 e Identity</a>
+
+    <div class="toc-section">Patrones y Herramientas</div>
+    <a class="toc-item" href="#mediatr" data-id="t10"><div class="toc-check">✓</div>MediatR y CQRS</a>
+    <a class="toc-item" href="#fluentvalidation" data-id="t11"><div class="toc-check">✓</div>FluentValidation</a>
+    <a class="toc-item" href="#automapper" data-id="t12"><div class="toc-check">✓</div>AutoMapper y Mapeos</a>
+    <a class="toc-item" href="#swagger" data-id="t13"><div class="toc-check">✓</div>Swagger / OpenAPI</a>
+
+    <div class="toc-section">Mensajería</div>
+    <a class="toc-item" href="#redis" data-id="t14"><div class="toc-check">✓</div>Redis — Caché y Pub/Sub</a>
+    <a class="toc-item" href="#rabbitmq" data-id="t15"><div class="toc-check">✓</div>RabbitMQ</a>
+    <a class="toc-item" href="#kafka" data-id="t16"><div class="toc-check">✓</div>Apache Kafka</a>
+    <a class="toc-item" href="#signalr" data-id="t17"><div class="toc-check">✓</div>SignalR</a>
+    <a class="toc-item" href="#grpc" data-id="t18"><div class="toc-check">✓</div>gRPC</a>
+
+    <div class="toc-section">Arquitectura</div>
+    <a class="toc-item" href="#cleanarch" data-id="t19"><div class="toc-check">✓</div>Clean Architecture</a>
+    <a class="toc-item" href="#ddd-backend" data-id="t20"><div class="toc-check">✓</div>DDD en Backend</a>
+    <a class="toc-item" href="#monolith" data-id="t21"><div class="toc-check">✓</div>Monolito Modular</a>
+    <a class="toc-item" href="#microservices" data-id="t22"><div class="toc-check">✓</div>Microservicios</a>
+    <a class="toc-item" href="#resilience" data-id="t23"><div class="toc-check">✓</div>Resiliencia y Polly</a>
+    <a class="toc-item" href="#interviews" data-id="t24"><div class="toc-check">✓</div>Preguntas de Entrevista</a>
+  </nav>
+  <div class="toc-footer">
+    <button class="toc-btn" onclick="toggleTheme()">🌙 Tema</button>
+    <button class="toc-btn" onclick="markAllDone()">✅ Todo</button>
+    <button class="toc-btn" onclick="resetProgress()">↺ Reset</button>
+  </div>
+</aside>
+
+<div id="toc-overlay" onclick="closeToc()"></div>
+
+<main id="main">
+  <header id="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="openToc()">☰</button>
+      <div class="breadcrumb"><a href="../index.html">TechAcademy</a> › Backend Profesional</div>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn" onclick="toggleTheme()">🌙</button>
+      <a href="../index.html" class="tb-btn">← Dashboard</a>
+    </div>
+  </header>
+
+  <div id="content">
+
+    <div class="module-hero">
+      <div class="module-hero-label">Módulo 03 — Servidor y APIs</div>
+      <h1>Backend Profesional</h1>
+      <p>Diseño y construcción de APIs robustas, escalables y seguras con el ecosistema .NET moderno. Desde ASP.NET Core hasta arquitecturas empresariales: Clean Architecture, DDD, microservicios, mensajería asíncrona y resiliencia.</p>
+      <div class="module-meta-row">
+        <span class="meta-chip">📖 24 temas</span>
+        <span class="meta-chip">⏱️ ~90 horas</span>
+        <span class="meta-chip">🎯 Profesional</span>
+        <span class="meta-chip">🔧 .NET 8 / ASP.NET Core</span>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 1. ASP.NET CORE -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="aspnet">
+      <h2><span class="section-num">01</span>ASP.NET Core — Fundamentos</h2>
+      <div class="topic-divider"></div>
+
+      <p>ASP.NET Core es el framework web multiplataforma, open source y de alto rendimiento de Microsoft. Fue una reescritura completa de ASP.NET MVC, diseñada desde cero para ser modular, ligera y ejecutarse en Linux, macOS y Windows.</p>
+
+      <h3>Host y el Ciclo de Vida de la Aplicación</h3>
+      <p>Toda aplicación ASP.NET Core arranca construyendo un <strong>Host</strong>. El Host es responsable de: arrancar el servidor HTTP (Kestrel por defecto), configurar el contenedor de DI, cargar la configuración, y gestionar el ciclo de vida de la app (inicio, shutdown graceful).</p>
+
+<pre data-lang="C#"><code><span class="cm">// Program.cs — .NET 6+ con top-level statements</span>
+<span class="kw">var</span> builder = <span class="ty">WebApplication</span>.<span class="fn">CreateBuilder</span>(args);
+
+<span class="cm">// ─── Registrar servicios en el contenedor DI ───</span>
+builder.Services.<span class="fn">AddControllers</span>();
+builder.Services.<span class="fn">AddEndpointsApiExplorer</span>();
+builder.Services.<span class="fn">AddSwaggerGen</span>();
+builder.Services.<span class="fn">AddDbContext</span>&lt;<span class="ty">AppDbContext</span>&gt;(opt =>
+    opt.<span class="fn">UseNpgsql</span>(builder.Configuration.<span class="fn">GetConnectionString</span>(<span class="st">"Default"</span>)));
+builder.Services.<span class="fn">AddScoped</span>&lt;<span class="ty">IPedidoService</span>, <span class="ty">PedidoService</span>&gt;();
+
+<span class="kw">var</span> app = builder.<span class="fn">Build</span>();  <span class="cm">// construye el contenedor DI y el host</span>
+
+<span class="cm">// ─── Configurar el pipeline de middleware ───</span>
+<span class="kw">if</span> (app.Environment.<span class="fn">IsDevelopment</span>())
+{
+    app.<span class="fn">UseSwagger</span>();
+    app.<span class="fn">UseSwaggerUI</span>();
+}
+
+app.<span class="fn">UseHttpsRedirection</span>();
+app.<span class="fn">UseAuthentication</span>();   <span class="cm">// autenticación ANTES de autorización</span>
+app.<span class="fn">UseAuthorization</span>();
+app.<span class="fn">MapControllers</span>();
+
+<span class="kw">await</span> app.<span class="fn">RunAsync</span>();</code></pre>
+
+      <h3>Kestrel — El Servidor HTTP</h3>
+      <p><strong>Kestrel</strong> es el servidor HTTP cross-platform integrado en ASP.NET Core. Está construido sobre <code>libuv</code> y posteriormente sobre las I/O APIs de .NET para async I/O eficiente. En los benchmarks de TechEmpower, Kestrel consistentemente aparece entre los servidores web más rápidos del mundo.</p>
+      <p>En producción, Kestrel generalmente se usa detrás de un <strong>reverse proxy</strong> (Nginx, Apache o IIS) que gestiona: TLS termination, certificados, rate limiting a nivel de red y static file serving.</p>
+
+      <h3>Configuración Jerárquica</h3>
+      <p>ASP.NET Core tiene un sistema de configuración jerárquico que combina múltiples fuentes (en orden de precedencia creciente):</p>
+      <ol>
+        <li><code>appsettings.json</code></li>
+        <li><code>appsettings.{Environment}.json</code> (Development, Staging, Production)</li>
+        <li>Variables de entorno</li>
+        <li>Command-line arguments</li>
+        <li>Azure Key Vault / AWS Secrets (con proveedores adicionales)</li>
+      </ol>
+
+<pre data-lang="C#"><code><span class="cm">// Enlazar configuración a clases fuertemente tipadas</span>
+<span class="kw">public class</span> <span class="ty">EmailOptions</span>
+{
+    <span class="kw">public const string</span> SectionName = <span class="st">"Email"</span>;
+    <span class="kw">public string</span> SmtpHost { <span class="kw">get; set;</span> } = <span class="st">""</span>;
+    <span class="kw">public int</span> Port { <span class="kw">get; set;</span> }
+    <span class="kw">public string</span> FromAddress { <span class="kw">get; set;</span> } = <span class="st">""</span>;
+}
+
+<span class="cm">// Registrar con Options pattern</span>
+builder.Services.<span class="fn">Configure</span>&lt;<span class="ty">EmailOptions</span>&gt;(
+    builder.Configuration.<span class="fn">GetSection</span>(<span class="ty">EmailOptions</span>.SectionName));
+
+<span class="cm">// Inyectar donde se necesite</span>
+<span class="kw">public class</span> <span class="ty">EmailService</span>(<span class="ty">IOptions</span>&lt;<span class="ty">EmailOptions</span>&gt; opts)
+{
+    <span class="kw">private readonly</span> <span class="ty">EmailOptions</span> _opts = opts.Value;
+}</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 2. MIDDLEWARE -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="middleware">
+      <h2><span class="section-num">02</span>Middleware Pipeline</h2>
+      <div class="topic-divider"></div>
+
+      <p>El <strong>middleware pipeline</strong> es la columna vertebral de ASP.NET Core. Cada request HTTP pasa por una cadena de componentes middleware en orden. Cada middleware puede: ejecutar código antes de pasar al siguiente, invocar el siguiente middleware, ejecutar código después de que el siguiente middleware retorne, o cortocircuitar la cadena (responder directamente sin continuar).</p>
+
+      <div class="diagram">
+        <div class="diagram-title">Flujo del Middleware Pipeline</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--t2);">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <div style="background:rgba(0,180,216,.1);border:1px solid rgba(0,180,216,.3);border-radius:6px;padding:8px 14px;min-width:160px;text-align:center;color:var(--acc)">Request entrante</div>
+          </div>
+          <div style="padding-left:20px;border-left:2px solid var(--border2);margin-left:80px;">
+            <div style="margin-bottom:6px;padding:6px 12px;background:var(--bg4);border-radius:5px;border:1px solid var(--border)">UseExceptionHandler → captura excepciones no manejadas</div>
+            <div style="margin-bottom:6px;padding:6px 12px;background:var(--bg4);border-radius:5px;border:1px solid var(--border)">UseHttpsRedirection → redirige HTTP a HTTPS</div>
+            <div style="margin-bottom:6px;padding:6px 12px;background:var(--bg4);border-radius:5px;border:1px solid var(--border)">UseStaticFiles → sirve archivos estáticos (cortocircuita)</div>
+            <div style="margin-bottom:6px;padding:6px 12px;background:var(--bg4);border-radius:5px;border:1px solid var(--border)">UseRouting → determina qué endpoint responderá</div>
+            <div style="margin-bottom:6px;padding:6px 12px;background:var(--bg4);border-radius:5px;border:1px solid var(--border)">UseAuthentication → identifica quién es el usuario</div>
+            <div style="margin-bottom:6px;padding:6px 12px;background:var(--bg4);border-radius:5px;border:1px solid var(--border)">UseAuthorization → verifica permisos</div>
+            <div style="margin-bottom:6px;padding:6px 12px;background:rgba(0,230,118,.08);border-radius:5px;border:1px solid rgba(0,230,118,.3);color:var(--green)">MapControllers / MapEndpoints → ejecuta el handler</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+            <div style="background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.3);border-radius:6px;padding:8px 14px;min-width:160px;text-align:center;color:var(--green)">Response saliente ←</div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Crear Middleware Personalizado</h3>
+<pre data-lang="C#"><code><span class="cm">// Middleware como clase (forma recomendada)</span>
+<span class="kw">public class</span> <span class="ty">RequestTimingMiddleware</span>(<span class="ty">RequestDelegate</span> next, <span class="ty">ILogger</span>&lt;<span class="ty">RequestTimingMiddleware</span>&gt; logger)
+{
+    <span class="kw">public async</span> <span class="ty">Task</span> <span class="fn">InvokeAsync</span>(<span class="ty">HttpContext</span> context)
+    {
+        <span class="kw">var</span> sw = <span class="ty">Stopwatch</span>.<span class="fn">StartNew</span>();
+        <span class="kw">try</span>
+        {
+            <span class="kw">await</span> next(context);  <span class="cm">// invocar el siguiente middleware</span>
+        }
+        <span class="kw">finally</span>
+        {
+            sw.<span class="fn">Stop</span>();
+            logger.<span class="fn">LogInformation</span>(
+                <span class="st">"{Method} {Path} completó en {ElapsedMs}ms"</span>,
+                context.Request.Method,
+                context.Request.Path,
+                sw.<span class="fn">ElapsedMilliseconds</span>);
+        }
+    }
+}
+
+<span class="cm">// Registrar en Program.cs</span>
+app.<span class="fn">UseMiddleware</span>&lt;<span class="ty">RequestTimingMiddleware</span>&gt;();
+
+<span class="cm">// Middleware inline para casos simples</span>
+app.<span class="fn">Use</span>(<span class="kw">async</span> (context, next) =>
+{
+    context.Response.Headers.<span class="fn">Append</span>(<span class="st">"X-Api-Version"</span>, <span class="st">"1.0"</span>);
+    <span class="kw">await</span> next();
+});</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 3. MINIMAL APIS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="minimal-api">
+      <h2><span class="section-num">03</span>Minimal APIs</h2>
+      <div class="topic-divider"></div>
+
+      <p>Introducidas en .NET 6, las <strong>Minimal APIs</strong> permiten definir endpoints directamente en <code>Program.cs</code> con mínimo boilerplate. Son ideales para microservicios pequeños, prototipos rápidos y APIs simples. Tienen rendimiento equivalente o superior a los Controllers.</p>
+
+<pre data-lang="C#"><code><span class="kw">var</span> builder = <span class="ty">WebApplication</span>.<span class="fn">CreateBuilder</span>(args);
+builder.Services.<span class="fn">AddScoped</span>&lt;<span class="ty">IProductoRepository</span>, <span class="ty">ProductoRepository</span>&gt;();
+
+<span class="kw">var</span> app = builder.<span class="fn">Build</span>();
+
+<span class="cm">// Definición de endpoints</span>
+app.<span class="fn">MapGet</span>(<span class="st">"/productos"</span>, <span class="kw">async</span> (<span class="ty">IProductoRepository</span> repo) =>
+    <span class="ty">Results</span>.<span class="fn">Ok</span>(<span class="kw">await</span> repo.<span class="fn">ObtenerTodosAsync</span>()));
+
+app.<span class="fn">MapGet</span>(<span class="st">"/productos/{id:int}"</span>, <span class="kw">async</span> (<span class="kw">int</span> id, <span class="ty">IProductoRepository</span> repo) =>
+{
+    <span class="kw">var</span> producto = <span class="kw">await</span> repo.<span class="fn">ObtenerPorIdAsync</span>(id);
+    <span class="kw">return</span> producto <span class="kw">is</span> <span class="kw">null</span>
+        ? <span class="ty">Results</span>.<span class="fn">NotFound</span>()
+        : <span class="ty">Results</span>.<span class="fn">Ok</span>(producto);
+});
+
+app.<span class="fn">MapPost</span>(<span class="st">"/productos"</span>, <span class="kw">async</span> (<span class="ty">CrearProductoRequest</span> req, <span class="ty">IProductoRepository</span> repo) =>
+{
+    <span class="kw">var</span> id = <span class="kw">await</span> repo.<span class="fn">CrearAsync</span>(req);
+    <span class="kw">return</span> <span class="ty">Results</span>.<span class="fn">CreatedAtRoute</span>(<span class="st">"GetProducto"</span>, <span class="kw">new</span> { id }, <span class="kw">new</span> { id });
+});
+
+app.<span class="fn">MapPut</span>(<span class="st">"/productos/{id}"</span>, <span class="kw">async</span> (<span class="kw">int</span> id, <span class="ty">ActualizarProductoRequest</span> req,
+    <span class="ty">IProductoRepository</span> repo) =>
+{
+    <span class="kw">if</span> (!<span class="kw">await</span> repo.<span class="fn">ActualizarAsync</span>(id, req)) <span class="kw">return</span> <span class="ty">Results</span>.<span class="fn">NotFound</span>();
+    <span class="kw">return</span> <span class="ty">Results</span>.<span class="fn">NoContent</span>();
+});
+
+app.<span class="fn">MapDelete</span>(<span class="st">"/productos/{id}"</span>, <span class="kw">async</span> (<span class="kw">int</span> id, <span class="ty">IProductoRepository</span> repo) =>
+{
+    <span class="kw">if</span> (!<span class="kw">await</span> repo.<span class="fn">EliminarAsync</span>(id)) <span class="kw">return</span> <span class="ty">Results</span>.<span class="fn">NotFound</span>();
+    <span class="kw">return</span> <span class="ty">Results</span>.<span class="fn">NoContent</span>();
+}).<span class="fn">RequireAuthorization</span>(<span class="st">"Admin"</span>);
+
+<span class="cm">// Agrupar endpoints (organización)</span>
+<span class="kw">var</span> pedidosGroup = app.<span class="fn">MapGroup</span>(<span class="st">"/pedidos"</span>).<span class="fn">RequireAuthorization</span>();
+pedidosGroup.<span class="fn">MapGet</span>(<span class="st">"/"</span>, <span class="fn">ListarPedidosHandler</span>);
+pedidosGroup.<span class="fn">MapPost</span>(<span class="st">"/"</span>, <span class="fn">CrearPedidoHandler</span>);
+
+app.<span class="fn">Run</span>();</code></pre>
+
+      <h3>Organización con Endpoint Groups</h3>
+      <p>Para APIs más grandes, se usa el patrón de clases estáticas de extensión para organizar endpoints por dominio, manteniendo la simplicidad de las Minimal APIs sin ensuciar <code>Program.cs</code>:</p>
+
+<pre data-lang="C#"><code><span class="cm">// ProductosEndpoints.cs</span>
+<span class="kw">public static class</span> <span class="ty">ProductosEndpoints</span>
+{
+    <span class="kw">public static</span> <span class="ty">IEndpointRouteBuilder</span> <span class="fn">MapProductosEndpoints</span>(
+        <span class="kw">this</span> <span class="ty">IEndpointRouteBuilder</span> app)
+    {
+        <span class="kw">var</span> group = app.<span class="fn">MapGroup</span>(<span class="st">"/api/v1/productos"</span>)
+            .<span class="fn">WithTags</span>(<span class="st">"Productos"</span>)
+            .<span class="fn">WithOpenApi</span>();
+
+        group.<span class="fn">MapGet</span>(<span class="st">"/"</span>, <span class="fn">ListarProductos</span>);
+        group.<span class="fn">MapPost</span>(<span class="st">"/"</span>, <span class="fn">CrearProducto</span>).<span class="fn">RequireAuthorization</span>();
+        <span class="kw">return</span> app;
+    }
+}
+
+<span class="cm">// Program.cs — limpio</span>
+app.<span class="fn">MapProductosEndpoints</span>();</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 4. CONTROLLERS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="controllers">
+      <h2><span class="section-num">04</span>Controllers y Routing</h2>
+      <div class="topic-divider"></div>
+
+      <p>Los <strong>API Controllers</strong> son la forma clásica y más estructurada de organizar endpoints. Con <code>[ApiController]</code>, ASP.NET Core añade comportamientos automáticos: validación automática del ModelState, inferencia de fuentes de parámetros, y respuestas 400 automáticas.</p>
+
+<pre data-lang="C#"><code>[<span class="at">ApiController</span>]
+[<span class="at">Route</span>(<span class="st">"api/v1/[controller]"</span>)]  <span class="cm">// → api/v1/pedidos</span>
+<span class="kw">public class</span> <span class="ty">PedidosController</span>(<span class="ty">ISender</span> sender) : <span class="ty">ControllerBase</span>
+{
+    <span class="cm">// GET api/v1/pedidos?pagina=1&tamaño=20</span>
+    [<span class="at">HttpGet</span>]
+    [<span class="at">ProducesResponseType</span>(<span class="kw">typeof</span>(<span class="ty">PagedResult</span>&lt;<span class="ty">PedidoDto</span>&gt;), <span class="nm">200</span>)]
+    <span class="kw">public async</span> <span class="ty">Task</span>&lt;<span class="ty">IActionResult</span>&gt; <span class="fn">Listar</span>([<span class="at">FromQuery</span>] <span class="ty">ListarPedidosQuery</span> query)
+    {
+        <span class="kw">var</span> resultado = <span class="kw">await</span> sender.<span class="fn">Send</span>(query);
+        <span class="kw">return</span> <span class="fn">Ok</span>(resultado);
+    }
+
+    <span class="cm">// GET api/v1/pedidos/42</span>
+    [<span class="at">HttpGet</span>(<span class="st">"{id:int}"</span>, Name = <span class="st">"GetPedido"</span>)]
+    [<span class="at">ProducesResponseType</span>(<span class="kw">typeof</span>(<span class="ty">PedidoDetalleDto</span>), <span class="nm">200</span>)]
+    [<span class="at">ProducesResponseType</span>(<span class="nm">404</span>)]
+    <span class="kw">public async</span> <span class="ty">Task</span>&lt;<span class="ty">IActionResult</span>&gt; <span class="fn">ObtenerPorId</span>(<span class="kw">int</span> id)
+    {
+        <span class="kw">var</span> resultado = <span class="kw">await</span> sender.<span class="fn">Send</span>(<span class="kw">new</span> <span class="ty">ObtenerPedidoQuery</span>(id));
+        <span class="kw">return</span> resultado.IsSuccess ? <span class="fn">Ok</span>(resultado.Value) : <span class="fn">NotFound</span>();
+    }
+
+    <span class="cm">// POST api/v1/pedidos</span>
+    [<span class="at">HttpPost</span>]
+    [<span class="at">Authorize</span>]
+    [<span class="at">ProducesResponseType</span>(<span class="nm">201</span>)]
+    [<span class="at">ProducesResponseType</span>(<span class="kw">typeof</span>(<span class="ty">ValidationProblemDetails</span>), <span class="nm">400</span>)]
+    <span class="kw">public async</span> <span class="ty">Task</span>&lt;<span class="ty">IActionResult</span>&gt; <span class="fn">Crear</span>([<span class="at">FromBody</span>] <span class="ty">CrearPedidoCommand</span> command)
+    {
+        <span class="kw">var</span> id = <span class="kw">await</span> sender.<span class="fn">Send</span>(command);
+        <span class="kw">return</span> <span class="fn">CreatedAtRoute</span>(<span class="st">"GetPedido"</span>, <span class="kw">new</span> { id }, <span class="kw">new</span> { id });
+    }
+}</code></pre>
+
+      <h3>Problem Details (RFC 7807)</h3>
+      <p>El estándar RFC 7807 define un formato JSON uniforme para respuestas de error. ASP.NET Core 8 lo soporta nativamente con <code>AddProblemDetails()</code>:</p>
+
+<pre data-lang="C#"><code><span class="cm">// Registrar</span>
+builder.Services.<span class="fn">AddProblemDetails</span>();
+
+<span class="cm">// Respuesta de error uniforme:</span>
+<span class="cm">// {</span>
+<span class="cm">//   "type": "https://tools.ietf.org/html/rfc7231#section-6.5.1",</span>
+<span class="cm">//   "title": "Bad Request",</span>
+<span class="cm">//   "status": 400,</span>
+<span class="cm">//   "errors": { "campo": ["El campo es requerido"] }</span>
+<span class="cm">// }</span></code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 5. EF CORE -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="efcore">
+      <h2><span class="section-num">05</span>Entity Framework Core</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>Entity Framework Core</strong> es el ORM moderno de Microsoft para .NET. Permite trabajar con bases de datos usando objetos C# (Code-First o Database-First), con soporte para PostgreSQL, SQL Server, MySQL, SQLite y más.</p>
+
+      <h3>DbContext y Entidades</h3>
+<pre data-lang="C#"><code><span class="cm">// Entidad de dominio</span>
+<span class="kw">public class</span> <span class="ty">Pedido</span>
+{
+    <span class="kw">public int</span> Id { <span class="kw">get; private set;</span> }
+    <span class="kw">public string</span> ClienteId { <span class="kw">get; private set;</span> } = <span class="st">""</span>;
+    <span class="kw">public</span> <span class="ty">DateTime</span> FechaCreacion { <span class="kw">get; private set;</span> }
+    <span class="kw">public</span> <span class="ty">EstadoPedido</span> Estado { <span class="kw">get; private set;</span> }
+    <span class="kw">public</span> <span class="ty">IReadOnlyList</span>&lt;<span class="ty">LineaPedido</span>&gt; Lineas => _lineas.<span class="fn">AsReadOnly</span>();
+
+    <span class="kw">private readonly</span> <span class="ty">List</span>&lt;<span class="ty">LineaPedido</span>&gt; _lineas = <span class="kw">new</span>();
+
+    <span class="kw">private</span> <span class="fn">Pedido</span>() { }  <span class="cm">// para EF Core</span>
+
+    <span class="kw">public static</span> <span class="ty">Pedido</span> <span class="fn">Crear</span>(<span class="ty">string</span> clienteId)
+        => <span class="kw">new</span>() { ClienteId = clienteId, FechaCreacion = <span class="ty">DateTime</span>.UtcNow,
+                   Estado = <span class="ty">EstadoPedido</span>.Pendiente };
+}
+
+<span class="cm">// DbContext</span>
+<span class="kw">public class</span> <span class="ty">AppDbContext</span>(<span class="ty">DbContextOptions</span>&lt;<span class="ty">AppDbContext</span>&gt; options) : <span class="ty">DbContext</span>(options)
+{
+    <span class="kw">public</span> <span class="ty">DbSet</span>&lt;<span class="ty">Pedido</span>&gt; Pedidos => <span class="fn">Set</span>&lt;<span class="ty">Pedido</span>&gt;();
+    <span class="kw">public</span> <span class="ty">DbSet</span>&lt;<span class="ty">Producto</span>&gt; Productos => <span class="fn">Set</span>&lt;<span class="ty">Producto</span>&gt;();
+
+    <span class="kw">protected override void</span> <span class="fn">OnModelCreating</span>(<span class="ty">ModelBuilder</span> mb)
+    {
+        <span class="cm">// Configuración mediante IEntityTypeConfiguration (recomendado)</span>
+        mb.<span class="fn">ApplyConfigurationsFromAssembly</span>(<span class="kw">typeof</span>(<span class="ty">AppDbContext</span>).Assembly);
+    }
+
+    <span class="cm">// Override para auditoría automática</span>
+    <span class="kw">public override async</span> <span class="ty">Task</span>&lt;<span class="kw">int</span>&gt; <span class="fn">SaveChangesAsync</span>(<span class="ty">CancellationToken</span> ct = <span class="kw">default</span>)
+    {
+        <span class="kw">foreach</span> (<span class="kw">var</span> entry <span class="kw">in</span> ChangeTracker.<span class="fn">Entries</span>&lt;<span class="ty">IAuditable</span>&gt;())
+        {
+            <span class="kw">if</span> (entry.State == <span class="ty">EntityState</span>.Modified)
+                entry.Entity.UltimaModificacion = <span class="ty">DateTime</span>.UtcNow;
+        }
+        <span class="kw">return await base</span>.<span class="fn">SaveChangesAsync</span>(ct);
+    }
+}</code></pre>
+
+      <h3>Configuración de Entidades</h3>
+<pre data-lang="C#"><code><span class="kw">public class</span> <span class="ty">PedidoConfiguration</span> : <span class="ty">IEntityTypeConfiguration</span>&lt;<span class="ty">Pedido</span>&gt;
+{
+    <span class="kw">public void</span> <span class="fn">Configure</span>(<span class="ty">EntityTypeBuilder</span>&lt;<span class="ty">Pedido</span>&gt; builder)
+    {
+        builder.<span class="fn">ToTable</span>(<span class="st">"pedidos"</span>);
+        builder.<span class="fn">HasKey</span>(p => p.Id);
+
+        builder.<span class="fn">Property</span>(p => p.ClienteId)
+            .<span class="fn">HasMaxLength</span>(<span class="nm">100</span>)
+            .<span class="fn">IsRequired</span>();
+
+        builder.<span class="fn">Property</span>(p => p.Estado)
+            .<span class="fn">HasConversion</span>&lt;<span class="ty">string</span>&gt;()   <span class="cm">// guardar enum como string en BD</span>
+            .<span class="fn">HasMaxLength</span>(<span class="nm">30</span>);
+
+        <span class="cm">// Colección privada backing field</span>
+        builder.<span class="fn">HasMany</span>(p => p.Lineas)
+            .<span class="fn">WithOne</span>()
+            .<span class="fn">HasForeignKey</span>(<span class="st">"PedidoId"</span>)
+            .<span class="fn">OnDelete</span>(<span class="ty">DeleteBehavior</span>.Cascade);
+
+        builder.<span class="fn">Navigation</span>(p => p.Lineas)
+            .<span class="fn">UsePropertyAccessMode</span>(<span class="ty">PropertyAccessMode</span>.Field);
+
+        <span class="cm">// Índice compuesto</span>
+        builder.<span class="fn">HasIndex</span>(p => <span class="kw">new</span> { p.ClienteId, p.FechaCreacion });
+    }
+}</code></pre>
+
+      <h3>Consultas Eficientes</h3>
+<pre data-lang="C#"><code><span class="cm">// Tracking vs No-tracking</span>
+<span class="cm">// Use AsNoTracking() para consultas de solo lectura — más rápido</span>
+<span class="kw">var</span> pedidos = <span class="kw">await</span> _context.Pedidos
+    .<span class="fn">AsNoTracking</span>()
+    .<span class="fn">Where</span>(p => p.ClienteId == clienteId)
+    .<span class="fn">Include</span>(p => p.Lineas)        <span class="cm">// eager loading</span>
+    .<span class="fn">OrderByDescending</span>(p => p.FechaCreacion)
+    .<span class="fn">Take</span>(<span class="nm">20</span>)
+    .<span class="fn">ToListAsync</span>();
+
+<span class="cm">// Proyección: solo traer los campos necesarios</span>
+<span class="kw">var</span> dto = <span class="kw">await</span> _context.Pedidos
+    .<span class="fn">Where</span>(p => p.Id == id)
+    .<span class="fn">Select</span>(p => <span class="kw">new</span> <span class="ty">PedidoResumenDto</span>(p.Id, p.ClienteId, p.Estado, p.FechaCreacion))
+    .<span class="fn">FirstOrDefaultAsync</span>();
+
+<span class="cm">// Split queries: evitar cartesian explosion con múltiples includes</span>
+<span class="kw">var</span> pedidoConTodo = <span class="kw">await</span> _context.Pedidos
+    .<span class="fn">Include</span>(p => p.Lineas)
+    .<span class="fn">Include</span>(p => p.Historial)
+    .<span class="fn">AsSplitQuery</span>()     <span class="cm">// genera 3 queries en lugar de un JOIN cartesiano</span>
+    .<span class="fn">FirstOrDefaultAsync</span>(p => p.Id == id);
+
+<span class="cm">// Raw SQL cuando LINQ no es suficiente</span>
+<span class="kw">var</span> resultado = <span class="kw">await</span> _context.Pedidos
+    .<span class="fn">FromSqlRaw</span>(<span class="st">"SELECT * FROM pedidos WHERE fecha_creacion > {0}"</span>, fechaMin)
+    .<span class="fn">ToListAsync</span>();</code></pre>
+
+      <h3>Migraciones</h3>
+<pre data-lang="bash"><code><span class="cm"># Crear migración</span>
+dotnet ef migrations add AgregarTablaPedidos
+
+<span class="cm"># Aplicar migraciones</span>
+dotnet ef database update
+
+<span class="cm"># Generar script SQL (para entornos de producción)</span>
+dotnet ef migrations script --idempotent -o deploy/migrations.sql
+
+<span class="cm"># Revertir a una migración anterior</span>
+dotnet ef database update NombreMigracionAnterior</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 6. DAPPER -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="dapper">
+      <h2><span class="section-num">06</span>Dapper y Micro-ORMs</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>Dapper</strong> es un micro-ORM que extiende <code>IDbConnection</code> con métodos de extensión para mapear resultados SQL a objetos C# con mínimo overhead. Es ideal cuando necesitas control total sobre el SQL o para consultas complejas que EF Core generaría mal.</p>
+
+<pre data-lang="C#"><code><span class="pp">using</span> <span class="ty">Dapper</span>;
+<span class="pp">using</span> <span class="ty">Npgsql</span>;
+
+<span class="kw">public class</span> <span class="ty">PedidoRepository</span>(<span class="ty">IDbConnectionFactory</span> connectionFactory)
+{
+    <span class="kw">public async</span> <span class="ty">Task</span>&lt;<span class="ty">IEnumerable</span>&lt;<span class="ty">PedidoDto</span>&gt;&gt; <span class="fn">ObtenerPorClienteAsync</span>(<span class="ty">string</span> clienteId)
+    {
+        <span class="kw">using var</span> conn = <span class="kw">await</span> connectionFactory.<span class="fn">CreateAsync</span>();
+
+        <span class="kw">const string</span> sql = <span class="st">@"
+            SELECT p.id, p.cliente_id, p.fecha_creacion, p.estado,
+                   COUNT(l.id) as total_lineas, SUM(l.precio * l.cantidad) as total
+            FROM pedidos p
+            LEFT JOIN lineas_pedido l ON l.pedido_id = p.id
+            WHERE p.cliente_id = @ClienteId
+            GROUP BY p.id, p.cliente_id, p.fecha_creacion, p.estado
+            ORDER BY p.fecha_creacion DESC
+            LIMIT 50"</span>;
+
+        <span class="kw">return await</span> conn.<span class="fn">QueryAsync</span>&lt;<span class="ty">PedidoDto</span>&gt;(sql, <span class="kw">new</span> { ClienteId = clienteId });
+    }
+
+    <span class="cm">// Multi-mapping: un query que llena múltiples objetos</span>
+    <span class="kw">public async</span> <span class="ty">Task</span>&lt;<span class="ty">Pedido</span>?&gt; <span class="fn">ObtenerConLineasAsync</span>(<span class="kw">int</span> id)
+    {
+        <span class="kw">using var</span> conn = <span class="kw">await</span> connectionFactory.<span class="fn">CreateAsync</span>();
+
+        <span class="kw">var</span> pedidoDict = <span class="kw">new</span> <span class="ty">Dictionary</span>&lt;<span class="kw">int</span>, <span class="ty">Pedido</span>&gt;();
+
+        <span class="kw">await</span> conn.<span class="fn">QueryAsync</span>&lt;<span class="ty">Pedido</span>, <span class="ty">LineaPedido</span>, <span class="ty">Pedido</span>&gt;(
+            <span class="st">"SELECT p.*, l.* FROM pedidos p JOIN lineas_pedido l ON l.pedido_id = p.id WHERE p.id = @Id"</span>,
+            (pedido, linea) =>
+            {
+                <span class="kw">if</span> (!pedidoDict.<span class="fn">TryGetValue</span>(pedido.Id, <span class="kw">out var</span> existing))
+                {
+                    existing = pedido;
+                    pedidoDict[pedido.Id] = existing;
+                }
+                existing.Lineas.<span class="fn">Add</span>(linea);
+                <span class="kw">return</span> existing;
+            }, <span class="kw">new</span> { Id = id }, splitOn: <span class="st">"linea_id"</span>);
+
+        <span class="kw">return</span> pedidoDict.<span class="fn">Values</span>.<span class="fn">FirstOrDefault</span>();
+    }
+}</code></pre>
+
+      <div class="box box-note">
+        <div class="box-title">📌 EF Core vs Dapper — Cuándo usar cada uno</div>
+        <ul style="margin:0">
+          <li><strong>EF Core</strong>: CRUD estándar, relaciones complejas, migraciones, cuando la productividad importa más que el SQL exacto.</li>
+          <li><strong>Dapper</strong>: reportes complejos, queries con window functions, stored procedures, cuando necesitas control total del SQL generado.</li>
+          <li><strong>Combinación</strong>: EF Core para writes y queries simples + Dapper para reads complejos. Patrón muy común en CQRS.</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 7. REST -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="rest">
+      <h2><span class="section-num">07</span>REST APIs — Diseño</h2>
+      <div class="topic-divider"></div>
+
+      <p>REST (Representational State Transfer) es un estilo arquitectónico, no un protocolo. Define un conjunto de restricciones que, cuando se siguen, producen APIs predecibles, escalables y mantenibles.</p>
+
+      <h3>Los 6 Principios REST</h3>
+      <ol>
+        <li><strong>Stateless</strong>: cada request contiene toda la información necesaria. El servidor no almacena estado de sesión del cliente entre requests.</li>
+        <li><strong>Client-Server</strong>: separación clara de responsabilidades. El cliente no sabe cómo el servidor almacena los datos.</li>
+        <li><strong>Cacheable</strong>: las respuestas deben indicar si son cacheables. Permite que clientes y proxies cacheen respuestas.</li>
+        <li><strong>Uniform Interface</strong>: identificación de recursos via URIs, manipulación a través de representaciones, mensajes autodescriptivos.</li>
+        <li><strong>Layered System</strong>: el cliente no sabe si hay proxies, balanceadores, cachés entre él y el servidor.</li>
+        <li><strong>Code on Demand</strong> (opcional): el servidor puede enviar código ejecutable al cliente.</li>
+      </ol>
+
+      <h3>Diseño de URIs — Reglas</h3>
+      <table>
+        <tr><th>Buena práctica</th><th>Evitar</th><th>Razón</th></tr>
+        <tr><td><code>GET /pedidos</code></td><td><code>GET /obtenerPedidos</code></td><td>Los verbos HTTP expresan la acción, no la URI</td></tr>
+        <tr><td><code>GET /pedidos/42</code></td><td><code>GET /pedido?id=42</code></td><td>Recursos identificados por path, no query string</td></tr>
+        <tr><td><code>GET /pedidos/42/lineas</code></td><td><code>GET /lineasDePedido/42</code></td><td>Jerarquía de recursos clara</td></tr>
+        <tr><td><code>POST /pedidos</code></td><td><code>POST /crearPedido</code></td><td>POST sobre colección = crear nuevo recurso</td></tr>
+        <tr><td>Sustantivos plurales</td><td>Verbos en la URI</td><td>Convención RESTful estándar</td></tr>
+        <tr><td><code>/api/v1/pedidos</code></td><td><code>/api/pedidos?version=1</code></td><td>Versionado en el path es más explícito</td></tr>
+      </table>
+
+      <h3>HTTP Status Codes Correctos</h3>
+      <table>
+        <tr><th>Código</th><th>Significado</th><th>Cuándo usarlo</th></tr>
+        <tr><td>200 OK</td><td>Éxito</td><td>GET, PUT, PATCH exitosos</td></tr>
+        <tr><td>201 Created</td><td>Recurso creado</td><td>POST exitoso. Incluir <code>Location</code> header</td></tr>
+        <tr><td>204 No Content</td><td>Éxito sin cuerpo</td><td>DELETE exitoso, PUT sin respuesta</td></tr>
+        <tr><td>400 Bad Request</td><td>Error del cliente</td><td>Validación fallida, JSON malformado</td></tr>
+        <tr><td>401 Unauthorized</td><td>No autenticado</td><td>Token ausente o inválido</td></tr>
+        <tr><td>403 Forbidden</td><td>No autorizado</td><td>Autenticado pero sin permisos</td></tr>
+        <tr><td>404 Not Found</td><td>No encontrado</td><td>Recurso no existe</td></tr>
+        <tr><td>409 Conflict</td><td>Conflicto</td><td>Email duplicado, versión concurrente</td></tr>
+        <tr><td>422 Unprocessable</td><td>Entidad no procesable</td><td>Datos válidos en formato pero no en lógica</td></tr>
+        <tr><td>429 Too Many Requests</td><td>Rate limit</td><td>Límite de requests excedido</td></tr>
+        <tr><td>500 Internal Error</td><td>Error del servidor</td><td>Excepciones no manejadas</td></tr>
+      </table>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 8. JWT -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="jwt">
+      <h2><span class="section-num">08</span>JWT — JSON Web Tokens</h2>
+      <div class="topic-divider"></div>
+
+      <p>Un <strong>JWT</strong> es un token compacto y autocontenido que transmite información entre partes como un objeto JSON firmado digitalmente. Es el mecanismo de autenticación más común en APIs REST modernas.</p>
+
+      <h3>Estructura del JWT</h3>
+      <p>Un JWT tiene tres partes separadas por puntos: <code>header.payload.signature</code></p>
+
+      <div class="diagram">
+        <div class="diagram-title">Anatomía de un JWT</div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:14px;">
+          <div style="background:rgba(255,71,87,.1);border:1px solid rgba(255,71,87,.3);border-radius:6px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--red)">eyJhbGciOiJIUzI1NiJ9</div>
+          <div style="color:var(--t3);font-size:18px;padding:2px 4px;">.</div>
+          <div style="background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.3);border-radius:6px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--green)">eyJzdWIiOiIxMjMiLCJlbWFpbCI6InVzZXJAZXhhbXBsZS5jb20ifQ</div>
+          <div style="color:var(--t3);font-size:18px;padding:2px 4px;">.</div>
+          <div style="background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.3);border-radius:6px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--blue)">SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c</div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:12px;">
+          <div style="flex:1;min-width:120px;"><span style="color:var(--red);font-weight:700">Header:</span><br><span style="color:var(--t2)">algoritmo (HS256, RS256) + tipo "JWT"</span></div>
+          <div style="flex:1;min-width:120px;"><span style="color:var(--green);font-weight:700">Payload / Claims:</span><br><span style="color:var(--t2)">sub, email, roles, exp, iat...</span></div>
+          <div style="flex:1;min-width:120px;"><span style="color:var(--blue);font-weight:700">Signature:</span><br><span style="color:var(--t2)">HMAC-SHA256(base64(header).base64(payload), secret)</span></div>
+        </div>
+      </div>
+
+<pre data-lang="C#"><code><span class="cm">// Configurar JWT en ASP.NET Core</span>
+builder.Services.<span class="fn">AddAuthentication</span>(<span class="ty">JwtBearerDefaults</span>.AuthenticationScheme)
+    .<span class="fn">AddJwtBearer</span>(options =>
+    {
+        options.TokenValidationParameters = <span class="kw">new</span> <span class="ty">TokenValidationParameters</span>
+        {
+            ValidateIssuer = <span class="bool">true</span>,
+            ValidIssuer = builder.Configuration[<span class="st">"Jwt:Issuer"</span>],
+            ValidateAudience = <span class="bool">true</span>,
+            ValidAudience = builder.Configuration[<span class="st">"Jwt:Audience"</span>],
+            ValidateLifetime = <span class="bool">true</span>,           <span class="cm">// valida exp</span>
+            ValidateIssuerSigningKey = <span class="bool">true</span>,
+            IssuerSigningKey = <span class="kw">new</span> <span class="ty">SymmetricSecurityKey</span>(
+                <span class="ty">Encoding</span>.UTF8.<span class="fn">GetBytes</span>(builder.Configuration[<span class="st">"Jwt:Secret"</span>]!)),
+            ClockSkew = <span class="ty">TimeSpan</span>.<span class="fn">FromMinutes</span>(<span class="nm">1</span>)  <span class="cm">// tolerancia de reloj</span>
+        };
+    });
+
+<span class="cm">// Generar JWT</span>
+<span class="kw">public string</span> <span class="fn">GenerarToken</span>(<span class="ty">Usuario</span> usuario)
+{
+    <span class="kw">var</span> claims = <span class="kw">new</span>[]
+    {
+        <span class="kw">new</span> <span class="ty">Claim</span>(<span class="ty">JwtRegisteredClaimNames</span>.Sub, usuario.Id.ToString()),
+        <span class="kw">new</span> <span class="ty">Claim</span>(<span class="ty">JwtRegisteredClaimNames</span>.Email, usuario.Email),
+        <span class="kw">new</span> <span class="ty">Claim</span>(<span class="ty">JwtRegisteredClaimNames</span>.Jti, <span class="ty">Guid</span>.<span class="fn">NewGuid</span>().<span class="fn">ToString</span>()),
+        <span class="kw">new</span> <span class="ty">Claim</span>(<span class="st">"roles"</span>, <span class="ty">string</span>.<span class="fn">Join</span>(<span class="st">","</span>, usuario.Roles))
+    };
+
+    <span class="kw">var</span> key = <span class="kw">new</span> <span class="ty">SymmetricSecurityKey</span>(<span class="ty">Encoding</span>.UTF8.<span class="fn">GetBytes</span>(_jwtSecret));
+    <span class="kw">var</span> creds = <span class="kw">new</span> <span class="ty">SigningCredentials</span>(key, <span class="ty">SecurityAlgorithms</span>.HmacSha256);
+
+    <span class="kw">var</span> token = <span class="kw">new</span> <span class="ty">JwtSecurityToken</span>(
+        issuer: _issuer, audience: _audience,
+        claims: claims,
+        expires: <span class="ty">DateTime</span>.UtcNow.<span class="fn">AddHours</span>(<span class="nm">1</span>),
+        signingCredentials: creds);
+
+    <span class="kw">return new</span> <span class="ty">JwtSecurityTokenHandler</span>().<span class="fn">WriteToken</span>(token);
+}</code></pre>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ JWT — Consideraciones de Seguridad</div>
+        <ul style="margin:0">
+          <li>Usar <strong>RS256</strong> (asimétrico) en lugar de HS256 cuando el servidor de tokens y el de recursos son distintos.</li>
+          <li>Los JWT <strong>no se pueden revocar</strong> individualmente antes de su expiración. Para logout inmediato, implementar un <em>token blacklist</em> en Redis.</li>
+          <li>El payload es <strong>Base64, no cifrado</strong> — no incluir datos sensibles (contraseñas, números de tarjeta).</li>
+          <li>Usar <strong>Refresh Tokens</strong> de vida larga almacenados de forma segura para renovar access tokens de vida corta (15–60 min).</li>
+          <li>Validar el claim <code>exp</code> y el <code>jti</code> para prevenir replay attacks.</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 9. OAUTH2 -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="oauth2">
+      <h2><span class="section-num">09</span>OAuth2 e Identity</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>OAuth 2.0</strong> es un framework de autorización (no autenticación) que permite a aplicaciones de terceros obtener acceso limitado a recursos sin exponer las credenciales del usuario. <strong>OpenID Connect (OIDC)</strong> es una capa de identidad sobre OAuth 2.0 que añade autenticación.</p>
+
+      <h3>Flujos de OAuth 2.0</h3>
+      <table>
+        <tr><th>Flujo</th><th>Cuándo usar</th><th>Seguridad</th></tr>
+        <tr><td>Authorization Code + PKCE</td><td>SPAs, apps móviles, cualquier cliente público</td><td>Alta — recomendado para todos los nuevos proyectos</td></tr>
+        <tr><td>Authorization Code (con secret)</td><td>Web apps con backend (confidential clients)</td><td>Alta — client secret en servidor</td></tr>
+        <tr><td>Client Credentials</td><td>Machine-to-machine, microservicios</td><td>Alta — sin usuario involucrado</td></tr>
+        <tr><td>Device Code</td><td>TVs, IoT, CLI tools</td><td>Alta</td></tr>
+        <tr><td>Implicit (deprecado)</td><td>No usar en proyectos nuevos</td><td>Baja</td></tr>
+        <tr><td>Resource Owner Password (deprecado)</td><td>No usar</td><td>Baja</td></tr>
+      </table>
+
+      <h3>ASP.NET Core Identity</h3>
+      <p>ASP.NET Core Identity es el sistema de gestión de usuarios integrado. Provee: registro, login, roles, claims, confirmación de email, reset de contraseña, 2FA, y bloqueo de cuenta.</p>
+
+<pre data-lang="C#"><code>builder.Services
+    .<span class="fn">AddIdentityCore</span>&lt;<span class="ty">ApplicationUser</span>&gt;(options =>
+    {
+        options.Password.RequiredLength = <span class="nm">12</span>;
+        options.Password.RequireNonAlphanumeric = <span class="bool">true</span>;
+        options.Lockout.MaxFailedAccessAttempts = <span class="nm">5</span>;
+        options.Lockout.DefaultLockoutTimeSpan = <span class="ty">TimeSpan</span>.<span class="fn">FromMinutes</span>(<span class="nm">15</span>);
+        options.User.RequireUniqueEmail = <span class="bool">true</span>;
+        options.SignIn.RequireConfirmedEmail = <span class="bool">true</span>;
+    })
+    .<span class="fn">AddRoles</span>&lt;<span class="ty">IdentityRole</span>&gt;()
+    .<span class="fn">AddEntityFrameworkStores</span>&lt;<span class="ty">AppDbContext</span>&gt;()
+    .<span class="fn">AddDefaultTokenProviders</span>();</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 10. MEDIATR -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="mediatr">
+      <h2><span class="section-num">10</span>MediatR y CQRS</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>CQRS</strong> (Command Query Responsibility Segregation) separa las operaciones de lectura (Queries) de las de escritura (Commands) en modelos diferentes. <strong>MediatR</strong> es la librería que implementa el patrón Mediator en .NET, siendo el vehículo más popular para CQRS en el ecosistema ASP.NET.</p>
+
+      <div class="diagram">
+        <div class="diagram-title">Flujo CQRS con MediatR</div>
+        <div class="flow-row">
+          <div class="flow-box" style="background:rgba(0,180,216,.1);border:1px solid rgba(0,180,216,.3);color:var(--acc)">Controller<br><small>Recibe HTTP</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box" style="background:rgba(191,90,242,.1);border:1px solid rgba(191,90,242,.3);color:var(--purple)">MediatR<br><small>ISender.Send()</small></div>
+          <div class="flow-arrow">→</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div class="flow-box" style="background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.3);color:var(--green)">QueryHandler<br><small>Lee datos (EF/Dapper)</small></div>
+            <div class="flow-box" style="background:rgba(255,107,53,.1);border:1px solid rgba(255,107,53,.3);color:var(--orange)">CommandHandler<br><small>Escribe + eventos</small></div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box" style="background:rgba(255,214,10,.1);border:1px solid rgba(255,214,10,.3);color:var(--yellow)">Pipeline<br><small>Logging, Validation</small></div>
+        </div>
+      </div>
+
+<pre data-lang="C#"><code><span class="pp">using</span> <span class="ty">MediatR</span>;
+
+<span class="cm">// ─── QUERY (lectura) ───</span>
+<span class="kw">public record</span> <span class="ty">ObtenerPedidosQuery</span>(<span class="ty">string</span> ClienteId, <span class="kw">int</span> Pagina, <span class="kw">int</span> Tamaño)
+    : <span class="ty">IRequest</span>&lt;<span class="ty">PagedResult</span>&lt;<span class="ty">PedidoDto</span>&gt;&gt;;
+
+<span class="kw">public class</span> <span class="ty">ObtenerPedidosHandler</span>(<span class="ty">IReadDbContext</span> db)
+    : <span class="ty">IRequestHandler</span>&lt;<span class="ty">ObtenerPedidosQuery</span>, <span class="ty">PagedResult</span>&lt;<span class="ty">PedidoDto</span>&gt;&gt;
+{
+    <span class="kw">public async</span> <span class="ty">Task</span>&lt;<span class="ty">PagedResult</span>&lt;<span class="ty">PedidoDto</span>&gt;&gt; <span class="fn">Handle</span>(
+        <span class="ty">ObtenerPedidosQuery</span> request, <span class="ty">CancellationToken</span> ct)
+    {
+        <span class="kw">var</span> query = db.Pedidos
+            .<span class="fn">Where</span>(p => p.ClienteId == request.ClienteId)
+            .<span class="fn">Select</span>(p => <span class="kw">new</span> <span class="ty">PedidoDto</span>(p.Id, p.Estado, p.FechaCreacion));
+
+        <span class="kw">return await</span> <span class="ty">PagedResult</span>&lt;<span class="ty">PedidoDto</span>&gt;.<span class="fn">CreateAsync</span>(query, request.Pagina, request.Tamaño, ct);
+    }
+}
+
+<span class="cm">// ─── COMMAND (escritura) ───</span>
+<span class="kw">public record</span> <span class="ty">CrearPedidoCommand</span>(<span class="ty">string</span> ClienteId, <span class="ty">List</span>&lt;<span class="ty">LineaDto</span>&gt; Lineas)
+    : <span class="ty">IRequest</span>&lt;<span class="ty">Result</span>&lt;<span class="kw">int</span>&gt;&gt;;
+
+<span class="kw">public class</span> <span class="ty">CrearPedidoHandler</span>(<span class="ty">AppDbContext</span> db, <span class="ty">IPublisher</span> publisher)
+    : <span class="ty">IRequestHandler</span>&lt;<span class="ty">CrearPedidoCommand</span>, <span class="ty">Result</span>&lt;<span class="kw">int</span>&gt;&gt;
+{
+    <span class="kw">public async</span> <span class="ty">Task</span>&lt;<span class="ty">Result</span>&lt;<span class="kw">int</span>&gt;&gt; <span class="fn">Handle</span>(<span class="ty">CrearPedidoCommand</span> cmd, <span class="ty">CancellationToken</span> ct)
+    {
+        <span class="kw">var</span> pedido = <span class="ty">Pedido</span>.<span class="fn">Crear</span>(cmd.ClienteId);
+        <span class="kw">foreach</span> (<span class="kw">var</span> linea <span class="kw">in</span> cmd.Lineas)
+            pedido.<span class="fn">AgregarLinea</span>(linea.ProductoId, linea.Cantidad, linea.Precio);
+
+        db.Pedidos.<span class="fn">Add</span>(pedido);
+        <span class="kw">await</span> db.<span class="fn">SaveChangesAsync</span>(ct);
+
+        <span class="cm">// Publicar evento de dominio</span>
+        <span class="kw">await</span> publisher.<span class="fn">Publish</span>(<span class="kw">new</span> <span class="ty">PedidoCreadoEvent</span>(pedido.Id), ct);
+
+        <span class="kw">return</span> <span class="ty">Result</span>&lt;<span class="kw">int</span>&gt;.<span class="fn">Success</span>(pedido.Id);
+    }
+}
+
+<span class="cm">// ─── PIPELINE BEHAVIOR: Logging + Validación automática ───</span>
+<span class="kw">public class</span> <span class="ty">ValidationBehavior</span>&lt;TRequest, TResponse&gt;(
+    <span class="ty">IEnumerable</span>&lt;<span class="ty">IValidator</span>&lt;TRequest&gt;&gt; validators)
+    : <span class="ty">IPipelineBehavior</span>&lt;TRequest, TResponse&gt; <span class="kw">where</span> TRequest : notnull
+{
+    <span class="kw">public async</span> <span class="ty">Task</span>&lt;TResponse&gt; <span class="fn">Handle</span>(TRequest request,
+        <span class="ty">RequestHandlerDelegate</span>&lt;TResponse&gt; next, <span class="ty">CancellationToken</span> ct)
+    {
+        <span class="kw">if</span> (!validators.<span class="fn">Any</span>()) <span class="kw">return await</span> next();
+
+        <span class="kw">var</span> context = <span class="kw">new</span> <span class="ty">ValidationContext</span>&lt;TRequest&gt;(request);
+        <span class="kw">var</span> failures = validators
+            .<span class="fn">Select</span>(v => v.<span class="fn">Validate</span>(context))
+            .<span class="fn">SelectMany</span>(r => r.Errors)
+            .<span class="fn">Where</span>(e => e != <span class="kw">null</span>)
+            .<span class="fn">ToList</span>();
+
+        <span class="kw">if</span> (failures.<span class="fn">Count</span> > <span class="nm">0</span>)
+            <span class="kw">throw new</span> <span class="ty">ValidationException</span>(failures);
+
+        <span class="kw">return await</span> next();
+    }
+}</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 11. FLUENTVALIDATION -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="fluentvalidation">
+      <h2><span class="section-num">11</span>FluentValidation</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>FluentValidation</strong> es la librería estándar de validación en .NET. Define reglas de validación de forma expresiva y testeable, separando la lógica de validación de los modelos.</p>
+
+<pre data-lang="C#"><code><span class="pp">using</span> <span class="ty">FluentValidation</span>;
+
+<span class="kw">public class</span> <span class="ty">CrearPedidoValidator</span> : <span class="ty">AbstractValidator</span>&lt;<span class="ty">CrearPedidoCommand</span>&gt;
+{
+    <span class="kw">public</span> <span class="fn">CrearPedidoValidator</span>(<span class="ty">IProductoRepository</span> productos)
+    {
+        <span class="fn">RuleFor</span>(x => x.ClienteId)
+            .<span class="fn">NotEmpty</span>().<span class="fn">WithMessage</span>(<span class="st">"El ClienteId es requerido"</span>)
+            .<span class="fn">MaximumLength</span>(<span class="nm">100</span>);
+
+        <span class="fn">RuleFor</span>(x => x.Lineas)
+            .<span class="fn">NotEmpty</span>().<span class="fn">WithMessage</span>(<span class="st">"El pedido debe tener al menos una línea"</span>)
+            .<span class="fn">Must</span>(l => l.<span class="fn">Count</span> <= <span class="nm">100</span>).<span class="fn">WithMessage</span>(<span class="st">"Máximo 100 líneas"</span>);
+
+        <span class="fn">RuleForEach</span>(x => x.Lineas).<span class="fn">SetValidator</span>(<span class="kw">new</span> <span class="ty">LineaDtoValidator</span>());
+
+        <span class="cm">// Validación asíncrona (consulta BD)</span>
+        <span class="fn">RuleFor</span>(x => x.ClienteId)
+            .<span class="fn">MustAsync</span>(<span class="kw">async</span> (id, ct) => <span class="kw">await</span> <span class="fn">ClienteExisteAsync</span>(id, ct))
+            .<span class="fn">WithMessage</span>(<span class="st">"El cliente no existe"</span>);
+    }
+}
+
+<span class="kw">public class</span> <span class="ty">LineaDtoValidator</span> : <span class="ty">AbstractValidator</span>&lt;<span class="ty">LineaDto</span>&gt;
+{
+    <span class="kw">public</span> <span class="fn">LineaDtoValidator</span>()
+    {
+        <span class="fn">RuleFor</span>(x => x.ProductoId).<span class="fn">GreaterThan</span>(<span class="nm">0</span>);
+        <span class="fn">RuleFor</span>(x => x.Cantidad).<span class="fn">InclusiveBetween</span>(<span class="nm">1</span>, <span class="nm">1000</span>);
+        <span class="fn">RuleFor</span>(x => x.Precio).<span class="fn">GreaterThan</span>(<span class="nm">0</span>).<span class="fn">PrecisionScale</span>(<span class="nm">10</span>, <span class="nm">2</span>, <span class="bool">false</span>);
+    }
+}</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 12. AUTOMAPPER -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="automapper">
+      <h2><span class="section-num">12</span>AutoMapper y Mapeos</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>AutoMapper</strong> automatiza el mapeo entre objetos de distinto tipo (entidad → DTO, comando → entidad). Reduce código repetitivo de asignación de propiedades.</p>
+
+<pre data-lang="C#"><code><span class="pp">using</span> <span class="ty">AutoMapper</span>;
+
+<span class="cm">// Definir perfil de mapeo</span>
+<span class="kw">public class</span> <span class="ty">PedidoProfile</span> : <span class="ty">Profile</span>
+{
+    <span class="kw">public</span> <span class="fn">PedidoProfile</span>()
+    {
+        <span class="fn">CreateMap</span>&lt;<span class="ty">Pedido</span>, <span class="ty">PedidoDto</span>&gt;()
+            .<span class="fn">ForMember</span>(dest => dest.NombreEstado,
+                opt => opt.<span class="fn">MapFrom</span>(src => src.Estado.ToString()))
+            .<span class="fn">ForMember</span>(dest => dest.TotalLineas,
+                opt => opt.<span class="fn">MapFrom</span>(src => src.Lineas.Count));
+
+        <span class="fn">CreateMap</span>&lt;<span class="ty">CrearPedidoCommand</span>, <span class="ty">Pedido</span>&gt;()
+            .<span class="fn">ConstructUsing</span>(cmd => <span class="ty">Pedido</span>.<span class="fn">Crear</span>(cmd.ClienteId))
+            .<span class="fn">ForMember</span>(dest => dest.Id, opt => opt.<span class="fn">Ignore</span>());
+    }
+}
+
+<span class="cm">// Uso en handler</span>
+<span class="kw">var</span> dto = _mapper.<span class="fn">Map</span>&lt;<span class="ty">PedidoDto</span>&gt;(pedido);
+<span class="kw">var</span> dtos = _mapper.<span class="fn">Map</span>&lt;<span class="ty">List</span>&lt;<span class="ty">PedidoDto</span>&gt;&gt;(pedidos);</code></pre>
+
+      <div class="box box-note">
+        <div class="box-title">📌 AutoMapper vs Mapeos Manuales</div>
+        <p style="margin:0">AutoMapper conviene en proyectos con muchos mapeos similares. Para objetos simples o proyectos pequeños, los mapeos manuales con records y constructores (<code>new PedidoDto(p.Id, p.Estado...)</code>) son más explícitos, más rápidos, y más fáciles de refactorizar. Evalúa el trade-off en tu proyecto.</p>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 13. SWAGGER -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="swagger">
+      <h2><span class="section-num">13</span>Swagger / OpenAPI</h2>
+      <div class="topic-divider"></div>
+
+      <p>OpenAPI es el estándar de descripción de APIs REST. Swagger es el conjunto de herramientas más popular para generarlo. ASP.NET Core genera el JSON de OpenAPI automáticamente desde los atributos de los controllers y anotaciones.</p>
+
+<pre data-lang="C#"><code>builder.Services.<span class="fn">AddSwaggerGen</span>(options =>
+{
+    options.<span class="fn">SwaggerDoc</span>(<span class="st">"v1"</span>, <span class="kw">new</span> <span class="ty">OpenApiInfo</span>
+    {
+        Title = <span class="st">"Mi API"</span>, Version = <span class="st">"v1"</span>,
+        Description = <span class="st">"API de gestión de pedidos"</span>,
+        Contact = <span class="kw">new</span> <span class="ty">OpenApiContact</span> { Name = <span class="st">"Equipo Dev"</span>, Email = <span class="st">"dev@empresa.com"</span> }
+    });
+
+    <span class="cm">// Añadir autenticación JWT al Swagger UI</span>
+    options.<span class="fn">AddSecurityDefinition</span>(<span class="st">"Bearer"</span>, <span class="kw">new</span> <span class="ty">OpenApiSecurityScheme</span>
+    {
+        Type = <span class="ty">SecuritySchemeType</span>.Http,
+        Scheme = <span class="st">"bearer"</span>,
+        BearerFormat = <span class="st">"JWT"</span>,
+        Description = <span class="st">"Introduce: Bearer {token}"</span>
+    });
+
+    <span class="cm">// Incluir comentarios XML</span>
+    <span class="kw">var</span> xmlFile = $<span class="st">"{Assembly.GetExecutingAssembly().GetName().Name}.xml"</span>;
+    options.<span class="fn">IncludeXmlComments</span>(<span class="ty">Path</span>.<span class="fn">Combine</span>(<span class="ty">AppContext</span>.BaseDirectory, xmlFile));
+});</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 14. REDIS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="redis">
+      <h2><span class="section-num">14</span>Redis — Caché y Pub/Sub</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>Redis</strong> es un almacén de datos en memoria de alto rendimiento. En el backend .NET se usa principalmente para: caché distribuida, almacenamiento de sesiones, rate limiting, pub/sub de mensajes, y colas de jobs.</p>
+
+<pre data-lang="C#"><code><span class="pp">using</span> <span class="ty">StackExchange.Redis</span>;
+<span class="pp">using</span> <span class="ty">Microsoft.Extensions.Caching.StackExchangeRedis</span>;
+
+<span class="cm">// Registrar</span>
+builder.Services.<span class="fn">AddStackExchangeRedisCache</span>(options =>
+    options.Configuration = builder.Configuration.<span class="fn">GetConnectionString</span>(<span class="st">"Redis"</span>));
+
+<span class="cm">// Patrón Cache-Aside</span>
+<span class="kw">public class</span> <span class="ty">ProductoService</span>(<span class="ty">IDistributedCache</span> cache, <span class="ty">IProductoRepository</span> repo)
+{
+    <span class="kw">public async</span> <span class="ty">Task</span>&lt;<span class="ty">Producto</span>?&gt; <span class="fn">ObtenerAsync</span>(<span class="kw">int</span> id, <span class="ty">CancellationToken</span> ct)
+    {
+        <span class="kw">var</span> cacheKey = $<span class="st">"producto:{id}"</span>;
+
+        <span class="cm">// 1. Intentar obtener de caché</span>
+        <span class="kw">var</span> cached = <span class="kw">await</span> cache.<span class="fn">GetStringAsync</span>(cacheKey, ct);
+        <span class="kw">if</span> (cached != <span class="kw">null</span>)
+            <span class="kw">return</span> <span class="ty">JsonSerializer</span>.<span class="fn">Deserialize</span>&lt;<span class="ty">Producto</span>&gt;(cached);
+
+        <span class="cm">// 2. Si no está, obtener de BD</span>
+        <span class="kw">var</span> producto = <span class="kw">await</span> repo.<span class="fn">ObtenerAsync</span>(id, ct);
+        <span class="kw">if</span> (producto == <span class="kw">null</span>) <span class="kw">return null</span>;
+
+        <span class="cm">// 3. Guardar en caché con TTL</span>
+        <span class="kw">await</span> cache.<span class="fn">SetStringAsync</span>(cacheKey,
+            <span class="ty">JsonSerializer</span>.<span class="fn">Serialize</span>(producto),
+            <span class="kw">new</span> <span class="ty">DistributedCacheEntryOptions</span>
+            {
+                AbsoluteExpirationRelativeToNow = <span class="ty">TimeSpan</span>.<span class="fn">FromMinutes</span>(<span class="nm">10</span>),
+                SlidingExpiration = <span class="ty">TimeSpan</span>.<span class="fn">FromMinutes</span>(<span class="nm">2</span>)
+            }, ct);
+
+        <span class="kw">return</span> producto;
+    }
+
+    <span class="kw">public async</span> <span class="ty">Task</span> <span class="fn">InvalidarCacheAsync</span>(<span class="kw">int</span> id) =>
+        <span class="kw">await</span> cache.<span class="fn">RemoveAsync</span>($<span class="st">"producto:{id}"</span>);
+}</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 15. RABBITMQ -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="rabbitmq">
+      <h2><span class="section-num">15</span>RabbitMQ</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>RabbitMQ</strong> es un message broker AMQP que implementa el patrón de mensajería asíncrona. Desacopla productores de consumidores, permitiendo procesamiento en background, distribución de trabajo entre workers, y comunicación entre servicios.</p>
+
+      <h3>Conceptos Fundamentales</h3>
+      <ul>
+        <li><strong>Producer</strong>: publica mensajes en un Exchange.</li>
+        <li><strong>Exchange</strong>: decide a qué colas rutear el mensaje (Direct, Fanout, Topic, Headers).</li>
+        <li><strong>Queue</strong>: buffer FIFO donde se acumulan los mensajes.</li>
+        <li><strong>Consumer</strong>: lee y procesa mensajes de una cola.</li>
+        <li><strong>Binding</strong>: regla que conecta un Exchange con una Queue (con routing key opcional).</li>
+        <li><strong>Acknowledgment (ACK)</strong>: el consumer confirma que procesó el mensaje. Si el consumer falla antes del ACK, el broker re-encola el mensaje.</li>
+      </ul>
+
+<pre data-lang="C#"><code><span class="pp">using</span> <span class="ty">MassTransit</span>;  <span class="cm">// abstracción sobre RabbitMQ (recomendada)</span>
+
+<span class="cm">// Definir mensaje</span>
+<span class="kw">public record</span> <span class="ty">PedidoCreadoMessage</span>(<span class="ty">Guid</span> PedidoId, <span class="ty">string</span> ClienteId, <span class="kw">decimal</span> Total);
+
+<span class="cm">// Registrar MassTransit con RabbitMQ</span>
+builder.Services.<span class="fn">AddMassTransit</span>(x =>
+{
+    x.<span class="fn">AddConsumer</span>&lt;<span class="ty">PedidoCreadoConsumer</span>&gt;();
+
+    x.<span class="fn">UsingRabbitMq</span>((ctx, cfg) =>
+    {
+        cfg.<span class="fn">Host</span>(builder.Configuration[<span class="st">"RabbitMq:Host"</span>], <span class="st">"/"</span>, h =>
+        {
+            h.<span class="fn">Username</span>(builder.Configuration[<span class="st">"RabbitMq:User"</span>]);
+            h.<span class="fn">Password</span>(builder.Configuration[<span class="st">"RabbitMq:Pass"</span>]);
+        });
+
+        cfg.<span class="fn">ReceiveEndpoint</span>(<span class="st">"pedido-creado-queue"</span>, e =>
+        {
+            e.<span class="fn">ConfigureConsumer</span>&lt;<span class="ty">PedidoCreadoConsumer</span>&gt;(ctx);
+            e.<span class="fn">UseMessageRetry</span>(r => r.<span class="fn">Exponential</span>(<span class="nm">5</span>,
+                <span class="ty">TimeSpan</span>.<span class="fn">FromSeconds</span>(<span class="nm">1</span>), <span class="ty">TimeSpan</span>.<span class="fn">FromMinutes</span>(<span class="nm">5</span>),
+                <span class="ty">TimeSpan</span>.<span class="fn">FromSeconds</span>(<span class="nm">10</span>)));
+        });
+    });
+});
+
+<span class="cm">// Publicar mensaje</span>
+<span class="kw">public class</span> <span class="ty">PedidoHandler</span>(<span class="ty">IPublishEndpoint</span> publisher)
+{
+    <span class="kw">public async</span> <span class="ty">Task</span> <span class="fn">Handle</span>(<span class="ty">CrearPedidoCommand</span> cmd, <span class="ty">CancellationToken</span> ct)
+    {
+        <span class="cm">// ... crear pedido en BD ...</span>
+        <span class="kw">await</span> publisher.<span class="fn">Publish</span>(<span class="kw">new</span> <span class="ty">PedidoCreadoMessage</span>(pedido.Id, cmd.ClienteId, total), ct);
+    }
+}
+
+<span class="cm">// Consumidor</span>
+<span class="kw">public class</span> <span class="ty">PedidoCreadoConsumer</span>(<span class="ty">IEmailService</span> email)
+    : <span class="ty">IConsumer</span>&lt;<span class="ty">PedidoCreadoMessage</span>&gt;
+{
+    <span class="kw">public async</span> <span class="ty">Task</span> <span class="fn">Consume</span>(<span class="ty">ConsumeContext</span>&lt;<span class="ty">PedidoCreadoMessage</span>&gt; context)
+    {
+        <span class="kw">var</span> msg = context.Message;
+        <span class="kw">await</span> email.<span class="fn">EnviarConfirmacionAsync</span>(msg.ClienteId, msg.PedidoId);
+        <span class="cm">// ACK automático si no hay excepción</span>
+    }
+}</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 16. KAFKA -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="kafka">
+      <h2><span class="section-num">16</span>Apache Kafka</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>Apache Kafka</strong> es una plataforma de streaming de eventos distribuida. A diferencia de RabbitMQ (que elimina mensajes tras consumirlos), Kafka <strong>retiene los mensajes</strong> en un log inmutable durante un período configurable. Esto lo hace ideal para: event sourcing, auditoría, re-procesamiento de eventos, y streaming analytics.</p>
+
+      <h3>Kafka vs RabbitMQ</h3>
+      <table>
+        <tr><th></th><th>RabbitMQ</th><th>Kafka</th></tr>
+        <tr><td>Modelo</td><td>Message broker (push)</td><td>Event streaming (pull)</td></tr>
+        <tr><td>Retención</td><td>Elimina tras ACK</td><td>Retiene en log (configurable)</td></tr>
+        <tr><td>Throughput</td><td>~100K msg/s</td><td>Millones msg/s</td></tr>
+        <tr><td>Ordenamiento</td><td>Por cola</td><td>Por partición dentro de un topic</td></tr>
+        <tr><td>Replay</td><td>No (salvo Dead Letter Queue)</td><td>Sí — cualquier consumidor puede retroceder</td></tr>
+        <tr><td>Casos de uso</td><td>Task queues, RPC, notifications</td><td>Event sourcing, streaming, logs, analytics</td></tr>
+        <tr><td>Complejidad operacional</td><td>Baja</td><td>Alta (ZooKeeper/KRaft, partitions, replication)</td></tr>
+      </table>
+
+<pre data-lang="C#"><code><span class="pp">using</span> <span class="ty">Confluent.Kafka</span>;
+
+<span class="cm">// Producer</span>
+<span class="kw">var</span> config = <span class="kw">new</span> <span class="ty">ProducerConfig</span> { BootstrapServers = <span class="st">"localhost:9092"</span> };
+
+<span class="kw">using var</span> producer = <span class="kw">new</span> <span class="ty">ProducerBuilder</span>&lt;<span class="ty">string</span>, <span class="ty">string</span>&gt;(config).<span class="fn">Build</span>();
+
+<span class="kw">var</span> result = <span class="kw">await</span> producer.<span class="fn">ProduceAsync</span>(<span class="st">"pedidos-topic"</span>,
+    <span class="kw">new</span> <span class="ty">Message</span>&lt;<span class="ty">string</span>, <span class="ty">string</span>&gt;
+    {
+        Key = pedido.Id.ToString(),   <span class="cm">// misma key → misma partición → ordenamiento</span>
+        Value = <span class="ty">JsonSerializer</span>.<span class="fn">Serialize</span>(evento)
+    });
+
+<span class="cm">// Consumer</span>
+<span class="kw">var</span> consumerConfig = <span class="kw">new</span> <span class="ty">ConsumerConfig</span>
+{
+    BootstrapServers = <span class="st">"localhost:9092"</span>,
+    GroupId = <span class="st">"pedidos-consumer-group"</span>,
+    AutoOffsetReset = <span class="ty">AutoOffsetReset</span>.Earliest,
+    EnableAutoCommit = <span class="bool">false</span>   <span class="cm">// commit manual para garantías</span>
+};
+
+<span class="kw">using var</span> consumer = <span class="kw">new</span> <span class="ty">ConsumerBuilder</span>&lt;<span class="ty">string</span>, <span class="ty">string</span>&gt;(consumerConfig).<span class="fn">Build</span>();
+consumer.<span class="fn">Subscribe</span>(<span class="st">"pedidos-topic"</span>);
+
+<span class="kw">while</span> (!cancellationToken.IsCancellationRequested)
+{
+    <span class="kw">var</span> msg = consumer.<span class="fn">Consume</span>(cancellationToken);
+    <span class="kw">await</span> <span class="fn">ProcesarAsync</span>(msg.Value);
+    consumer.<span class="fn">Commit</span>(msg);  <span class="cm">// commit explícito tras procesamiento exitoso</span>
+}</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 17. SIGNALR -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="signalr">
+      <h2><span class="section-num">17</span>SignalR</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>SignalR</strong> es la librería de ASP.NET Core para comunicación bidireccional en tiempo real entre servidor y clientes. Usa WebSockets cuando están disponibles, con fallback automático a Server-Sent Events o Long Polling.</p>
+
+<pre data-lang="C#"><code><span class="cm">// Definir Hub</span>
+<span class="kw">public class</span> <span class="ty">NotificacionesHub</span>(<span class="ty">ILogger</span>&lt;<span class="ty">NotificacionesHub</span>&gt; logger) : <span class="ty">Hub</span>
+{
+    <span class="cm">// Llamado por el cliente</span>
+    <span class="kw">public async</span> <span class="ty">Task</span> <span class="fn">SuscribirAPedido</span>(<span class="kw">int</span> pedidoId)
+    {
+        <span class="kw">await</span> <span class="ty">Groups</span>.<span class="fn">AddToGroupAsync</span>(Context.ConnectionId, $<span class="st">"pedido-{pedidoId}"</span>);
+        logger.<span class="fn">LogInformation</span>(<span class="st">"Cliente {Id} suscrito a pedido {PedidoId}"</span>,
+            Context.ConnectionId, pedidoId);
+    }
+
+    <span class="kw">public override async</span> <span class="ty">Task</span> <span class="fn">OnConnectedAsync</span>()
+    {
+        <span class="kw">var</span> usuario = Context.User?.Identity?.Name;
+        <span class="kw">await</span> <span class="ty">Groups</span>.<span class="fn">AddToGroupAsync</span>(Context.ConnectionId, $<span class="st">"user-{usuario}"</span>);
+        <span class="kw">await base</span>.<span class="fn">OnConnectedAsync</span>();
+    }
+}
+
+<span class="cm">// Registrar</span>
+builder.Services.<span class="fn">AddSignalR</span>()
+    .<span class="fn">AddStackExchangeRedis</span>(redisConnectionString);  <span class="cm">// backplane para múltiples servidores</span>
+app.<span class="fn">MapHub</span>&lt;<span class="ty">NotificacionesHub</span>&gt;(<span class="st">"/hubs/notificaciones"</span>);
+
+<span class="cm">// Enviar desde un servicio</span>
+<span class="kw">public class</span> <span class="ty">NotificacionService</span>(<span class="ty">IHubContext</span>&lt;<span class="ty">NotificacionesHub</span>&gt; hubContext)
+{
+    <span class="kw">public async</span> <span class="ty">Task</span> <span class="fn">NotificarCambioEstadoAsync</span>(<span class="kw">int</span> pedidoId, <span class="ty">string</span> nuevoEstado)
+    {
+        <span class="kw">await</span> hubContext.Clients
+            .<span class="fn">Group</span>($<span class="st">"pedido-{pedidoId}"</span>)
+            .<span class="fn">SendAsync</span>(<span class="st">"EstadoActualizado"</span>, <span class="kw">new</span> { pedidoId, nuevoEstado });
+    }
+}</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 18. gRPC -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="grpc">
+      <h2><span class="section-num">18</span>gRPC</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>gRPC</strong> es un framework RPC de alta performance de Google que usa Protocol Buffers (protobuf) como formato de serialización y HTTP/2 como transporte. Es significativamente más rápido que REST+JSON para comunicación interna entre servicios.</p>
+
+      <table>
+        <tr><th></th><th>REST + JSON</th><th>gRPC + Protobuf</th></tr>
+        <tr><td>Serialización</td><td>Texto (verboso)</td><td>Binario (compacto)</td></tr>
+        <tr><td>Transporte</td><td>HTTP/1.1</td><td>HTTP/2 (multiplexado)</td></tr>
+        <tr><td>Contrato</td><td>OpenAPI (opcional)</td><td>.proto (obligatorio)</td></tr>
+        <tr><td>Streaming</td><td>SSE / WebSocket</td><td>Nativo (unary, server, client, bidireccional)</td></tr>
+        <tr><td>Soporte browser</td><td>Total</td><td>Limitado (gRPC-Web)</td></tr>
+        <tr><td>Cuándo usarlo</td><td>APIs públicas, clientes móviles/web</td><td>Comunicación interna entre microservicios</td></tr>
+      </table>
+
+<pre data-lang="protobuf"><code><span class="cm">// pedidos.proto</span>
+syntax = "proto3";
+option csharp_namespace = "MiServicio.Grpc";
+
+service PedidosService {
+  rpc ObtenerPedido (ObtenerPedidoRequest) returns (PedidoResponse);
+  rpc ListarPedidos (ListarPedidosRequest) returns (stream PedidoResponse);
+  rpc CrearPedido   (CrearPedidoRequest)   returns (CrearPedidoResponse);
+}
+
+message ObtenerPedidoRequest { int32 id = 1; }
+message PedidoResponse {
+  int32 id = 1; string cliente_id = 2; string estado = 3;
+}
+message CrearPedidoRequest {
+  string cliente_id = 1;
+  repeated LineaItem lineas = 2;
+}
+message LineaItem {
+  int32 producto_id = 1; int32 cantidad = 2; double precio = 3;
+}</code></pre>
+
+<pre data-lang="C#"><code><span class="cm">// Implementar el servicio</span>
+<span class="kw">public class</span> <span class="ty">PedidosGrpcService</span>(<span class="ty">ISender</span> sender) : <span class="ty">PedidosService</span>.PedidosServiceBase
+{
+    <span class="kw">public override async</span> <span class="ty">Task</span>&lt;<span class="ty">PedidoResponse</span>&gt; <span class="fn">ObtenerPedido</span>(
+        <span class="ty">ObtenerPedidoRequest</span> request, <span class="ty">ServerCallContext</span> context)
+    {
+        <span class="kw">var</span> pedido = <span class="kw">await</span> sender.<span class="fn">Send</span>(<span class="kw">new</span> <span class="ty">ObtenerPedidoQuery</span>(request.Id));
+        <span class="kw">if</span> (pedido == <span class="kw">null</span>)
+            <span class="kw">throw new</span> <span class="ty">RpcException</span>(<span class="kw">new</span> <span class="ty">Status</span>(<span class="ty">StatusCode</span>.NotFound, <span class="st">"Pedido no encontrado"</span>));
+
+        <span class="kw">return new</span> <span class="ty">PedidoResponse</span> { Id = pedido.Id, ClienteId = pedido.ClienteId };
+    }
+}</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 19. CLEAN ARCHITECTURE -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="cleanarch">
+      <h2><span class="section-num">19</span>Clean Architecture</h2>
+      <div class="topic-divider"></div>
+
+      <p>La <strong>Clean Architecture</strong> (Robert C. Martin) organiza el código en capas concéntricas con una regla fundamental: <em>las dependencias solo apuntan hacia adentro</em>. Las capas internas no conocen las externas.</p>
+
+      <div class="diagram">
+        <div class="diagram-title">Clean Architecture — Capas y Dependencias</div>
+        <div class="arch-layers">
+          <div class="arch-layer" style="background:rgba(255,71,87,.08);border:1px solid rgba(255,71,87,.25);">
+            <strong style="color:var(--red)">Infrastructure</strong>
+            <div style="font-size:12px;color:var(--t2);margin-top:4px;">EF Core, Redis, RabbitMQ, HTTP Clients, File System, Email — Detalles de implementación</div>
+          </div>
+          <div class="arch-arrow">↓ depende de ↓</div>
+          <div class="arch-layer" style="background:rgba(255,107,53,.08);border:1px solid rgba(255,107,53,.25);">
+            <strong style="color:var(--orange)">Presentation (API)</strong>
+            <div style="font-size:12px;color:var(--t2);margin-top:4px;">Controllers, Middleware, Swagger — Adaptadores de entrada</div>
+          </div>
+          <div class="arch-arrow">↓ depende de ↓</div>
+          <div class="arch-layer" style="background:rgba(255,214,10,.08);border:1px solid rgba(255,214,10,.25);">
+            <strong style="color:var(--yellow)">Application</strong>
+            <div style="font-size:12px;color:var(--t2);margin-top:4px;">Use Cases, Commands, Queries, Handlers, DTOs, Interfaces de puertos — Orquestación</div>
+          </div>
+          <div class="arch-arrow">↓ depende de ↓</div>
+          <div class="arch-layer" style="background:rgba(0,230,118,.08);border:1px solid rgba(0,230,118,.25);">
+            <strong style="color:var(--green)">Domain (núcleo)</strong>
+            <div style="font-size:12px;color:var(--t2);margin-top:4px;">Entidades, Value Objects, Aggregates, Domain Events, Interfaces de repositorios — Reglas de negocio. SIN dependencias externas.</div>
+          </div>
+        </div>
+      </div>
+
+<pre data-lang="bash"><code><span class="cm"># Estructura de proyecto recomendada</span>
+src/
+├── MiApp.Domain/           <span class="cm"># sin referencias externas</span>
+│   ├── Entities/
+│   ├── ValueObjects/
+│   ├── Interfaces/         <span class="cm"># IRepository, IDomainService</span>
+│   └── Events/
+├── MiApp.Application/      <span class="cm"># referencia: Domain</span>
+│   ├── Commands/
+│   ├── Queries/
+│   ├── Handlers/
+│   └── DTOs/
+├── MiApp.Infrastructure/   <span class="cm"># referencia: Application, Domain</span>
+│   ├── Persistence/        <span class="cm"># EF Core, Repositories</span>
+│   ├── Messaging/          <span class="cm"># RabbitMQ, Kafka</span>
+│   └── External/           <span class="cm"># HTTP clients</span>
+└── MiApp.API/              <span class="cm"># referencia: Application, Infrastructure</span>
+    ├── Controllers/
+    ├── Middleware/
+    └── Program.cs</code></pre>
+
+      <div class="box box-success">
+        <div class="box-title">✅ Beneficios de Clean Architecture</div>
+        <ul style="margin:0">
+          <li><strong>Testabilidad</strong>: el Domain y Application no dependen de frameworks. Son 100% unit testables sin base de datos ni HTTP.</li>
+          <li><strong>Independencia tecnológica</strong>: cambiar de EF Core a Dapper, o de RabbitMQ a Kafka, no afecta al dominio.</li>
+          <li><strong>Mantenibilidad</strong>: las reglas de negocio están centralizadas en un lugar sin contaminación de infraestructura.</li>
+          <li><strong>Onboarding</strong>: el dominio es la documentación viva del negocio.</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 20. DDD en Backend -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="ddd-backend">
+      <h2><span class="section-num">20</span>DDD en Backend</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>Domain-Driven Design</strong> es una filosofía de diseño que centra el desarrollo de software en el <em>dominio</em> del negocio. El código debe hablar el lenguaje del negocio (Ubiquitous Language).</p>
+
+      <h3>Bloques de Construcción Tácticos</h3>
+<pre data-lang="C#"><code><span class="cm">// Entity: tiene identidad propia que persiste en el tiempo</span>
+<span class="kw">public class</span> <span class="ty">Pedido</span> : <span class="ty">Entity</span>&lt;<span class="kw">int</span>&gt;
+{
+    <span class="kw">private readonly</span> <span class="ty">List</span>&lt;<span class="ty">LineaPedido</span>&gt; _lineas = <span class="kw">new</span>();
+    <span class="kw">public</span> <span class="ty">ClienteId</span> ClienteId { <span class="kw">get; private set;</span> }     <span class="cm">// value object</span>
+    <span class="kw">public</span> <span class="ty">EstadoPedido</span> Estado { <span class="kw">get; private set;</span> }
+    <span class="kw">public</span> <span class="ty">IReadOnlyList</span>&lt;<span class="ty">LineaPedido</span>&gt; Lineas => _lineas.<span class="fn">AsReadOnly</span>();
+
+    <span class="kw">public</span> <span class="ty">Result</span> <span class="fn">Confirmar</span>()  <span class="cm">// comportamiento con reglas de dominio</span>
+    {
+        <span class="kw">if</span> (Estado != <span class="ty">EstadoPedido</span>.Pendiente)
+            <span class="kw">return</span> <span class="ty">Result</span>.<span class="fn">Failure</span>(<span class="st">"Solo se pueden confirmar pedidos pendientes"</span>);
+        <span class="kw">if</span> (!_lineas.<span class="fn">Any</span>())
+            <span class="kw">return</span> <span class="ty">Result</span>.<span class="fn">Failure</span>(<span class="st">"El pedido debe tener al menos una línea"</span>);
+
+        Estado = <span class="ty">EstadoPedido</span>.Confirmado;
+        <span class="fn">AddDomainEvent</span>(<span class="kw">new</span> <span class="ty">PedidoConfirmadoEvent</span>(Id));
+        <span class="kw">return</span> <span class="ty">Result</span>.<span class="fn">Success</span>();
+    }
+}
+
+<span class="cm">// Value Object: sin identidad, definido por sus atributos</span>
+<span class="kw">public record</span> <span class="ty">Dinero</span>(<span class="kw">decimal</span> Cantidad, <span class="ty">string</span> Moneda)
+{
+    <span class="kw">public static</span> <span class="ty">Dinero</span> <span class="fn">Cero</span>(<span class="ty">string</span> moneda) => <span class="kw">new</span>(<span class="nm">0</span>, moneda);
+
+    <span class="kw">public</span> <span class="ty">Dinero</span> <span class="fn">Sumar</span>(<span class="ty">Dinero</span> otro)
+    {
+        <span class="kw">if</span> (Moneda != otro.Moneda)
+            <span class="kw">throw new</span> <span class="ty">InvalidOperationException</span>(<span class="st">"No se pueden sumar monedas distintas"</span>);
+        <span class="kw">return new</span>(<span class="kw">this</span>.Cantidad + otro.Cantidad, Moneda);
+    }
+}
+
+<span class="cm">// Aggregate Root: punto de entrada, garantiza consistencia</span>
+<span class="kw">public class</span> <span class="ty">Carrito</span> : <span class="ty">AggregateRoot</span>&lt;<span class="ty">Guid</span>&gt;
+{
+    <span class="kw">private readonly</span> <span class="ty">List</span>&lt;<span class="ty">ItemCarrito</span>&gt; _items = <span class="kw">new</span>();
+
+    <span class="kw">public void</span> <span class="fn">AgregarItem</span>(<span class="ty">ProductoId</span> productoId, <span class="kw">int</span> cantidad, <span class="ty">Dinero</span> precio)
+    {
+        <span class="kw">var</span> existente = _items.<span class="fn">FirstOrDefault</span>(i => i.ProductoId == productoId);
+        <span class="kw">if</span> (existente != <span class="kw">null</span>)
+            existente.<span class="fn">IncrementarCantidad</span>(cantidad);
+        <span class="kw">else</span>
+            _items.<span class="fn">Add</span>(<span class="kw">new</span> <span class="ty">ItemCarrito</span>(productoId, cantidad, precio));
+    }
+}</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 21. MONOLITO MODULAR -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="monolith">
+      <h2><span class="section-num">21</span>Monolito Modular</h2>
+      <div class="topic-divider"></div>
+
+      <p>El <strong>Monolito Modular</strong> es la arquitectura intermedia entre un monolito tradicional y los microservicios. Un único proceso deployable, pero con módulos de negocio claramente delimitados que no se acoplan directamente entre sí.</p>
+
+      <h3>Características</h3>
+      <ul>
+        <li>Cada módulo tiene su propio dominio, casos de uso, y acceso a datos (schema de BD o tablas propias).</li>
+        <li>Los módulos se comunican a través de contratos públicos (interfaces, eventos internos via MediatR) — no acceden directamente a las tablas del otro módulo.</li>
+        <li>Un solo despliegue: más simple que microservicios en operaciones, red y debugging.</li>
+        <li>Puede evolucionar a microservicios extrayendo módulos cuando sea necesario.</li>
+      </ul>
+
+      <div class="box box-success">
+        <div class="box-title">✅ Por qué el Monolito Modular suele ser la elección correcta</div>
+        <p style="margin:0">Los microservicios introducen complejidad operacional (red, transacciones distribuidas, service discovery, observabilidad). Para la mayoría de productos, un Monolito Modular bien estructurado es más rápido de construir, más fácil de mantener, y igualmente escalable verticalmente. Migrar a microservicios tiene sentido cuando los límites del dominio son muy claros y los equipos son independientes por módulo.</p>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 22. MICROSERVICIOS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="microservices">
+      <h2><span class="section-num">22</span>Microservicios</h2>
+      <div class="topic-divider"></div>
+
+      <p>Los <strong>microservicios</strong> son servicios pequeños, independientemente desplegables, que se comunican a través de la red. Cada servicio posee sus propios datos (no hay BD compartida).</p>
+
+      <h3>Desafíos Reales</h3>
+      <ul>
+        <li><strong>Transacciones distribuidas</strong>: no hay transacciones ACID entre servicios. Se usa el patrón <em>Saga</em> (Choreography o Orchestration).</li>
+        <li><strong>Consistencia eventual</strong>: los datos entre servicios son eventualmente consistentes, no inmediatamente.</li>
+        <li><strong>Latencia de red</strong>: cada llamada entre servicios añade latencia. Hay que diseñar para fallos de red.</li>
+        <li><strong>Service Discovery</strong>: los servicios necesitan encontrarse (Consul, Kubernetes DNS).</li>
+        <li><strong>Observabilidad</strong>: trazas distribuidas, correlación de logs entre servicios (OpenTelemetry).</li>
+        <li><strong>Versioning de APIs</strong>: cambiar la API de un servicio puede romper sus consumidores.</li>
+      </ul>
+
+      <h3>Patrón Saga — Transacciones Distribuidas</h3>
+<pre data-lang="C#"><code><span class="cm">// Saga de Choreography: cada servicio reacciona a eventos y emite los suyos</span>
+<span class="cm">// Servicio de Pedidos emite: PedidoCreadoEvent</span>
+<span class="cm">// Servicio de Inventario consume PedidoCreadoEvent → reserva stock → emite StockReservadoEvent</span>
+<span class="cm">// Servicio de Pagos consume StockReservadoEvent → cobra → emite PagoCompletadoEvent</span>
+<span class="cm">// Servicio de Pedidos consume PagoCompletadoEvent → confirma pedido</span>
+<span class="cm">// Si falla: cada paso emite evento de compensación que deshace la acción anterior</span>
+
+<span class="cm">// MassTransit Saga con estado persistente</span>
+<span class="kw">public class</span> <span class="ty">PedidoSaga</span> : <span class="ty">MassTransitStateMachine</span>&lt;<span class="ty">PedidoSagaState</span>&gt;
+{
+    <span class="kw">public</span> <span class="ty">State</span> EsperandoStock { <span class="kw">get;</span> }
+    <span class="kw">public</span> <span class="ty">State</span> EsperandoPago { <span class="kw">get;</span> }
+    <span class="kw">public</span> <span class="ty">State</span> Completado { <span class="kw">get;</span> }
+
+    <span class="kw">public</span> <span class="fn">PedidoSaga</span>()
+    {
+        <span class="fn">InstanceState</span>(x => x.CurrentState);
+
+        <span class="fn">Event</span>(() => PedidoCreado, x => x.<span class="fn">CorrelateById</span>(m => m.Message.PedidoId));
+        <span class="fn">Event</span>(() => StockReservado, x => x.<span class="fn">CorrelateById</span>(m => m.Message.PedidoId));
+        <span class="fn">Event</span>(() => PagoCompletado, x => x.<span class="fn">CorrelateById</span>(m => m.Message.PedidoId));
+
+        <span class="fn">Initially</span>(
+            <span class="fn">When</span>(PedidoCreado)
+                .<span class="fn">TransitionTo</span>(EsperandoStock)
+                .<span class="fn">Publish</span>(ctx => <span class="kw">new</span> <span class="ty">ReservarStockCommand</span>(ctx.Message.PedidoId)));
+
+        <span class="fn">During</span>(EsperandoStock,
+            <span class="fn">When</span>(StockReservado)
+                .<span class="fn">TransitionTo</span>(EsperandoPago)
+                .<span class="fn">Publish</span>(ctx => <span class="kw">new</span> <span class="ty">ProcesarPagoCommand</span>(ctx.Message.PedidoId)));
+
+        <span class="fn">During</span>(EsperandoPago,
+            <span class="fn">When</span>(PagoCompletado)
+                .<span class="fn">TransitionTo</span>(Completado)
+                .<span class="fn">Finalize</span>());
+    }
+}</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 23. RESILIENCIA -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="resilience">
+      <h2><span class="section-num">23</span>Resiliencia y Polly</h2>
+      <div class="topic-divider"></div>
+
+      <p>En sistemas distribuidos, los fallos son inevitables. <strong>Polly</strong> es la librería de resiliencia estándar en .NET. Implementa patrones como Retry, Circuit Breaker, Timeout, Bulkhead y Fallback.</p>
+
+<pre data-lang="C#"><code><span class="pp">using</span> <span class="ty">Polly</span>;
+<span class="pp">using</span> <span class="ty">Microsoft.Extensions.Http.Resilience</span>;  <span class="cm">// .NET 8</span>
+
+<span class="cm">// Configurar resiliencia en HttpClient</span>
+builder.Services.<span class="fn">AddHttpClient</span>&lt;<span class="ty">IInventarioClient</span>, <span class="ty">InventarioHttpClient</span>&gt;()
+    .<span class="fn">AddStandardResilienceHandler</span>();  <span class="cm">// retry + timeout + circuit breaker por defecto</span>
+
+<span class="cm">// Configuración personalizada</span>
+builder.Services.<span class="fn">AddHttpClient</span>&lt;<span class="ty">IPagoClient</span>, <span class="ty">PagoHttpClient</span>&gt;()
+    .<span class="fn">AddResilienceHandler</span>(<span class="st">"pago-pipeline"</span>, pipeline =>
+    {
+        <span class="cm">// 1. Timeout por intento</span>
+        pipeline.<span class="fn">AddTimeout</span>(<span class="ty">TimeSpan</span>.<span class="fn">FromSeconds</span>(<span class="nm">3</span>));
+
+        <span class="cm">// 2. Reintentos con backoff exponencial</span>
+        pipeline.<span class="fn">AddRetry</span>(<span class="kw">new</span> <span class="ty">HttpRetryStrategyOptions</span>
+        {
+            MaxRetryAttempts = <span class="nm">3</span>,
+            Delay = <span class="ty">TimeSpan</span>.<span class="fn">FromMilliseconds</span>(<span class="nm">500</span>),
+            BackoffType = <span class="ty">DelayBackoffType</span>.Exponential,
+            UseJitter = <span class="bool">true</span>,  <span class="cm">// evitar thundering herd</span>
+            ShouldHandle = <span class="kw">new</span> <span class="ty">PredicateBuilder</span>&lt;<span class="ty">HttpResponseMessage</span>&gt;()
+                .<span class="fn">Handle</span>&lt;<span class="ty">HttpRequestException</span>&gt;()
+                .<span class="fn">HandleResult</span>(r => r.StatusCode >= System.Net.<span class="ty">HttpStatusCode</span>.InternalServerError)
+        });
+
+        <span class="cm">// 3. Circuit Breaker: abre el circuito si hay muchos fallos</span>
+        pipeline.<span class="fn">AddCircuitBreaker</span>(<span class="kw">new</span> <span class="ty">HttpCircuitBreakerStrategyOptions</span>
+        {
+            SamplingDuration = <span class="ty">TimeSpan</span>.<span class="fn">FromSeconds</span>(<span class="nm">30</span>),
+            FailureRatio = <span class="nm">0.5</span>,       <span class="cm">// 50% de fallos abre el circuito</span>
+            MinimumThroughput = <span class="nm">10</span>,
+            BreakDuration = <span class="ty">TimeSpan</span>.<span class="fn">FromSeconds</span>(<span class="nm">15</span>)  <span class="cm">// tiempo en estado abierto</span>
+        });
+    });</code></pre>
+
+      <h3>Circuit Breaker — Estados</h3>
+      <p>El Circuit Breaker tiene tres estados: <strong>Cerrado</strong> (funcionando normal), <strong>Abierto</strong> (rechaza todas las llamadas sin intentarlas, evitando sobrecargar el servicio caído), y <strong>Semi-Abierto</strong> (deja pasar algunas llamadas para verificar si el servicio se recuperó).</p>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 24. ENTREVISTAS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="interviews">
+      <h2><span class="section-num">24</span>Preguntas de Entrevista</h2>
+      <div class="topic-divider"></div>
+
+      <div class="interview-grid">
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Cuál es la diferencia entre autenticación y autorización?</div>
+          <div class="iq-a">Autenticación: verificar la identidad del usuario (¿quién eres?). Autorización: verificar qué puede hacer ese usuario (¿qué tienes permiso de hacer?). En ASP.NET Core: UseAuthentication() identifica al usuario (valida el JWT), UseAuthorization() verifica permisos. Deben estar en ese orden en el pipeline.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué los JWT no se pueden revocar?</div>
+          <div class="iq-a">Los JWT son stateless: el servidor no almacena el estado del token. Solo verifica la firma criptográfica. Si el token es válido y no expiró, el servidor lo acepta. Para logout inmediato se necesita un token blacklist en Redis (almacenar jti del token hasta su expiración). Solución alternativa: access tokens de vida corta (15min) + refresh tokens en BD.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué es CQRS y cuándo usarlo?</div>
+          <div class="iq-a">CQRS separa las operaciones de lectura (Queries) de escritura (Commands) en modelos distintos. Útil cuando los modelos de lectura y escritura tienen formas muy diferentes, cuando quieres optimizar reads e independientemente de writes, o cuando escalas lecturas y escrituras por separado. No es necesario para CRUDs simples — añade complejidad.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué diferencia hay entre RabbitMQ y Kafka?</div>
+          <div class="iq-a">RabbitMQ es un message broker (push): mensajes eliminados tras ACK, menor throughput, ideal para task queues y notificaciones. Kafka es una plataforma de streaming (pull): retiene mensajes en log inmutable, millones msg/s, soporta replay, ideal para event sourcing y streaming analytics. No son sustitutos directos: la elección depende del caso de uso.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué es Clean Architecture y cuál es su regla principal?</div>
+          <div class="iq-a">Clean Architecture organiza el código en capas (Domain, Application, Infrastructure, Presentation). La regla de dependencia: las dependencias apuntan solo hacia adentro. El dominio no conoce la infraestructura. Esto hace el dominio independiente de frameworks, BD, y detalles técnicos. Los beneficios: testabilidad, independencia tecnológica y mantenibilidad.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué es el Circuit Breaker y por qué importa?</div>
+          <div class="iq-a">El Circuit Breaker previene el fallo en cascada: si un servicio externo falla repetidamente, el circuito se "abre" y rechaza llamadas inmediatamente sin esperar timeout. Esto protege al llamador de bloquear threads, da tiempo al servicio fallido de recuperarse, y retorna respuestas de error rápidas al cliente. Tiene 3 estados: cerrado, abierto, semi-abierto.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Cuándo elegir Monolito Modular vs Microservicios?</div>
+          <div class="iq-a">Monolito Modular: equipo pequeño/mediano, dominio no completamente entendido, operaciones simples, startup/MVP. Es más fácil, más barato, más rápido de desarrollar. Microservicios: equipos grandes e independientes por dominio, necesidad de escalar servicios individualmente, diferentes SLAs por servicio, dominio bien comprendido. Los microservicios tienen un costo operacional alto.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué es el patrón Saga y para qué sirve?</div>
+          <div class="iq-a">Saga gestiona transacciones de larga duración que abarcan múltiples servicios, donde no hay una transacción ACID global. Cada paso emite eventos o comandos. Si un paso falla, se ejecutan transacciones compensatorias que deshacen los pasos previos. Choreography: cada servicio reacciona a eventos (acoplamiento bajo, difícil de seguir). Orchestration: un coordinador central dirige los pasos.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+      </div>
+
+      <div class="check-list" style="margin-top:20px;">
+        <div class="check-list-title">Checklist Backend Senior — Dominar antes de una entrevista</div>
+        <ul>
+          <li><span class="cl-icon">📌</span>Pipeline de middleware y orden correcto (Auth antes de Authorization)</li>
+          <li><span class="cl-icon">📌</span>EF Core: tracking vs no-tracking, N+1 problem, split queries</li>
+          <li><span class="cl-icon">📌</span>JWT: estructura, validación, refresh tokens, revocación</li>
+          <li><span class="cl-icon">📌</span>REST: status codes, versionado, idempotencia de HTTP verbs</li>
+          <li><span class="cl-icon">📌</span>CQRS + MediatR + Pipeline Behaviors</li>
+          <li><span class="cl-icon">📌</span>Clean Architecture: capas y regla de dependencias</li>
+          <li><span class="cl-icon">📌</span>DDD: Entity vs Value Object vs Aggregate Root</li>
+          <li><span class="cl-icon">📌</span>Diferencias RabbitMQ vs Kafka y casos de uso</li>
+          <li><span class="cl-icon">📌</span>Resiliencia: Retry, Circuit Breaker, Timeout</li>
+          <li><span class="cl-icon">📌</span>Saga pattern para transacciones distribuidas</li>
+        </ul>
+      </div>
+
+    </section>
+
+  </div>
+</main>
+
+<script>
+const TODOS = document.querySelectorAll('.toc-item[data-id]').length;
+let done_count = 0;
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('backend_module_progress') || '{}');
+    document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+      if (saved[item.dataset.id]) { item.classList.add('done'); done_count++; }
+    });
+    updateProgress();
+  } catch(e) {}
+}
+function saveProgress() {
+  const state = {};
+  document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+    if (item.classList.contains('done')) state[item.dataset.id] = true;
+  });
+  try { localStorage.setItem('backend_module_progress', JSON.stringify(state)); } catch(e) {}
+}
+function updateProgress() {
+  const pct = TODOS > 0 ? Math.round((done_count / TODOS) * 100) : 0;
+  document.getElementById('toc-pct').textContent = pct + '%';
+  document.getElementById('toc-fill').style.width = pct + '%';
+}
+document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+  item.addEventListener('click', () => {
+    if (!item.classList.contains('done')) { item.classList.add('done'); done_count++; saveProgress(); updateProgress(); }
+    closeToc();
+    document.querySelectorAll('.toc-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+function markAllDone() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.add('done'));
+  done_count = TODOS; saveProgress(); updateProgress();
+}
+function resetProgress() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.remove('done'));
+  done_count = 0; try { localStorage.removeItem('backend_module_progress'); } catch(e) {} updateProgress();
+}
+function toggleTheme() {
+  const h = document.documentElement;
+  h.setAttribute('data-theme', h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  try { localStorage.setItem('theme', h.getAttribute('data-theme')); } catch(e) {}
+}
+function openToc() { document.getElementById('toc').classList.add('open'); document.getElementById('toc-overlay').classList.add('show'); }
+function closeToc() { document.getElementById('toc').classList.remove('open'); document.getElementById('toc-overlay').classList.remove('show'); }
+function toggleIQ(card) {
+  card.classList.toggle('open');
+  card.querySelector('.iq-toggle').textContent = card.classList.contains('open') ? '▼ Ocultar' : '▶ Ver respuesta';
+}
+const sections = document.querySelectorAll('.topic-section[id]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      document.querySelectorAll('.toc-item').forEach(item => {
+        item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+try { const t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch(e) {}
+loadProgress();
+</script>
+</body>
+</html>

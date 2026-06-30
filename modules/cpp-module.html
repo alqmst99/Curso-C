@@ -1,0 +1,2178 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C / C++ — TechAcademy Pro</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+:root[data-theme="dark"] {
+  --bg: #0a0a0f;
+  --bg2: #0f0f1a;
+  --bg3: #12121e;
+  --bg4: #1a1a2e;
+  --border: #1e1e35;
+  --border2: #2a2a4a;
+  --t1: #e8e8f0;
+  --t2: #8888aa;
+  --t3: #44445a;
+  --acc: #3b82f6;
+  --acc2: #60a5fa;
+  --green: #00e676;
+  --orange: #ff6b35;
+  --red: #ff4757;
+  --yellow: #ffd60a;
+  --purple: #bf5af2;
+  --cyan: #00d4ff;
+  --code-bg: #0d0d1a;
+  --code-border: #1a1a35;
+}
+:root[data-theme="light"] {
+  --bg: #f0f0f6;
+  --bg2: #ffffff;
+  --bg3: #ffffff;
+  --bg4: #eaeaf4;
+  --border: #dddde8;
+  --border2: #c0c0d8;
+  --t1: #0f0f1a;
+  --t2: #555570;
+  --t3: #aaaacc;
+  --acc: #2563eb;
+  --acc2: #3b82f6;
+  --green: #00aa55;
+  --orange: #dd5500;
+  --red: #cc2233;
+  --yellow: #bb8800;
+  --purple: #8833cc;
+  --cyan: #0088cc;
+  --code-bg: #1a1a2e;
+  --code-border: #2a2a4a;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--t1);
+  line-height: 1.7;
+  display: flex;
+}
+
+/* ── SIDEBAR ── */
+#toc {
+  width: 260px;
+  min-height: 100vh;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  position: fixed; top: 0; left: 0; bottom: 0;
+  overflow-y: auto;
+  z-index: 100;
+  transition: transform .3s;
+  display: flex; flex-direction: column;
+}
+
+.toc-header {
+  padding: 18px 16px 12px;
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0;
+  background: var(--bg2);
+  z-index: 2;
+}
+
+.toc-back {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--t2);
+  text-decoration: none; margin-bottom: 10px;
+  transition: color .15s;
+}
+.toc-back:hover { color: var(--acc); }
+
+.toc-module-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px; font-weight: 800;
+  color: var(--t1);
+  display: flex; align-items: center; gap: 8px;
+}
+
+.toc-progress-wrap {
+  margin-top: 10px;
+}
+.toc-progress-label {
+  display: flex; justify-content: space-between;
+  font-size: 10px; color: var(--t3);
+  margin-bottom: 4px; font-family: 'JetBrains Mono', monospace;
+}
+.toc-progress-bar {
+  height: 3px; background: var(--border); border-radius: 2px; overflow: hidden;
+}
+.toc-progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--acc), var(--cyan));
+  border-radius: 2px; transition: width .4s ease;
+}
+
+.toc-list { padding: 8px; flex: 1; }
+.toc-section {
+  font-size: 10px; font-weight: 600; color: var(--t3);
+  letter-spacing: 1.2px; text-transform: uppercase;
+  padding: 10px 8px 4px;
+}
+
+.toc-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px; border-radius: 7px;
+  font-size: 12.5px; color: var(--t2);
+  cursor: pointer; text-decoration: none;
+  transition: all .15s; margin-bottom: 1px;
+  position: relative;
+}
+.toc-item:hover { background: var(--bg4); color: var(--t1); }
+.toc-item.active { background: rgba(59,130,246,.1); color: var(--acc); }
+.toc-item.active::before {
+  content: '';
+  position: absolute; left: 0; top: 20%; height: 60%; width: 3px;
+  background: var(--acc); border-radius: 0 3px 3px 0;
+}
+.toc-item.done .toc-check { color: var(--green); }
+
+.toc-check {
+  width: 14px; height: 14px; flex-shrink: 0;
+  border: 1.5px solid var(--border2); border-radius: 3px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 8px; color: transparent;
+  transition: all .2s;
+}
+.toc-item.done .toc-check {
+  background: var(--green); border-color: var(--green); color: #fff;
+}
+
+.toc-footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  display: flex; gap: 8px;
+}
+.toc-btn {
+  flex: 1; padding: 6px; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--bg4);
+  color: var(--t2); font-size: 11px; cursor: pointer;
+  font-family: inherit; transition: all .15s; text-align: center;
+}
+.toc-btn:hover { border-color: var(--acc); color: var(--acc); }
+
+/* ── MAIN ── */
+#main {
+  margin-left: 260px;
+  flex: 1;
+  min-height: 100vh;
+}
+
+/* Topbar */
+#topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.topbar-left { display: flex; align-items: center; gap: 10px; }
+.breadcrumb { font-size: 12px; color: var(--t2); font-family: 'JetBrains Mono', monospace; }
+.breadcrumb a { color: var(--acc); text-decoration: none; }
+
+.topbar-right { display: flex; gap: 8px; }
+.tb-btn {
+  background: var(--bg4); border: 1px solid var(--border);
+  border-radius: 7px; padding: 5px 12px; font-size: 12px;
+  color: var(--t2); cursor: pointer; font-family: inherit;
+  transition: all .15s; display: flex; align-items: center; gap: 5px;
+}
+.tb-btn:hover { border-color: var(--acc); color: var(--t1); }
+
+.hamburger { display: none; background: none; border: none; cursor: pointer; color: var(--t2); font-size: 20px; }
+
+/* Content */
+#content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 32px 80px;
+}
+
+/* ── TYPOGRAPHY ── */
+.module-hero {
+  margin-bottom: 48px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.module-hero-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--acc);
+  letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.module-hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 40px; font-weight: 800;
+  line-height: 1.1; margin-bottom: 16px;
+  background: linear-gradient(135deg, var(--t1) 0%, var(--t2) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.module-hero p {
+  font-size: 16px; color: var(--t2); max-width: 680px; line-height: 1.7;
+}
+
+.module-meta-row {
+  display: flex; gap: 16px; flex-wrap: wrap; margin-top: 20px;
+}
+.meta-chip {
+  background: var(--bg4); border: 1px solid var(--border);
+  border-radius: 20px; padding: 4px 14px;
+  font-size: 12px; color: var(--t2);
+  display: flex; align-items: center; gap: 5px;
+}
+
+/* Sections */
+.topic-section {
+  margin-bottom: 64px;
+  scroll-margin-top: 70px;
+}
+
+.topic-section h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 26px; font-weight: 800;
+  color: var(--t1); margin-bottom: 8px;
+  display: flex; align-items: center; gap: 12px;
+}
+
+.topic-section h2 .section-num {
+  font-size: 12px; color: var(--acc);
+  font-family: 'JetBrains Mono', monospace;
+  background: rgba(59,130,246,.1);
+  border: 1px solid rgba(59,130,246,.2);
+  border-radius: 4px; padding: 2px 8px;
+}
+
+.topic-divider {
+  height: 1px; background: var(--border);
+  margin-bottom: 24px;
+}
+
+h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px; font-weight: 700;
+  color: var(--t1); margin: 28px 0 12px;
+}
+
+h4 {
+  font-size: 14px; font-weight: 600; color: var(--acc2);
+  text-transform: uppercase; letter-spacing: .8px;
+  margin: 20px 0 8px; font-family: 'JetBrains Mono', monospace;
+}
+
+p { color: var(--t2); margin-bottom: 14px; font-size: 14.5px; line-height: 1.8; }
+strong { color: var(--t1); font-weight: 600; }
+em { color: var(--acc2); font-style: italic; }
+
+ul, ol { color: var(--t2); padding-left: 22px; margin-bottom: 14px; }
+li { margin-bottom: 6px; font-size: 14.5px; line-height: 1.7; }
+li::marker { color: var(--acc); }
+
+/* Code blocks */
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: 10px;
+  padding: 20px 22px;
+  overflow-x: auto;
+  margin: 16px 0 20px;
+  position: relative;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+pre::before {
+  content: attr(data-lang);
+  position: absolute; top: 10px; right: 14px;
+  font-size: 10px; color: var(--t3);
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+
+code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+}
+
+p code, li code {
+  background: var(--bg4);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 12.5px;
+  color: var(--cyan);
+}
+
+/* Syntax highlighting */
+.kw  { color: #c792ea; }
+.ty  { color: #82aaff; }
+.fn  { color: #82aaff; }
+.st  { color: #c3e88d; }
+.cm  { color: #546e7a; font-style: italic; }
+.nm  { color: #f78c6c; }
+.op  { color: #89ddff; }
+.pp  { color: #c792ea; }
+.bool { color: #ff9cac; }
+
+/* Info boxes */
+.box {
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 16px 0 20px;
+  border-left: 3px solid;
+  font-size: 14px;
+}
+
+.box-info    { background: rgba(59,130,246,.07); border-color: var(--acc); }
+.box-warn    { background: rgba(255,107,53,.07); border-color: var(--orange); }
+.box-danger  { background: rgba(255,71,87,.07);  border-color: var(--red); }
+.box-success { background: rgba(0,230,118,.07);  border-color: var(--green); }
+.box-note    { background: rgba(191,90,242,.07); border-color: var(--purple); }
+
+.box-title {
+  font-weight: 700; font-size: 12px;
+  text-transform: uppercase; letter-spacing: .8px;
+  margin-bottom: 6px; font-family: 'JetBrains Mono', monospace;
+}
+.box-info .box-title    { color: var(--acc); }
+.box-warn .box-title    { color: var(--orange); }
+.box-danger .box-title  { color: var(--red); }
+.box-success .box-title { color: var(--green); }
+.box-note .box-title    { color: var(--purple); }
+
+/* Diagrams */
+.diagram {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+  margin: 20px 0;
+  overflow-x: auto;
+}
+
+.diagram-title {
+  font-size: 11px; color: var(--t3);
+  text-transform: uppercase; letter-spacing: 1.5px;
+  margin-bottom: 16px; font-family: 'JetBrains Mono', monospace;
+}
+
+/* Memory diagram */
+.mem-diagram {
+  display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap;
+}
+.mem-col { flex: 1; min-width: 140px; }
+.mem-col-title {
+  font-size: 11px; text-align: center; color: var(--t3);
+  text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
+  font-family: 'JetBrains Mono', monospace;
+}
+.mem-block {
+  border: 1px solid var(--border);
+  border-radius: 6px; padding: 8px 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; text-align: center; margin-bottom: 3px;
+  transition: background .2s;
+}
+.mb-stack  { background: rgba(59,130,246,.08); border-color: rgba(59,130,246,.3); color: var(--acc); }
+.mb-heap   { background: rgba(0,230,118,.08); border-color: rgba(0,230,118,.3); color: var(--green); }
+.mb-code   { background: rgba(191,90,242,.08); border-color: rgba(191,90,242,.3); color: var(--purple); }
+.mb-bss    { background: rgba(255,214,10,.08); border-color: rgba(255,214,10,.3); color: var(--yellow); }
+.mb-data   { background: rgba(255,107,53,.08); border-color: rgba(255,107,53,.3); color: var(--orange); }
+.mb-gray   { background: var(--bg4); color: var(--t3); }
+.mb-addr   { font-size: 10px; color: var(--t3); margin-bottom: 2px; }
+
+/* Pointer diagram */
+.ptr-diagram {
+  display: flex; align-items: center; gap: 0; flex-wrap: wrap;
+}
+.ptr-var {
+  background: var(--bg4); border: 1px solid var(--border2);
+  border-radius: 8px; padding: 10px 16px;
+  font-family: 'JetBrains Mono', monospace; font-size: 12px;
+  text-align: center;
+}
+.ptr-name { font-size: 10px; color: var(--t3); margin-bottom: 3px; }
+.ptr-val  { color: var(--acc); font-weight: 700; }
+.ptr-type { font-size: 10px; color: var(--t3); margin-top: 3px; }
+.ptr-arrow {
+  padding: 0 10px; color: var(--acc); font-size: 20px;
+  display: flex; align-items: center;
+}
+.ptr-addr { font-size: 10px; color: var(--acc2); font-family: 'JetBrains Mono', monospace; margin-bottom: 3px; }
+
+/* Interview Q cards */
+.interview-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  margin: 16px 0;
+}
+.iq-card {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 8px; padding: 14px;
+  cursor: pointer;
+  transition: border-color .2s;
+}
+.iq-card:hover { border-color: var(--border2); }
+.iq-q { font-size: 13px; color: var(--t1); font-weight: 500; margin-bottom: 0; }
+.iq-a {
+  font-size: 12.5px; color: var(--t2); margin-top: 8px;
+  display: none; line-height: 1.6;
+}
+.iq-card.open .iq-a { display: block; }
+.iq-card.open { border-color: var(--acc); }
+.iq-toggle { font-size: 10px; color: var(--acc); margin-top: 6px; display: block; }
+
+/* Checklist inline */
+.check-list {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px 20px;
+  margin: 16px 0;
+}
+.check-list-title {
+  font-size: 12px; font-weight: 600; color: var(--t2);
+  text-transform: uppercase; letter-spacing: .8px; margin-bottom: 12px;
+}
+.check-list ul { list-style: none; padding: 0; margin: 0; }
+.check-list li {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 0; border-bottom: 1px solid var(--border);
+  font-size: 13px; margin: 0;
+}
+.check-list li:last-child { border-bottom: none; }
+.check-list li::before { display: none; }
+.cl-icon { color: var(--green); flex-shrink: 0; }
+
+/* Table */
+table {
+  width: 100%; border-collapse: collapse;
+  margin: 16px 0 20px; font-size: 13.5px;
+}
+th {
+  background: var(--bg4); border: 1px solid var(--border);
+  padding: 10px 14px; text-align: left; font-weight: 600;
+  color: var(--t1); font-family: 'Syne', sans-serif; font-size: 13px;
+}
+td {
+  border: 1px solid var(--border); padding: 9px 14px;
+  color: var(--t2); vertical-align: top;
+}
+tr:hover td { background: var(--bg4); }
+td code { font-size: 12px; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* Responsive */
+@media (max-width: 960px) {
+  #toc { transform: translateX(-100%); }
+  #toc.open { transform: translateX(0); }
+  #main { margin-left: 0; }
+  .hamburger { display: block; }
+  #content { padding: 24px 20px 60px; }
+  .interview-grid { grid-template-columns: 1fr; }
+  .module-hero h1 { font-size: 28px; }
+}
+
+#toc-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,.5); z-index: 99;
+}
+@media (max-width: 960px) {
+  #toc-overlay.show { display: block; }
+}
+
+/* Highlight scroll target */
+:target { scroll-margin-top: 70px; }
+.topic-section:target h2 { color: var(--acc); }
+</style>
+</head>
+<body>
+
+<!-- TOC SIDEBAR -->
+<aside id="toc">
+  <div class="toc-header">
+    <a href="../index.html" class="toc-back">← Volver al Dashboard</a>
+    <div class="toc-module-title">⚙️ C / C++</div>
+    <div class="toc-progress-wrap">
+      <div class="toc-progress-label">
+        <span>Progreso</span>
+        <span id="toc-pct">0%</span>
+      </div>
+      <div class="toc-progress-bar">
+        <div class="toc-progress-fill" id="toc-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="toc-list" id="toc-nav">
+    <div class="toc-section">Fundamentos</div>
+    <a class="toc-item" href="#historia" data-id="t1"><div class="toc-check">✓</div>Historia de C y C++</a>
+    <a class="toc-item" href="#paradigmas" data-id="t2"><div class="toc-check">✓</div>Paradigmas de Programación</a>
+    <a class="toc-item" href="#compilacion" data-id="t3"><div class="toc-check">✓</div>Compilación y Enlazado</a>
+    <a class="toc-item" href="#memoria" data-id="t4"><div class="toc-check">✓</div>Modelo de Memoria</a>
+
+    <div class="toc-section">Gestión de Memoria</div>
+    <a class="toc-item" href="#stack" data-id="t5"><div class="toc-check">✓</div>Stack</a>
+    <a class="toc-item" href="#heap" data-id="t6"><div class="toc-check">✓</div>Heap y Asignación Dinámica</a>
+    <a class="toc-item" href="#pointers" data-id="t7"><div class="toc-check">✓</div>Punteros y Referencias</a>
+    <a class="toc-item" href="#raii" data-id="t8"><div class="toc-check">✓</div>RAII</a>
+    <a class="toc-item" href="#smart-pointers" data-id="t9"><div class="toc-check">✓</div>Smart Pointers</a>
+
+    <div class="toc-section">C++ Moderno</div>
+    <a class="toc-item" href="#move" data-id="t10"><div class="toc-check">✓</div>Move Semantics</a>
+    <a class="toc-item" href="#rule-of-n" data-id="t11"><div class="toc-check">✓</div>Rule of 3 / 5 / 0</a>
+    <a class="toc-item" href="#templates" data-id="t12"><div class="toc-check">✓</div>Templates</a>
+    <a class="toc-item" href="#stl" data-id="t13"><div class="toc-check">✓</div>STL — Contenedores</a>
+    <a class="toc-item" href="#algorithms" data-id="t14"><div class="toc-check">✓</div>STL — Algoritmos</a>
+    <a class="toc-item" href="#lambdas" data-id="t15"><div class="toc-check">✓</div>Lambdas y Closures</a>
+
+    <div class="toc-section">Concurrencia</div>
+    <a class="toc-item" href="#concurrency" data-id="t16"><div class="toc-check">✓</div>Threads y Concurrencia</a>
+    <a class="toc-item" href="#atomics" data-id="t17"><div class="toc-check">✓</div>Atomics y Memory Order</a>
+    <a class="toc-item" href="#mutexes" data-id="t18"><div class="toc-check">✓</div>Mutexes y Locks</a>
+
+    <div class="toc-section">Performance</div>
+    <a class="toc-item" href="#ub" data-id="t19"><div class="toc-check">✓</div>Undefined Behavior</a>
+    <a class="toc-item" href="#optimization" data-id="t20"><div class="toc-check">✓</div>Optimización y CPU Cache</a>
+    <a class="toc-item" href="#memory-layout" data-id="t21"><div class="toc-check">✓</div>Memory Layout de Objetos</a>
+
+    <div class="toc-section">Diseño</div>
+    <a class="toc-item" href="#api-design" data-id="t22"><div class="toc-check">✓</div>Diseño de APIs en C++</a>
+    <a class="toc-item" href="#patterns" data-id="t23"><div class="toc-check">✓</div>Patrones y Buenas Prácticas</a>
+    <a class="toc-item" href="#testing" data-id="t24"><div class="toc-check">✓</div>Testing</a>
+    <a class="toc-item" href="#interviews" data-id="t25"><div class="toc-check">✓</div>Preguntas de Entrevista</a>
+  </nav>
+
+  <div class="toc-footer">
+    <button class="toc-btn" onclick="toggleTheme()">🌙 Tema</button>
+    <button class="toc-btn" onclick="markAllDone()">✅ Todo visto</button>
+    <button class="toc-btn" onclick="resetProgress()">↺ Reset</button>
+  </div>
+</aside>
+
+<div id="toc-overlay" onclick="closeToc()"></div>
+
+<!-- MAIN -->
+<main id="main">
+  <header id="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="openToc()">☰</button>
+      <div class="breadcrumb">
+        <a href="../index.html">TechAcademy</a> › C / C++
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn" onclick="toggleTheme()">🌙</button>
+      <a href="../index.html" class="tb-btn">← Dashboard</a>
+    </div>
+  </header>
+
+  <div id="content">
+
+    <!-- HERO -->
+    <div class="module-hero">
+      <div class="module-hero-label">Módulo 01 — Sistemas y Bajo Nivel</div>
+      <h1>C / C++</h1>
+      <p>Desde los fundamentos históricos del lenguaje C hasta las características más avanzadas de C++23. Este módulo cubre gestión de memoria, punteros, RAII, templates, STL, concurrencia, optimización y diseño de APIs de alto rendimiento.</p>
+      <div class="module-meta-row">
+        <span class="meta-chip">📖 25 temas</span>
+        <span class="meta-chip">⏱️ ~80 horas</span>
+        <span class="meta-chip">🎯 Intermedio–Avanzado</span>
+        <span class="meta-chip">🔧 C++11/14/17/20/23</span>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 1. HISTORIA -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="historia">
+      <h2><span class="section-num">01</span>Historia de C y C++</h2>
+      <div class="topic-divider"></div>
+
+      <h3>Los Orígenes de C</h3>
+      <p>El lenguaje C fue diseñado por <strong>Dennis Ritchie</strong> en los Laboratorios Bell entre 1969 y 1973. Surgió como evolución del lenguaje B (de Ken Thompson) y del BCPL (de Martin Richards). El propósito original era un lenguaje lo suficientemente de alto nivel para escribir código legible, pero con el control suficiente para reescribir el núcleo del sistema operativo Unix, que hasta entonces estaba escrito en ensamblador.</p>
+
+      <p>En 1978, Brian Kernighan y Dennis Ritchie publicaron <em>"The C Programming Language"</em>, conocido como <em>K&R C</em>, que se convirtió en la referencia de facto. La primera estandarización formal llegó en 1989 con <strong>ANSI C</strong> (C89), seguida por C99, C11, C17 y el actual C23.</p>
+
+      <h3>El Nacimiento de C++</h3>
+      <p><strong>Bjarne Stroustrup</strong> comenzó a desarrollar "C with Classes" en 1979, también en los Laboratorios Bell. La motivación era combinar la eficiencia y control de C con las abstracciones de los lenguajes orientados a objetos como Simula. En 1983 el lenguaje fue renombrado a <strong>C++</strong> (el operador de incremento como metáfora de evolución).</p>
+
+      <p>Las versiones clave son:</p>
+
+      <table>
+        <tr><th>Estándar</th><th>Año</th><th>Características principales</th></tr>
+        <tr><td><code>C++98</code></td><td>1998</td><td>Primera estandarización ISO. STL, templates, excepciones.</td></tr>
+        <tr><td><code>C++03</code></td><td>2003</td><td>Correcciones menores a C++98.</td></tr>
+        <tr><td><code>C++11</code></td><td>2011</td><td>Move semantics, lambdas, <code>auto</code>, <code>nullptr</code>, range-for, smart pointers, threads.</td></tr>
+        <tr><td><code>C++14</code></td><td>2014</td><td>Mejoras a lambdas, auto en lambdas, <code>make_unique</code>.</td></tr>
+        <tr><td><code>C++17</code></td><td>2017</td><td><code>std::optional</code>, <code>std::variant</code>, structured bindings, <code>if constexpr</code>.</td></tr>
+        <tr><td><code>C++20</code></td><td>2020</td><td>Concepts, Ranges, Coroutines, Modules, <code>std::format</code>.</td></tr>
+        <tr><td><code>C++23</code></td><td>2023</td><td><code>std::expected</code>, mejoras a ranges, Deducing this.</td></tr>
+      </table>
+
+      <div class="box box-info">
+        <div class="box-title">📌 Filosofía Central de C++</div>
+        <p style="margin:0">El diseño de C++ sigue el principio <strong>"you don't pay for what you don't use"</strong>. Las abstracciones deben tener costo cero en tiempo de ejecución cuando se compara con código equivalente escrito a mano. Esto es lo que lo diferencia de lenguajes como Java o C#, que aceptan overhead de runtime a cambio de conveniencia.</p>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 2. PARADIGMAS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="paradigmas">
+      <h2><span class="section-num">02</span>Paradigmas de Programación</h2>
+      <div class="topic-divider"></div>
+
+      <p>C++ es un lenguaje <strong>multiparadigma</strong>. No obliga a un estilo único, sino que ofrece herramientas para distintas formas de resolver problemas:</p>
+
+      <h3>Programación Imperativa / Procedural</h3>
+      <p>Heredada directamente de C. El programa es una secuencia de instrucciones que modifican el estado. Las funciones son el mecanismo de abstracción principal.</p>
+
+<pre data-lang="C++"><code><span class="cm">// Estilo procedural puro</span>
+<span class="kw">int</span> <span class="fn">suma</span>(<span class="kw">int</span> a, <span class="kw">int</span> b) { <span class="kw">return</span> a + b; }
+
+<span class="kw">void</span> <span class="fn">procesar_array</span>(<span class="kw">int</span>* arr, <span class="kw">int</span> n) {
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nm">0</span>; i &lt; n; i++) {
+        arr[i] *= <span class="nm">2</span>;
+    }
+}</code></pre>
+
+      <h3>Programación Orientada a Objetos (OOP)</h3>
+      <p>C++ soporta las cuatro características OOP clásicas: <strong>encapsulación</strong>, <strong>herencia</strong>, <strong>polimorfismo</strong> y <strong>abstracción</strong>. Los mecanismos son clases, funciones virtuales y herencia.</p>
+
+<pre data-lang="C++"><code><span class="kw">class</span> <span class="ty">Animal</span> {
+<span class="kw">public</span>:
+    <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">hablar</span>() <span class="kw">const</span> = <span class="nm">0</span>; <span class="cm">// función virtual pura</span>
+    <span class="kw">virtual</span> ~<span class="ty">Animal</span>() = <span class="kw">default</span>;
+};
+
+<span class="kw">class</span> <span class="ty">Perro</span> : <span class="kw">public</span> <span class="ty">Animal</span> {
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">hablar</span>() <span class="kw">const</span> <span class="kw">override</span> {
+        <span class="cm">// implementación concreta</span>
+    }
+};</code></pre>
+
+      <h3>Programación Genérica (Templates)</h3>
+      <p>Permite escribir código que funciona con cualquier tipo sin perder eficiencia. Es fundamentalmente diferente a los generics de Java o C#: los templates de C++ son <strong>expansión en tiempo de compilación</strong>, no borrado de tipos en tiempo de ejecución.</p>
+
+      <h3>Programación Funcional</h3>
+      <p>Desde C++11, los lambdas, <code>std::function</code>, y las capacidades de la STL (algoritmos, ranges en C++20) permiten un estilo funcional expresivo.</p>
+
+<pre data-lang="C++"><code><span class="pp">#include</span> <span class="st">&lt;algorithm&gt;</span>
+<span class="pp">#include</span> <span class="st">&lt;vector&gt;</span>
+
+<span class="ty">std::vector</span>&lt;<span class="kw">int</span>&gt; nums = {<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>, <span class="nm">4</span>, <span class="nm">5</span>};
+
+<span class="cm">// Filtrar pares y doblarlos — estilo funcional</span>
+<span class="ty">std::vector</span>&lt;<span class="kw">int</span>&gt; resultado;
+<span class="ty">std::copy_if</span>(nums.begin(), nums.end(),
+    std::back_inserter(resultado),
+    [](<span class="kw">int</span> x) { <span class="kw">return</span> x % <span class="nm">2</span> == <span class="nm">0</span>; });
+<span class="ty">std::transform</span>(resultado.begin(), resultado.end(),
+    resultado.begin(),
+    [](<span class="kw">int</span> x) { <span class="kw">return</span> x * <span class="nm">2</span>; });</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 3. COMPILACIÓN -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="compilacion">
+      <h2><span class="section-num">03</span>Compilación y Enlazado</h2>
+      <div class="topic-divider"></div>
+
+      <p>Entender el proceso de compilación es esencial para diagnosticar errores, optimizar tiempos de build y entender cómo funciona el lenguaje internamente. El proceso tiene cuatro fases principales.</p>
+
+      <div class="diagram">
+        <div class="diagram-title">Pipeline de Compilación C++</div>
+        <div style="display:flex; align-items:center; gap:0; overflow-x:auto; padding: 8px 0;">
+          <div style="background: rgba(59,130,246,.1); border:1px solid rgba(59,130,246,.3); border-radius:8px; padding: 12px 16px; text-align:center; min-width:100px;">
+            <div style="font-size:11px; color:var(--acc); font-family:'JetBrains Mono',monospace;">FUENTE</div>
+            <div style="font-size:13px; color:var(--t1); margin-top:4px;">.cpp</div>
+          </div>
+          <div style="padding: 0 8px; color:var(--acc); font-size:18px;">→</div>
+          <div style="background: rgba(191,90,242,.1); border:1px solid rgba(191,90,242,.3); border-radius:8px; padding: 12px 16px; text-align:center; min-width:110px;">
+            <div style="font-size:11px; color:var(--purple); font-family:'JetBrains Mono',monospace;">PREPROCESADOR</div>
+            <div style="font-size:11px; color:var(--t2); margin-top:4px;">#include, #define</div>
+          </div>
+          <div style="padding: 0 8px; color:var(--acc); font-size:18px;">→</div>
+          <div style="background: rgba(0,212,255,.1); border:1px solid rgba(0,212,255,.3); border-radius:8px; padding: 12px 16px; text-align:center; min-width:110px;">
+            <div style="font-size:11px; color:var(--cyan); font-family:'JetBrains Mono',monospace;">COMPILADOR</div>
+            <div style="font-size:11px; color:var(--t2); margin-top:4px;">ASM / Obj .o</div>
+          </div>
+          <div style="padding: 0 8px; color:var(--acc); font-size:18px;">→</div>
+          <div style="background: rgba(0,230,118,.1); border:1px solid rgba(0,230,118,.3); border-radius:8px; padding: 12px 16px; text-align:center; min-width:100px;">
+            <div style="font-size:11px; color:var(--green); font-family:'JetBrains Mono',monospace;">LINKER</div>
+            <div style="font-size:11px; color:var(--t2); margin-top:4px;">Ejecutable</div>
+          </div>
+          <div style="padding: 0 8px; color:var(--acc); font-size:18px;">→</div>
+          <div style="background: rgba(255,107,53,.1); border:1px solid rgba(255,107,53,.3); border-radius:8px; padding: 12px 16px; text-align:center; min-width:100px;">
+            <div style="font-size:11px; color:var(--orange); font-family:'JetBrains Mono',monospace;">EJECUTABLE</div>
+            <div style="font-size:11px; color:var(--t2); margin-top:4px;">./programa</div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Fase 1: Preprocesador</h3>
+      <p>El preprocesador actúa sobre el texto fuente <em>antes</em> de que el compilador lo vea. Maneja directivas que comienzan con <code>#</code>:</p>
+      <ul>
+        <li><code>#include</code> — copia textual del archivo incluido en el punto de inclusión.</li>
+        <li><code>#define</code> — sustitución de texto (macros). No es tipado, no crea scope, actúa sobre texto crudo.</li>
+        <li><code>#ifdef / #ifndef / #endif</code> — compilación condicional.</li>
+        <li><code>#pragma once</code> — evita la inclusión múltiple (alternativa a los include guards).</li>
+      </ul>
+
+<pre data-lang="C++"><code><span class="cm">// Include guard clásico (equivalente a #pragma once)</span>
+<span class="pp">#ifndef</span> MICLASE_H
+<span class="pp">#define</span> MICLASE_H
+
+<span class="kw">class</span> <span class="ty">MiClase</span> {
+    <span class="cm">// ...</span>
+};
+
+<span class="pp">#endif</span> <span class="cm">// MICLASE_H</span></code></pre>
+
+      <h3>Fase 2: Compilación</h3>
+      <p>Cada unidad de traducción (<code>.cpp</code>) se compila de forma independiente en un archivo objeto (<code>.o</code> o <code>.obj</code>). El compilador realiza:</p>
+      <ul>
+        <li><strong>Análisis léxico</strong>: tokenización del código fuente.</li>
+        <li><strong>Análisis sintáctico</strong>: construcción del AST (Abstract Syntax Tree).</li>
+        <li><strong>Análisis semántico</strong>: verificación de tipos, resolución de nombres.</li>
+        <li><strong>Generación de código intermedio</strong> (IR).</li>
+        <li><strong>Optimizaciones</strong>: inlining, eliminación de código muerto, constant folding.</li>
+        <li><strong>Generación de código máquina</strong>.</li>
+      </ul>
+
+      <h3>Fase 3: Enlazado (Linking)</h3>
+      <p>El linker combina múltiples archivos objeto y bibliotecas para producir el ejecutable final. Resuelve las <strong>referencias externas</strong>: cuando el compilador ve una función declarada pero no definida en esa unidad de traducción, deja un "hueco" que el linker llena.</p>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ ODR — One Definition Rule</div>
+        <p style="margin:0">La regla más importante del linker: cada símbolo (función, variable global) puede tener <strong>una sola definición</strong> en todo el programa. Si dos archivos <code>.cpp</code> definen la misma función, el linker lanzará un error "multiple definition". La excepción: funciones <code>inline</code> y templates (deben estar en headers y se pueden definir múltiples veces, pero todas deben ser idénticas).</p>
+      </div>
+
+      <h3>Linkado Estático vs Dinámico</h3>
+      <table>
+        <tr><th></th><th>Estático (.a / .lib)</th><th>Dinámico (.so / .dll)</th></tr>
+        <tr><td>Cuándo se resuelve</td><td>En tiempo de linkado</td><td>En tiempo de carga / ejecución</td></tr>
+        <tr><td>Tamaño ejecutable</td><td>Mayor (incluye la librería)</td><td>Menor</td></tr>
+        <tr><td>Dependencias runtime</td><td>Ninguna</td><td>Necesita el .so / .dll</td></tr>
+        <tr><td>Actualización</td><td>Requiere recompilar</td><td>Solo reemplazar la librería</td></tr>
+        <tr><td>Uso típico</td><td>Herramientas portables, embebidos</td><td>Aplicaciones de escritorio, plugins</td></tr>
+      </table>
+
+      <h3>Flags de Compilación Fundamentales</h3>
+<pre data-lang="bash"><code><span class="cm"># Compilar con optimización y warnings</span>
+g++ -std=c++20 -O2 -Wall -Wextra -Wpedantic -o mi_app main.cpp
+
+<span class="cm"># Flags de optimización</span>
+<span class="cm"># -O0  Sin optimización (mejor para debugging)</span>
+<span class="cm"># -O1  Optimización básica</span>
+<span class="cm"># -O2  Optimización estándar (producción)</span>
+<span class="cm"># -O3  Optimización agresiva (puede cambiar comportamiento)</span>
+<span class="cm"># -Os  Optimizar para tamaño</span>
+
+<span class="cm"># Debugging</span>
+g++ -std=c++20 -g -fsanitize=address,undefined -o mi_app_debug main.cpp</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 4. MODELO DE MEMORIA -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="memoria">
+      <h2><span class="section-num">04</span>Modelo de Memoria</h2>
+      <div class="topic-divider"></div>
+
+      <p>Comprender el layout de memoria de un proceso es fundamental en C/C++. A diferencia de lenguajes con runtime administrado, en C++ el programador tiene control directo sobre dónde y cómo viven los datos.</p>
+
+      <div class="diagram">
+        <div class="diagram-title">Layout de Memoria de un Proceso (Linux x86-64)</div>
+        <div class="mem-diagram">
+          <div class="mem-col">
+            <div class="mem-col-title">Dirección Alta</div>
+            <div class="mb-addr">0xFFFFFFFF...</div>
+            <div class="mem-block mb-gray">Kernel Space (no accesible)</div>
+            <div class="mem-block mb-stack">Stack ↓<br><small>Variables locales, frames</small></div>
+            <div class="mem-block mb-gray" style="padding:14px; text-align:center; color:var(--t3)">↕ espacio libre</div>
+            <div class="mem-block mb-heap">Heap ↑<br><small>malloc / new</small></div>
+            <div class="mem-block mb-bss">BSS<br><small>Globals sin inicializar</small></div>
+            <div class="mem-block mb-data">Data<br><small>Globals inicializadas</small></div>
+            <div class="mem-block mb-code">Text / Code<br><small>Instrucciones del programa</small></div>
+            <div class="mb-addr" style="margin-top:4px">0x00000000...</div>
+          </div>
+          <div class="mem-col" style="flex:2">
+            <div class="mem-col-title">Descripción de Segmentos</div>
+            <div style="font-size: 13px; color: var(--t2); line-height: 1.8;">
+              <p><strong style="color:var(--acc)">Stack:</strong> Crece hacia abajo. Contiene variables locales, parámetros de funciones y las direcciones de retorno. Su tamaño es limitado (típicamente 1–8 MB). La gestión es automática — el compilador genera instrucciones que ajustan el Stack Pointer.</p>
+              <p><strong style="color:var(--green)">Heap:</strong> Crece hacia arriba. Memoria asignada dinámicamente con <code>new</code>/<code>malloc</code>. Sin límite fijo (hasta la RAM disponible). El programador es responsable de liberar la memoria.</p>
+              <p><strong style="color:var(--yellow)">BSS:</strong> Variables globales y estáticas que no se inicializan explícitamente. El SO las rellena con ceros al cargar el proceso.</p>
+              <p><strong style="color:var(--orange)">Data:</strong> Variables globales y estáticas con valor inicial explícito.</p>
+              <p><strong style="color:var(--purple)">Text:</strong> El código compilado. Solo lectura. Puede ser compartido entre procesos que ejecutan el mismo programa.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 5. STACK -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="stack">
+      <h2><span class="section-num">05</span>Stack</h2>
+      <div class="topic-divider"></div>
+
+      <p>El stack (pila de llamadas) es la región de memoria más eficiente. La asignación y liberación es <strong>O(1)</strong> — solo hay que mover el stack pointer. Sin embargo, su tamaño es limitado y su duración de vida está atada al scope.</p>
+
+      <h3>Stack Frame</h3>
+      <p>Cada llamada a función crea un <strong>stack frame</strong> que contiene:</p>
+      <ul>
+        <li>Los parámetros de la función (en registros o en el stack, según la ABI).</li>
+        <li>La dirección de retorno (donde continuar después de volver).</li>
+        <li>El saved frame pointer (si aplica).</li>
+        <li>Variables locales de la función.</li>
+        <li>Espacio para llamadas a funciones anidadas.</li>
+      </ul>
+
+<pre data-lang="C++"><code><span class="kw">void</span> <span class="fn">funcion_b</span>(<span class="kw">int</span> x) {
+    <span class="kw">int</span> local_b = x * <span class="nm">2</span>; <span class="cm">// vive en el stack frame de funcion_b</span>
+} <span class="cm">// local_b es destruida aquí automáticamente</span>
+
+<span class="kw">void</span> <span class="fn">funcion_a</span>() {
+    <span class="kw">int</span> local_a = <span class="nm">42</span>; <span class="cm">// vive en el stack frame de funcion_a</span>
+    <span class="fn">funcion_b</span>(local_a); <span class="cm">// se crea el frame de funcion_b encima</span>
+    <span class="cm">// local_a sigue siendo accesible aquí</span>
+}
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    <span class="fn">funcion_a</span>();
+    <span class="kw">return</span> <span class="nm">0</span>;
+}</code></pre>
+
+      <div class="box box-danger">
+        <div class="box-title">🚫 Error Clásico: Stack Overflow y Dangling Pointer</div>
+        <p><strong>Stack overflow:</strong> La recursión sin caso base (o muy profunda) agota el stack. El SO envía SIGSEGV.</p>
+        <p style="margin:0"><strong>Dangling pointer:</strong> Devolver un puntero a una variable local es undefined behavior — la variable ya no existe una vez el frame se desmonta.</p>
+      </div>
+
+<pre data-lang="C++"><code><span class="cm">// ❌ INCORRECTO: devolver puntero a variable local</span>
+<span class="kw">int</span>* <span class="fn">peligroso</span>() {
+    <span class="kw">int</span> local = <span class="nm">42</span>;
+    <span class="kw">return</span> &amp;local; <span class="cm">// UB: local muere al salir de la función</span>
+}
+
+<span class="cm">// ✅ CORRECTO: asignar en heap y devolver puntero</span>
+<span class="kw">int</span>* <span class="fn">seguro</span>() {
+    <span class="kw">return</span> <span class="kw">new</span> <span class="kw">int</span>(<span class="nm">42</span>); <span class="cm">// vive hasta que se haga delete</span>
+}
+
+<span class="cm">// ✅ AÚN MEJOR: usar smart pointer</span>
+<span class="ty">std::unique_ptr</span>&lt;<span class="kw">int</span>&gt; <span class="fn">moderno</span>() {
+    <span class="kw">return</span> <span class="ty">std::make_unique</span>&lt;<span class="kw">int</span>&gt;(<span class="nm">42</span>);
+}</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 6. HEAP -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="heap">
+      <h2><span class="section-num">06</span>Heap y Asignación Dinámica</h2>
+      <div class="topic-divider"></div>
+
+      <p>El heap permite asignar memoria cuyo tamaño no se conoce en tiempo de compilación, o cuya duración de vida no coincide con ningún scope. En C, el mecanismo es <code>malloc</code>/<code>free</code>; en C++, <code>new</code>/<code>delete</code>.</p>
+
+      <h3>new y delete</h3>
+      <p><code>new</code> combina dos operaciones: (1) asigna memoria llamando a <code>operator new</code> (que internamente llama a <code>malloc</code>), y (2) construye el objeto en esa memoria invocando su constructor. <code>delete</code> hace lo opuesto: llama al destructor y luego libera la memoria.</p>
+
+<pre data-lang="C++"><code><span class="cm">// Asignación de un escalar</span>
+<span class="kw">int</span>* p = <span class="kw">new</span> <span class="kw">int</span>(<span class="nm">42</span>);
+<span class="kw">delete</span> p;          <span class="cm">// liberar</span>
+p = <span class="kw">nullptr</span>;       <span class="cm">// buena práctica: nullificar el puntero</span>
+
+<span class="cm">// Asignación de array</span>
+<span class="kw">int</span>* arr = <span class="kw">new</span> <span class="kw">int</span>[<span class="nm">100</span>];
+<span class="kw">delete</span>[] arr;      <span class="cm">// IMPORTANTE: usar delete[] para arrays</span>
+
+<span class="cm">// Con clases: el constructor y destructor se invocan</span>
+<span class="ty">MiClase</span>* obj = <span class="kw">new</span> <span class="ty">MiClase</span>(<span class="st">"parámetro"</span>);
+<span class="kw">delete</span> obj;</code></pre>
+
+      <h3>Problemas Clásicos del Heap</h3>
+
+      <table>
+        <tr><th>Problema</th><th>Descripción</th><th>Consecuencia</th></tr>
+        <tr>
+          <td>Memory Leak</td>
+          <td>Memoria asignada que nunca se libera</td>
+          <td>Consumo creciente de RAM, crash eventual</td>
+        </tr>
+        <tr>
+          <td>Double Free</td>
+          <td>Llamar <code>delete</code> dos veces al mismo puntero</td>
+          <td>Corrupción del heap, UB</td>
+        </tr>
+        <tr>
+          <td>Use After Free</td>
+          <td>Acceder a memoria liberada</td>
+          <td>UB, crash, vulnerabilidad de seguridad</td>
+        </tr>
+        <tr>
+          <td>Heap Buffer Overflow</td>
+          <td>Escribir más allá del bloque asignado</td>
+          <td>Corrupción de datos, vulnerabilidad</td>
+        </tr>
+        <tr>
+          <td>Fragmentación</td>
+          <td>Muchas asignaciones pequeñas dejan "huecos" en el heap</td>
+          <td>Degradación del rendimiento del allocator</td>
+        </tr>
+      </table>
+
+      <div class="box box-success">
+        <div class="box-title">✅ Solución Moderna: Smart Pointers</div>
+        <p style="margin:0">En C++ moderno (C++11+), el uso directo de <code>new</code>/<code>delete</code> es casi siempre innecesario. Los smart pointers (<code>unique_ptr</code>, <code>shared_ptr</code>) automatizan la liberación de memoria a través del patrón RAII. Veremos esto en las secciones 8 y 9.</p>
+      </div>
+
+      <h3>Placement new</h3>
+      <p>Una variante avanzada: construir un objeto en memoria ya asignada. Útil en allocators personalizados, buffers de memoria fija, y sistemas de tiempo real donde las asignaciones dinámicas están prohibidas.</p>
+
+<pre data-lang="C++"><code><span class="pp">#include</span> <span class="st">&lt;new&gt;</span>
+
+<span class="kw">alignas</span>(<span class="ty">MiClase</span>) <span class="kw">char</span> buffer[<span class="kw">sizeof</span>(<span class="ty">MiClase</span>)];
+
+<span class="cm">// Construir MiClase en el buffer (sin asignación de heap)</span>
+<span class="ty">MiClase</span>* obj = <span class="kw">new</span> (buffer) <span class="ty">MiClase</span>(<span class="st">"arg"</span>);
+
+<span class="cm">// Llamar al destructor explícitamente (NO usar delete)</span>
+obj-&gt;<span class="fn">~MiClase</span>();</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 7. PUNTEROS Y REFERENCIAS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="pointers">
+      <h2><span class="section-num">07</span>Punteros y Referencias</h2>
+      <div class="topic-divider"></div>
+
+      <p>Los punteros son el mecanismo central de C/C++ para trabajar con memoria de forma directa. Entenderlos profundamente es imprescindible para cualquier programador serio.</p>
+
+      <h3>¿Qué es un Puntero?</h3>
+      <p>Un puntero es una variable que contiene una <strong>dirección de memoria</strong>. En arquitecturas de 64 bits, un puntero ocupa 8 bytes, sin importar el tipo al que apunta. El tipo del puntero le indica al compilador cuántos bytes leer/escribir cuando se desreferencia.</p>
+
+      <div class="diagram">
+        <div class="diagram-title">Modelo Visual — Puntero y Desreferencia</div>
+        <div class="ptr-diagram">
+          <div class="ptr-var">
+            <div class="ptr-addr">0x7ffd1234</div>
+            <div class="ptr-name">int valor</div>
+            <div class="ptr-val">42</div>
+            <div class="ptr-type">int (4 bytes)</div>
+          </div>
+          <div style="width: 50px; text-align:center; color:var(--t3); font-size:12px; padding: 0 4px;">
+            <div style="height: 30px; border-top: 1px dashed var(--border2); border-right: 1px dashed var(--border2); margin: 0 0 0 25px;"></div>
+            <div style="margin-top:4px; margin-left:25px;"></div>
+          </div>
+          <div class="ptr-var" style="margin-left:20px;">
+            <div class="ptr-addr">0x7ffd5678</div>
+            <div class="ptr-name">int* ptr</div>
+            <div class="ptr-val">0x7ffd1234</div>
+            <div class="ptr-type">int* (8 bytes)</div>
+          </div>
+          <div class="ptr-arrow">→</div>
+          <div class="ptr-var">
+            <div class="ptr-name">*ptr</div>
+            <div class="ptr-val">42</div>
+            <div class="ptr-type">desreferencia</div>
+          </div>
+        </div>
+      </div>
+
+<pre data-lang="C++"><code><span class="kw">int</span> valor = <span class="nm">42</span>;
+<span class="kw">int</span>* ptr = &amp;valor;  <span class="cm">// ptr almacena la dirección de 'valor'</span>
+
+<span class="cm">// Desreferenciación: acceder al valor apuntado</span>
+<span class="ty">std::cout</span> &lt;&lt; *ptr;  <span class="cm">// imprime 42</span>
+
+<span class="cm">// Modificar a través del puntero</span>
+*ptr = <span class="nm">100</span>;
+<span class="ty">std::cout</span> &lt;&lt; valor; <span class="cm">// imprime 100</span>
+
+<span class="cm">// Aritmética de punteros</span>
+<span class="kw">int</span> arr[] = {<span class="nm">10</span>, <span class="nm">20</span>, <span class="nm">30</span>};
+<span class="kw">int</span>* p = arr;
+<span class="ty">std::cout</span> &lt;&lt; *(p + <span class="nm">1</span>);  <span class="cm">// 20 — avanza sizeof(int) bytes</span></code></pre>
+
+      <h3>Punteros a Punteros</h3>
+<pre data-lang="C++"><code><span class="kw">int</span> x = <span class="nm">5</span>;
+<span class="kw">int</span>*  p  = &amp;x;    <span class="cm">// puntero a int</span>
+<span class="kw">int</span>** pp = &amp;p;    <span class="cm">// puntero a puntero a int</span>
+
+**pp = <span class="nm">99</span>;        <span class="cm">// modifica x</span>
+<span class="cm">// x ahora es 99</span></code></pre>
+
+      <h3>Referencias</h3>
+      <p>Una referencia es un <strong>alias</strong> para una variable existente. A diferencia de un puntero, una referencia siempre apunta al mismo objeto (no se puede "rereferencial"), no puede ser nula, y no requiere sintaxis de desreferenciación.</p>
+
+<pre data-lang="C++"><code><span class="kw">int</span> a = <span class="nm">10</span>;
+<span class="kw">int</span>&amp; ref = a;  <span class="cm">// ref ES a, no una copia</span>
+
+ref = <span class="nm">50</span>;     <span class="cm">// modifica a</span>
+<span class="cm">// a == 50</span>
+
+<span class="cm">// Uso típico: pasar por referencia para evitar copias</span>
+<span class="kw">void</span> <span class="fn">modificar</span>(<span class="ty">std::string</span>&amp; s) {
+    s += <span class="st">" modificado"</span>;
+}
+
+<span class="cm">// Pasar por const referencia: eficiente y seguro (no copia, no modifica)</span>
+<span class="kw">void</span> <span class="fn">leer</span>(<span class="kw">const</span> <span class="ty">std::string</span>&amp; s) {
+    <span class="ty">std::cout</span> &lt;&lt; s;
+}</code></pre>
+
+      <h3>Punteros vs Referencias — Cuándo Usar Cada Uno</h3>
+      <table>
+        <tr><th>Situación</th><th>Usa</th><th>Razón</th></tr>
+        <tr><td>Parámetro que se modifica</td><td>Referencia <code>T&amp;</code></td><td>Claridad de intención, no puede ser null</td></tr>
+        <tr><td>Parámetro solo de lectura, tipo grande</td><td><code>const T&amp;</code></td><td>Evita copia sin riesgo de modificación</td></tr>
+        <tr><td>Parámetro opcional (puede no existir)</td><td>Puntero <code>T*</code> o <code>std::optional&lt;T&amp;&gt;</code></td><td>Puede ser nullptr</td></tr>
+        <tr><td>Ownership de un objeto heap</td><td><code>std::unique_ptr&lt;T&gt;</code></td><td>Gestión automática, semántica clara</td></tr>
+        <tr><td>Ownership compartido</td><td><code>std::shared_ptr&lt;T&gt;</code></td><td>Conteo de referencias</td></tr>
+        <tr><td>Puntero a arreglo de tamaño dinámico</td><td><code>std::vector&lt;T&gt;</code></td><td>Gestión segura de memoria</td></tr>
+      </table>
+
+      <h3>const y Punteros</h3>
+      <p>La lectura correcta de declaraciones con <code>const</code> y punteros es fuente de confusión. La regla es leer de <strong>derecha a izquierda</strong>:</p>
+
+<pre data-lang="C++"><code><span class="kw">int</span>       * p1;  <span class="cm">// puntero a int (nada es const)</span>
+<span class="kw">const int</span> * p2;  <span class="cm">// puntero a int-const (el int no se puede modificar)</span>
+<span class="kw">int</span> * <span class="kw">const</span> p3 = &amp;x; <span class="cm">// puntero-const a int (el puntero no se puede redirigir)</span>
+<span class="kw">const int</span> * <span class="kw">const</span> p4 = &amp;x; <span class="cm">// puntero-const a int-const</span></code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 8. RAII -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="raii">
+      <h2><span class="section-num">08</span>RAII — Resource Acquisition Is Initialization</h2>
+      <div class="topic-divider"></div>
+
+      <p>RAII es probablemente <strong>el patrón más importante de C++</strong>. El nombre es técnico pero el concepto es simple: <em>la adquisición de un recurso ocurre en el constructor de un objeto, y su liberación ocurre en el destructor</em>. Esto garantiza que los recursos siempre se liberen, incluso en presencia de excepciones.</p>
+
+      <p>Los "recursos" incluyen: memoria heap, file descriptors, sockets, mutex locks, conexiones a bases de datos, handles de GPU, etc.</p>
+
+      <h3>Sin RAII — Propenso a Errores</h3>
+<pre data-lang="C++"><code><span class="kw">void</span> <span class="fn">sin_raii</span>() {
+    <span class="ty">FILE</span>* f = <span class="fn">fopen</span>(<span class="st">"datos.txt"</span>, <span class="st">"r"</span>);
+    <span class="kw">if</span> (!f) <span class="kw">return</span>;
+
+    <span class="cm">// Si esta función lanza una excepción...</span>
+    <span class="fn">procesar</span>();  <span class="cm">// ← ¡nunca llegamos al fclose!</span>
+
+    <span class="fn">fclose</span>(f);  <span class="cm">// resource leak si hay excepción</span>
+}</code></pre>
+
+      <h3>Con RAII — Correcto por Diseño</h3>
+<pre data-lang="C++"><code><span class="kw">class</span> <span class="ty">FileGuard</span> {
+    <span class="ty">FILE</span>* file_;
+<span class="kw">public</span>:
+    <span class="kw">explicit</span> <span class="fn">FileGuard</span>(<span class="kw">const char</span>* nombre, <span class="kw">const char</span>* modo)
+        : file_(<span class="fn">fopen</span>(nombre, modo)) {}
+
+    ~<span class="fn">FileGuard</span>() {
+        <span class="kw">if</span> (file_) <span class="fn">fclose</span>(file_); <span class="cm">// SIEMPRE se ejecuta</span>
+    }
+
+    <span class="ty">FILE</span>* <span class="fn">get</span>() { <span class="kw">return</span> file_; }
+
+    <span class="cm">// Deshabilitar copia (evitar doble close)</span>
+    <span class="ty">FileGuard</span>(<span class="kw">const</span> <span class="ty">FileGuard</span>&amp;) = <span class="kw">delete</span>;
+    <span class="ty">FileGuard</span>&amp; <span class="kw">operator</span>=(<span class="kw">const</span> <span class="ty">FileGuard</span>&amp;) = <span class="kw">delete</span>;
+};
+
+<span class="kw">void</span> <span class="fn">con_raii</span>() {
+    <span class="ty">FileGuard</span> f(<span class="st">"datos.txt"</span>, <span class="st">"r"</span>); <span class="cm">// adquiere en constructor</span>
+    <span class="kw">if</span> (!f.<span class="fn">get</span>()) <span class="kw">return</span>;
+    <span class="fn">procesar</span>();  <span class="cm">// si lanza, el destructor de f cierra el archivo</span>
+} <span class="cm">// destructor de f se invoca aquí automáticamente</span></code></pre>
+
+      <div class="box box-success">
+        <div class="box-title">✅ Por qué RAII es Superior</div>
+        <ul style="margin:0">
+          <li>Es <strong>exception-safe</strong>: los destructores se invocan durante el stack unwinding.</li>
+          <li>Es <strong>automático</strong>: no depende de que el programador recuerde liberar recursos.</li>
+          <li>Es <strong>composable</strong>: un objeto RAII que contiene otros objetos RAII es automáticamente correcto.</li>
+          <li>Es <strong>cero overhead</strong>: el destructor inline es eliminado por el compilador si no hace nada.</li>
+        </ul>
+      </div>
+
+      <p>La STL entera está construida sobre RAII: <code>std::vector</code>, <code>std::string</code>, <code>std::unique_ptr</code>, <code>std::lock_guard</code>, <code>std::ifstream</code>... todos liberan sus recursos en el destructor.</p>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 9. SMART POINTERS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="smart-pointers">
+      <h2><span class="section-num">09</span>Smart Pointers</h2>
+      <div class="topic-divider"></div>
+
+      <p>Los smart pointers son wrappers RAII alrededor de punteros raw que automatizan la gestión del lifetime de los objetos en el heap. Desde C++11 son la forma estándar de manejar memoria dinámica.</p>
+
+      <h3>unique_ptr — Ownership Exclusivo</h3>
+      <p><code>std::unique_ptr&lt;T&gt;</code> garantiza que un único objeto posee la memoria. No puede copiarse (el constructor de copia está deletado), solo moverse. Al destruirse, libera la memoria automáticamente.</p>
+
+<pre data-lang="C++"><code><span class="pp">#include</span> <span class="st">&lt;memory&gt;</span>
+
+<span class="cm">// Crear — siempre usar make_unique, nunca new directamente</span>
+<span class="kw">auto</span> p = <span class="ty">std::make_unique</span>&lt;<span class="kw">int</span>&gt;(<span class="nm">42</span>);
+
+<span class="cm">// Usar como puntero normal</span>
+<span class="ty">std::cout</span> &lt;&lt; *p &lt;&lt; <span class="st">"\n"</span>;  <span class="cm">// 42</span>
+
+<span class="cm">// Transferir ownership (p queda vacío)</span>
+<span class="kw">auto</span> p2 = <span class="ty">std::move</span>(p);
+<span class="cm">// p == nullptr ahora</span>
+
+<span class="cm">// Funciones que aceptan unique_ptr</span>
+<span class="kw">void</span> <span class="fn">tomar_ownership</span>(<span class="ty">std::unique_ptr</span>&lt;<span class="ty">MiClase</span>&gt; obj);  <span class="cm">// consume el ptr</span>
+<span class="kw">void</span> <span class="fn">observar</span>(<span class="kw">const</span> <span class="ty">MiClase</span>&amp; obj);  <span class="cm">// no toma ownership</span>
+
+<span class="cm">// Con arrays</span>
+<span class="kw">auto</span> arr = <span class="ty">std::make_unique</span>&lt;<span class="kw">int</span>[]&gt;(<span class="nm">100</span>);
+arr[<span class="nm">0</span>] = <span class="nm">1</span>;</code></pre>
+
+      <h3>shared_ptr — Ownership Compartido</h3>
+      <p><code>std::shared_ptr&lt;T&gt;</code> implementa <strong>reference counting</strong>. El objeto se destruye cuando el último <code>shared_ptr</code> que lo posee se destruye o se resetea. Tiene overhead de rendimiento (contador atómico).</p>
+
+<pre data-lang="C++"><code><span class="kw">auto</span> sp1 = <span class="ty">std::make_shared</span>&lt;<span class="ty">MiClase</span>&gt;();  <span class="cm">// ref count = 1</span>
+{
+    <span class="kw">auto</span> sp2 = sp1;   <span class="cm">// ref count = 2</span>
+    <span class="kw">auto</span> sp3 = sp1;   <span class="cm">// ref count = 3</span>
+} <span class="cm">// sp2 y sp3 se destruyen → ref count = 1</span>
+<span class="cm">// cuando sp1 se destruya → ref count = 0 → objeto liberado</span></code></pre>
+
+      <h3>weak_ptr — Referencia sin Ownership</h3>
+      <p><code>std::weak_ptr&lt;T&gt;</code> observa un objeto gestionado por <code>shared_ptr</code> sin incrementar el reference count. Necesario para romper ciclos de referencias (que causarían memory leaks con <code>shared_ptr</code>).</p>
+
+<pre data-lang="C++"><code><span class="kw">auto</span> sp = <span class="ty">std::make_shared</span>&lt;<span class="kw">int</span>&gt;(<span class="nm">42</span>);
+<span class="ty">std::weak_ptr</span>&lt;<span class="kw">int</span>&gt; wp = sp;  <span class="cm">// no incrementa ref count</span>
+
+<span class="cm">// Para usar weak_ptr, primero "promoverlo" a shared_ptr</span>
+<span class="kw">if</span> (<span class="kw">auto</span> locked = wp.<span class="fn">lock</span>()) {   <span class="cm">// nullptr si el objeto fue liberado</span>
+    <span class="ty">std::cout</span> &lt;&lt; *locked;  <span class="cm">// seguro aquí</span>
+}</code></pre>
+
+      <div class="box box-info">
+        <div class="box-title">📌 Regla de Selección</div>
+        <ul style="margin:0">
+          <li>Por defecto: <strong><code>unique_ptr</code></strong>. Usa la menor cantidad de overhead y expresa ownership claro.</li>
+          <li>Solo cuando necesitas compartir ownership real: <strong><code>shared_ptr</code></strong>.</li>
+          <li>Para romper ciclos de <code>shared_ptr</code>: <strong><code>weak_ptr</code></strong>.</li>
+          <li><strong>Nunca</strong> usar <code>new</code>/<code>delete</code> directamente en código de aplicación nuevo.</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 10. MOVE SEMANTICS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="move">
+      <h2><span class="section-num">10</span>Move Semantics</h2>
+      <div class="topic-divider"></div>
+
+      <p>Introducidas en C++11, las move semantics son una de las adiciones más importantes al lenguaje. Resuelven el problema del rendimiento en operaciones de copia de objetos pesados.</p>
+
+      <h3>El Problema: Copias Innecesarias</h3>
+      <p>Antes de C++11, al devolver un <code>std::vector</code> grande de una función, se hacía una <strong>copia completa</strong> del vector (incluyendo todos sus elementos). Era costoso. El compilador podía aplicar <em>RVO (Return Value Optimization)</em> en algunos casos, pero no siempre.</p>
+
+      <h3>lvalue vs rvalue</h3>
+      <p>Para entender move semantics, primero hay que entender la clasificación de expresiones:</p>
+      <ul>
+        <li><strong>lvalue</strong>: expresión que tiene una identidad, una dirección de memoria. Puede aparecer a la izquierda de una asignación. Ejemplo: variables, <code>*ptr</code>.</li>
+        <li><strong>rvalue</strong>: expresión temporal que no tiene identidad persistente. Ejemplo: <code>42</code>, <code>x + y</code>, el valor de retorno de una función.</li>
+      </ul>
+
+<pre data-lang="C++"><code><span class="kw">int</span> x = <span class="nm">42</span>;      <span class="cm">// x es lvalue, 42 es rvalue</span>
+<span class="kw">int</span> y = x + <span class="nm">1</span>;   <span class="cm">// y es lvalue, (x+1) es rvalue</span>
+
+<span class="ty">std::string</span> s = <span class="st">"hola"</span>;          <span class="cm">// s es lvalue</span>
+<span class="ty">std::string</span> t = <span class="fn">obtener_string</span>(); <span class="cm">// el retorno es rvalue temporal</span></code></pre>
+
+      <h3>Rvalue References y std::move</h3>
+      <p>Una <strong>rvalue reference</strong> (<code>T&&</code>) se puede enlazar a temporales. Cuando "movemos" un objeto, le robamos sus recursos internos (el buffer del heap, por ejemplo) y lo dejamos en un estado válido pero vacío.</p>
+
+<pre data-lang="C++"><code><span class="kw">class</span> <span class="ty">Buffer</span> {
+    <span class="kw">int</span>* data_;
+    <span class="kw">size_t</span> size_;
+<span class="kw">public</span>:
+    <span class="cm">// Constructor de copia — O(n): copia todos los datos</span>
+    <span class="fn">Buffer</span>(<span class="kw">const</span> <span class="ty">Buffer</span>&amp; other)
+        : size_(other.size_), data_(<span class="kw">new</span> <span class="kw">int</span>[other.size_]) {
+        <span class="ty">std::copy</span>(other.data_, other.data_ + size_, data_);
+    }
+
+    <span class="cm">// Constructor de movimiento — O(1): roba el puntero</span>
+    <span class="fn">Buffer</span>(<span class="ty">Buffer</span>&amp;&amp; other) noexcept
+        : data_(other.data_), size_(other.size_) {
+        other.data_ = <span class="kw">nullptr</span>;  <span class="cm">// dejar el original en estado válido</span>
+        other.size_ = <span class="nm">0</span>;
+    }
+};
+
+<span class="ty">Buffer</span> a(<span class="nm">1000000</span>); <span class="cm">// buffer grande</span>
+<span class="ty">Buffer</span> b = <span class="ty">std::move</span>(a); <span class="cm">// O(1): solo mueve el puntero interno</span>
+<span class="cm">// 'a' queda vacío pero válido</span></code></pre>
+
+      <div class="box box-info">
+        <div class="box-title">📌 std::move no mueve nada</div>
+        <p style="margin:0"><code>std::move(x)</code> es simplemente un <strong>cast a rvalue reference</strong>. No mueve datos por sí solo. Habilita la selección del constructor/operador de movimiento cuando el compilador elige la sobrecarga. El movimiento real ocurre en el constructor o operador de asignación por movimiento.</p>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 11. RULE OF 3/5/0 -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="rule-of-n">
+      <h2><span class="section-num">11</span>Rule of 3 / 5 / 0</h2>
+      <div class="topic-divider"></div>
+
+      <p>Estas reglas dictan cuántas operaciones especiales debe definir una clase que gestiona recursos. Son fundamentales para escribir clases correctas y eficientes.</p>
+
+      <h3>Las Operaciones Especiales</h3>
+      <p>C++ genera automáticamente (si no las defines) cinco operaciones especiales:</p>
+      <ol>
+        <li>Constructor por defecto</li>
+        <li>Destructor</li>
+        <li>Constructor de copia</li>
+        <li>Operador de asignación por copia</li>
+        <li>Constructor de movimiento (C++11)</li>
+        <li>Operador de asignación por movimiento (C++11)</li>
+      </ol>
+
+      <h3>Rule of Three (pre-C++11)</h3>
+      <p>Si defines cualquiera de: <strong>destructor, constructor de copia, o operador de asignación por copia</strong>, debes definir los tres. Si necesitas un destructor custom, probablemente estás gestionando un recurso, y la copia por defecto (shallow copy) será incorrecta.</p>
+
+      <h3>Rule of Five (C++11+)</h3>
+      <p>Extiende la Rule of Three: si defines cualquiera de los cinco (destructor, copy ctor, copy assign, move ctor, move assign), debes considerar los cinco.</p>
+
+<pre data-lang="C++"><code><span class="kw">class</span> <span class="ty">MiBuffer</span> {
+    <span class="kw">int</span>* data_;
+    <span class="kw">size_t</span> size_;
+<span class="kw">public</span>:
+    <span class="cm">// 1. Constructor</span>
+    <span class="kw">explicit</span> <span class="fn">MiBuffer</span>(<span class="kw">size_t</span> n) : size_(n), data_(<span class="kw">new</span> <span class="kw">int</span>[n]{}) {}
+
+    <span class="cm">// 2. Destructor</span>
+    ~<span class="fn">MiBuffer</span>() { <span class="kw">delete</span>[] data_; }
+
+    <span class="cm">// 3. Constructor de copia</span>
+    <span class="fn">MiBuffer</span>(<span class="kw">const</span> <span class="ty">MiBuffer</span>&amp; other)
+        : size_(other.size_), data_(<span class="kw">new</span> <span class="kw">int</span>[other.size_]) {
+        <span class="ty">std::copy</span>(other.data_, other.data_ + size_, data_);
+    }
+
+    <span class="cm">// 4. Operador de asignación por copia (copy-and-swap)</span>
+    <span class="ty">MiBuffer</span>&amp; <span class="kw">operator</span>=(<span class="ty">MiBuffer</span> other) {  <span class="cm">// by value = copia</span>
+        <span class="fn">swap</span>(*<span class="kw">this</span>, other);
+        <span class="kw">return</span> *<span class="kw">this</span>;
+    }
+
+    <span class="cm">// 5. Constructor de movimiento</span>
+    <span class="fn">MiBuffer</span>(<span class="ty">MiBuffer</span>&amp;&amp; other) noexcept
+        : data_(<span class="ty">std::exchange</span>(other.data_, <span class="kw">nullptr</span>)),
+          size_(<span class="ty">std::exchange</span>(other.size_, <span class="nm">0</span>)) {}
+
+    <span class="cm">// 6. Operador de asignación por movimiento</span>
+    <span class="ty">MiBuffer</span>&amp; <span class="kw">operator</span>=(<span class="ty">MiBuffer</span>&amp;&amp; other) noexcept {
+        <span class="kw">if</span> (<span class="kw">this</span> != &amp;other) {
+            <span class="kw">delete</span>[] data_;
+            data_ = <span class="ty">std::exchange</span>(other.data_, <span class="kw">nullptr</span>);
+            size_ = <span class="ty">std::exchange</span>(other.size_, <span class="nm">0</span>);
+        }
+        <span class="kw">return</span> *<span class="kw">this</span>;
+    }
+};</code></pre>
+
+      <h3>Rule of Zero</h3>
+      <p>La regla más elegante: <strong>no definas ninguna de las cinco operaciones especiales</strong>. En cambio, usa miembros que ya sigan RAII correctamente (<code>unique_ptr</code>, <code>vector</code>, <code>string</code>). El compilador generará las operaciones correctas automáticamente.</p>
+
+<pre data-lang="C++"><code><span class="cm">// Rule of Zero: todo está gestionado por los miembros</span>
+<span class="kw">class</span> <span class="ty">Componente</span> {
+    <span class="ty">std::string</span> nombre_;
+    <span class="ty">std::vector</span>&lt;<span class="kw">int</span>&gt; datos_;
+    <span class="ty">std::unique_ptr</span>&lt;<span class="ty">Recurso</span>&gt; recurso_;
+<span class="kw">public</span>:
+    <span class="cm">// No se define nada especial.</span>
+    <span class="cm">// El compilador genera: copia (si tiene sentido), movimiento,</span>
+    <span class="cm">// destructor — todos correctos.</span>
+};</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 12. TEMPLATES -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="templates">
+      <h2><span class="section-num">12</span>Templates</h2>
+      <div class="topic-divider"></div>
+
+      <p>Los templates son el mecanismo de <strong>programación genérica</strong> de C++. Permiten escribir código parametrizado por tipos o valores que el compilador instancia en tiempo de compilación. Son fundamentalmente distintos a los generics de Java/C#: no hay borrado de tipos, no hay boxing, el compilador genera código especializado para cada tipo utilizado.</p>
+
+      <h3>Function Templates</h3>
+<pre data-lang="C++"><code><span class="cm">// Template de función: funciona con cualquier tipo comparable</span>
+<span class="kw">template</span>&lt;<span class="kw">typename</span> T&gt;
+T <span class="fn">maximo</span>(<span class="kw">const</span> T&amp; a, <span class="kw">const</span> T&amp; b) {
+    <span class="kw">return</span> (a &gt; b) ? a : b;
+}
+
+<span class="cm">// El compilador instancia versiones concretas</span>
+<span class="fn">maximo</span>(<span class="nm">3</span>, <span class="nm">5</span>);         <span class="cm">// genera maximo&lt;int&gt;</span>
+<span class="fn">maximo</span>(<span class="nm">3.14</span>, <span class="nm">2.71</span>);  <span class="cm">// genera maximo&lt;double&gt;</span>
+<span class="fn">maximo</span>(<span class="ty">std::string</span>(<span class="st">"a"</span>), <span class="ty">std::string</span>(<span class="st">"b"</span>)); <span class="cm">// genera maximo&lt;string&gt;</span></code></pre>
+
+      <h3>Class Templates</h3>
+<pre data-lang="C++"><code><span class="kw">template</span>&lt;<span class="kw">typename</span> T, <span class="kw">size_t</span> N&gt;
+<span class="kw">class</span> <span class="ty">Array</span> {
+    T data_[N];
+<span class="kw">public</span>:
+    T&amp; <span class="kw">operator</span>[](<span class="kw">size_t</span> i) { <span class="kw">return</span> data_[i]; }
+    <span class="kw">constexpr size_t</span> <span class="fn">size</span>() <span class="kw">const</span> { <span class="kw">return</span> N; }
+};
+
+<span class="ty">Array</span>&lt;<span class="kw">int</span>, <span class="nm">10</span>&gt; a;    <span class="cm">// array estático tipado, sin overhead</span>
+<span class="ty">Array</span>&lt;<span class="kw">double</span>, <span class="nm">3</span>&gt; b;</code></pre>
+
+      <h3>Template Specialization</h3>
+      <p>Se puede proveer una implementación alternativa para un tipo específico:</p>
+<pre data-lang="C++"><code><span class="cm">// Especialización para bool: ahorra espacio</span>
+<span class="kw">template</span>&lt;&gt;
+<span class="kw">class</span> <span class="ty">Array</span>&lt;<span class="kw">bool</span>, <span class="nm">64</span>&gt; {
+    uint64_t bits_ = <span class="nm">0</span>;
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">set</span>(<span class="kw">size_t</span> i) { bits_ |= (1ULL &lt;&lt; i); }
+    <span class="kw">bool</span> <span class="fn">get</span>(<span class="kw">size_t</span> i) <span class="kw">const</span> { <span class="kw">return</span> (bits_ &gt;&gt; i) &amp; <span class="nm">1</span>; }
+};</code></pre>
+
+      <h3>Variadic Templates (C++11)</h3>
+      <p>Permiten un número variable de argumentos de tipo, base de implementaciones como <code>std::tuple</code> y <code>std::variant</code>:</p>
+<pre data-lang="C++"><code><span class="kw">template</span>&lt;<span class="kw">typename</span>... Args&gt;
+<span class="kw">void</span> <span class="fn">imprimir</span>(Args&amp;&amp;... args) {
+    ((<span class="ty">std::cout</span> &lt;&lt; args &lt;&lt; <span class="st">" "</span>), ...);  <span class="cm">// fold expression (C++17)</span>
+    <span class="ty">std::cout</span> &lt;&lt; <span class="st">"\n"</span>;
+}
+
+<span class="fn">imprimir</span>(<span class="nm">1</span>, <span class="st">"hola"</span>, <span class="nm">3.14</span>, <span class="bool">true</span>); <span class="cm">// funciona con cualquier combinación</span></code></pre>
+
+      <h3>Concepts (C++20)</h3>
+      <p>Antes de C++20, los errores de templates producían mensajes incomprensibles. Concepts permiten especificar <em>restricciones</em> sobre los tipos aceptados con mensajes de error legibles:</p>
+<pre data-lang="C++"><code><span class="pp">#include</span> <span class="st">&lt;concepts&gt;</span>
+
+<span class="kw">template</span>&lt;<span class="kw">typename</span> T&gt;
+<span class="kw">concept</span> <span class="ty">Summable</span> = <span class="kw">requires</span>(T a, T b) {
+    { a + b } -&gt; <span class="ty">std::convertible_to</span>&lt;T&gt;;
+};
+
+<span class="kw">template</span>&lt;<span class="ty">Summable</span> T&gt;
+T <span class="fn">sumar</span>(T a, T b) { <span class="kw">return</span> a + b; }
+
+<span class="cm">// Error de compilación legible si T no soporta +</span></code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 13. STL CONTAINERS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="stl">
+      <h2><span class="section-num">13</span>STL — Contenedores</h2>
+      <div class="topic-divider"></div>
+
+      <p>La Standard Template Library (STL) es la biblioteca estándar de C++. Sus tres pilares son: <strong>contenedores</strong>, <strong>algoritmos</strong> e <strong>iteradores</strong>. Los contenedores son estructuras de datos genéricas, altamente optimizadas.</p>
+
+      <h3>Contenedores de Secuencia</h3>
+
+      <table>
+        <tr><th>Contenedor</th><th>Estructura interna</th><th>Acceso</th><th>Insert front</th><th>Insert back</th><th>Insert medio</th></tr>
+        <tr><td><code>std::vector&lt;T&gt;</code></td><td>Array dinámico</td><td>O(1)</td><td>O(n)</td><td>O(1) amortizado</td><td>O(n)</td></tr>
+        <tr><td><code>std::deque&lt;T&gt;</code></td><td>Chunks de arrays</td><td>O(1)</td><td>O(1)</td><td>O(1)</td><td>O(n)</td></tr>
+        <tr><td><code>std::list&lt;T&gt;</code></td><td>Lista doblemente enlazada</td><td>O(n)</td><td>O(1)</td><td>O(1)</td><td>O(1) con iter</td></tr>
+        <tr><td><code>std::array&lt;T,N&gt;</code></td><td>Array estático</td><td>O(1)</td><td>—</td><td>—</td><td>—</td></tr>
+      </table>
+
+<pre data-lang="C++"><code><span class="pp">#include</span> <span class="st">&lt;vector&gt;</span>
+
+<span class="ty">std::vector</span>&lt;<span class="kw">int</span>&gt; v;
+v.<span class="fn">push_back</span>(<span class="nm">10</span>);         <span class="cm">// O(1) amortizado</span>
+v.<span class="fn">emplace_back</span>(<span class="nm">20</span>);      <span class="cm">// construye in-place, evita copia extra</span>
+v.<span class="fn">reserve</span>(<span class="nm">100</span>);          <span class="cm">// pre-reservar capacidad evita realocaciones</span>
+
+<span class="kw">for</span> (<span class="kw">const auto</span>&amp; elem : v) {  <span class="cm">// range-for, el más idiomático</span>
+    <span class="ty">std::cout</span> &lt;&lt; elem &lt;&lt; <span class="st">"\n"</span>;
+}
+
+<span class="cm">// Acceso seguro vs inseguro</span>
+v.<span class="fn">at</span>(<span class="nm">0</span>);    <span class="cm">// lanza std::out_of_range si índice inválido</span>
+v[<span class="nm">0</span>];       <span class="cm">// UB si índice inválido (más rápido)</span></code></pre>
+
+      <h3>Contenedores Asociativos</h3>
+      <table>
+        <tr><th>Contenedor</th><th>Estructura</th><th>Ordenado</th><th>Búsqueda</th><th>Insert</th></tr>
+        <tr><td><code>std::map&lt;K,V&gt;</code></td><td>Red-Black Tree</td><td>Sí</td><td>O(log n)</td><td>O(log n)</td></tr>
+        <tr><td><code>std::set&lt;T&gt;</code></td><td>Red-Black Tree</td><td>Sí</td><td>O(log n)</td><td>O(log n)</td></tr>
+        <tr><td><code>std::unordered_map&lt;K,V&gt;</code></td><td>Hash table</td><td>No</td><td>O(1) promedio</td><td>O(1) promedio</td></tr>
+        <tr><td><code>std::unordered_set&lt;T&gt;</code></td><td>Hash table</td><td>No</td><td>O(1) promedio</td><td>O(1) promedio</td></tr>
+      </table>
+
+<pre data-lang="C++"><code><span class="pp">#include</span> <span class="st">&lt;unordered_map&gt;</span>
+
+<span class="ty">std::unordered_map</span>&lt;<span class="ty">std::string</span>, <span class="kw">int</span>&gt; contador;
+
+<span class="cm">// Insertar o actualizar</span>
+contador[<span class="st">"hola"</span>]++;  <span class="cm">// crea con 0 si no existe, luego incrementa</span>
+contador.<span class="fn">emplace</span>(<span class="st">"mundo"</span>, <span class="nm">1</span>);
+
+<span class="cm">// Búsqueda segura</span>
+<span class="kw">auto</span> it = contador.<span class="fn">find</span>(<span class="st">"hola"</span>);
+<span class="kw">if</span> (it != contador.<span class="fn">end</span>()) {
+    <span class="ty">std::cout</span> &lt;&lt; it-&gt;second;  <span class="cm">// 1</span>
+}</code></pre>
+
+      <h3>Por qué vector es el Default</h3>
+      <p>Aunque <code>std::list</code> tiene insert O(1), en la práctica <code>std::vector</code> es más rápido para la mayoría de operaciones porque es <strong>cache-friendly</strong>: sus elementos están contiguos en memoria. El costo de mover elementos en insert/erase suele ser menor que el de los cache misses de una lista enlazada.</p>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 14. ALGORITMOS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="algorithms">
+      <h2><span class="section-num">14</span>STL — Algoritmos</h2>
+      <div class="topic-divider"></div>
+
+      <p>La STL incluye más de 100 algoritmos genéricos en <code>&lt;algorithm&gt;</code> y <code>&lt;numeric&gt;</code>. Operan sobre rangos de iteradores, no sobre contenedores específicos. Esto los hace composables y reutilizables.</p>
+
+<pre data-lang="C++"><code><span class="pp">#include</span> <span class="st">&lt;algorithm&gt;</span>
+<span class="pp">#include</span> <span class="st">&lt;numeric&gt;</span>
+<span class="pp">#include</span> <span class="st">&lt;vector&gt;</span>
+
+<span class="ty">std::vector</span>&lt;<span class="kw">int</span>&gt; v = {<span class="nm">5</span>, <span class="nm">3</span>, <span class="nm">8</span>, <span class="nm">1</span>, <span class="nm">9</span>, <span class="nm">2</span>, <span class="nm">7</span>};
+
+<span class="cm">// Ordenar</span>
+<span class="ty">std::sort</span>(v.<span class="fn">begin</span>(), v.<span class="fn">end</span>());
+<span class="ty">std::sort</span>(v.<span class="fn">begin</span>(), v.<span class="fn">end</span>(), <span class="ty">std::greater</span>&lt;<span class="kw">int</span>&gt;()); <span class="cm">// descendente</span>
+
+<span class="cm">// Buscar</span>
+<span class="kw">auto</span> it = <span class="ty">std::find</span>(v.<span class="fn">begin</span>(), v.<span class="fn">end</span>(), <span class="nm">8</span>);
+<span class="kw">bool</span> tiene8 = <span class="ty">std::binary_search</span>(v.<span class="fn">begin</span>(), v.<span class="fn">end</span>(), <span class="nm">8</span>);
+
+<span class="cm">// Transformar</span>
+<span class="ty">std::transform</span>(v.<span class="fn">begin</span>(), v.<span class="fn">end</span>(), v.<span class="fn">begin</span>(),
+    [](<span class="kw">int</span> x) { <span class="kw">return</span> x * x; });  <span class="cm">// elevar al cuadrado</span>
+
+<span class="cm">// Filtrar (copy_if)</span>
+<span class="ty">std::vector</span>&lt;<span class="kw">int</span>&gt; pares;
+<span class="ty">std::copy_if</span>(v.<span class="fn">begin</span>(), v.<span class="fn">end</span>(),
+    <span class="ty">std::back_inserter</span>(pares),
+    [](<span class="kw">int</span> x) { <span class="kw">return</span> x % <span class="nm">2</span> == <span class="nm">0</span>; });
+
+<span class="cm">// Reducir</span>
+<span class="kw">int</span> suma = <span class="ty">std::accumulate</span>(v.<span class="fn">begin</span>(), v.<span class="fn">end</span>(), <span class="nm">0</span>);
+
+<span class="cm">// Comprobar predicados</span>
+<span class="kw">bool</span> todos_pos = <span class="ty">std::all_of</span>(v.<span class="fn">begin</span>(), v.<span class="fn">end</span>(),
+    [](<span class="kw">int</span> x) { <span class="kw">return</span> x &gt; <span class="nm">0</span>; });
+
+<span class="cm">// Ranges (C++20): más expresivo</span>
+<span class="kw">namespace</span> views = <span class="ty">std::views</span>;
+<span class="kw">auto</span> resultado = v
+    | views::<span class="fn">filter</span>([](<span class="kw">int</span> x){ <span class="kw">return</span> x % <span class="nm">2</span> == <span class="nm">0</span>; })
+    | views::<span class="fn">transform</span>([](<span class="kw">int</span> x){ <span class="kw">return</span> x * x; });</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 15. LAMBDAS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="lambdas">
+      <h2><span class="section-num">15</span>Lambdas y Closures</h2>
+      <div class="topic-divider"></div>
+
+      <p>Introducidas en C++11, las lambdas son funciones anónimas definidas en el punto de uso. Son cierres (<em>closures</em>): pueden capturar variables del scope circundante.</p>
+
+<pre data-lang="C++"><code><span class="cm">// Sintaxis: [captura](parámetros) -&gt; tipo_retorno { cuerpo }</span>
+
+<span class="kw">int</span> factor = <span class="nm">3</span>;
+
+<span class="cm">// Captura por valor: copia el valor en el momento de creación</span>
+<span class="kw">auto</span> multiplicar = [factor](<span class="kw">int</span> x) { <span class="kw">return</span> x * factor; };
+
+<span class="cm">// Captura por referencia: accede al original</span>
+<span class="kw">int</span> contador = <span class="nm">0</span>;
+<span class="kw">auto</span> incrementar = [&amp;contador]() { contador++; };
+
+<span class="cm">// Captura todo por valor [=] o por referencia [&amp;]</span>
+<span class="kw">auto</span> lambda = [=](<span class="kw">int</span> x) { <span class="kw">return</span> x + factor; };
+
+<span class="cm">// Lambda genérica (C++14): parámetros auto</span>
+<span class="kw">auto</span> sumar = [](<span class="kw">auto</span> a, <span class="kw">auto</span> b) { <span class="kw">return</span> a + b; };
+<span class="fn">sumar</span>(<span class="nm">1</span>, <span class="nm">2</span>);         <span class="cm">// int</span>
+<span class="fn">sumar</span>(<span class="nm">1.0</span>, <span class="nm">2.0</span>);     <span class="cm">// double</span>
+
+<span class="cm">// Lambda con mutable: modifica la copia capturada</span>
+<span class="kw">int</span> n = <span class="nm">0</span>;
+<span class="kw">auto</span> contador2 = [n]() <span class="kw">mutable</span> { <span class="kw">return</span> n++; };  <span class="cm">// n externo no cambia</span></code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 16. CONCURRENCIA -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="concurrency">
+      <h2><span class="section-num">16</span>Threads y Concurrencia</h2>
+      <div class="topic-divider"></div>
+
+      <p>Desde C++11, la biblioteca estándar incluye soporte de concurrencia multiplataforma sin necesidad de librerías externas como pthreads.</p>
+
+<pre data-lang="C++"><code><span class="pp">#include</span> <span class="st">&lt;thread&gt;</span>
+<span class="pp">#include</span> <span class="st">&lt;iostream&gt;</span>
+
+<span class="kw">void</span> <span class="fn">tarea</span>(<span class="kw">int</span> id) {
+    <span class="ty">std::cout</span> &lt;&lt; <span class="st">"Thread "</span> &lt;&lt; id &lt;&lt; <span class="st">"\n"</span>;
+}
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    <span class="ty">std::thread</span> t1(tarea, <span class="nm">1</span>);
+    <span class="ty">std::thread</span> t2(tarea, <span class="nm">2</span>);
+
+    t1.<span class="fn">join</span>();  <span class="cm">// esperar a que termine t1</span>
+    t2.<span class="fn">join</span>();  <span class="cm">// esperar a que termine t2</span>
+    <span class="kw">return</span> <span class="nm">0</span>;
+}</code></pre>
+
+      <h3>std::async y Futures</h3>
+<pre data-lang="C++"><code><span class="pp">#include</span> <span class="st">&lt;future&gt;</span>
+
+<span class="kw">auto</span> fut = <span class="ty">std::async</span>(<span class="ty">std::launch::async</span>, []() {
+    <span class="cm">// trabajo pesado en otro thread</span>
+    <span class="kw">return</span> <span class="fn">calcular_resultado</span>();
+});
+
+<span class="cm">// Hacer trabajo en el thread principal...</span>
+
+<span class="kw">int</span> resultado = fut.<span class="fn">get</span>();  <span class="cm">// esperar y obtener el resultado</span></code></pre>
+
+      <div class="box box-danger">
+        <div class="box-title">🚫 Data Races</div>
+        <p style="margin:0">Un <strong>data race</strong> ocurre cuando dos threads acceden a la misma memoria, al menos uno escribe, y no hay sincronización. Es Undefined Behavior en C++. Los síntomas son impredecibles: resultados incorrectos, crashes, comportamiento diferente entre builds de debug y release. Siempre usa mutexes o atomics para datos compartidos.</p>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 17. ATOMICS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="atomics">
+      <h2><span class="section-num">17</span>Atomics y Memory Order</h2>
+      <div class="topic-divider"></div>
+
+      <p><code>std::atomic&lt;T&gt;</code> permite operaciones sobre tipos primitivos que son <strong>indivisibles</strong> — no puede ocurrir una lectura parcial o escritura parcial. Son la base de estructuras lock-free.</p>
+
+<pre data-lang="C++"><code><span class="pp">#include</span> <span class="st">&lt;atomic&gt;</span>
+
+<span class="ty">std::atomic</span>&lt;<span class="kw">int</span>&gt; contador{<span class="nm">0</span>};
+
+<span class="cm">// Operaciones atómicas — seguras desde múltiples threads</span>
+contador.<span class="fn">fetch_add</span>(<span class="nm">1</span>);             <span class="cm">// incremento atómico</span>
+contador.<span class="fn">store</span>(<span class="nm">42</span>);               <span class="cm">// escritura atómica</span>
+<span class="kw">int</span> val = contador.<span class="fn">load</span>();        <span class="cm">// lectura atómica</span>
+
+<span class="cm">// Compare-and-swap: la base de algoritmos lock-free</span>
+<span class="kw">int</span> esperado = <span class="nm">0</span>;
+<span class="kw">bool</span> exito = contador.<span class="fn">compare_exchange_strong</span>(esperado, <span class="nm">1</span>);
+<span class="cm">// si contador == 0, lo cambia a 1 y retorna true</span>
+<span class="cm">// si contador != 0, carga el valor actual en 'esperado' y retorna false</span></code></pre>
+
+      <h3>Memory Order</h3>
+      <p>El hardware y el compilador pueden reordenar instrucciones para optimización. <code>memory_order</code> controla qué reordenamientos son permitidos:</p>
+      <ul>
+        <li><code>memory_order_relaxed</code>: sin restricciones de orden. Solo atomicidad. El más rápido.</li>
+        <li><code>memory_order_acquire</code>: ninguna lectura/escritura posterior puede moverse antes.</li>
+        <li><code>memory_order_release</code>: ninguna lectura/escritura anterior puede moverse después.</li>
+        <li><code>memory_order_seq_cst</code>: orden secuencial total. El más seguro y el default. El más lento.</li>
+      </ul>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 18. MUTEXES -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="mutexes">
+      <h2><span class="section-num">18</span>Mutexes y Locks</h2>
+      <div class="topic-divider"></div>
+
+<pre data-lang="C++"><code><span class="pp">#include</span> <span class="st">&lt;mutex&gt;</span>
+
+<span class="ty">std::mutex</span> mtx;
+<span class="kw">int</span> dato_compartido = <span class="nm">0</span>;
+
+<span class="kw">void</span> <span class="fn">modificar</span>() {
+    <span class="ty">std::lock_guard</span>&lt;<span class="ty">std::mutex</span>&gt; lock(mtx);  <span class="cm">// RAII: bloquea y libera automáticamente</span>
+    dato_compartido++;
+} <span class="cm">// lock se destruye aquí → mutex se libera</span>
+
+<span class="cm">// unique_lock: más flexible (se puede unlockear manualmente)</span>
+<span class="kw">void</span> <span class="fn">operacion_larga</span>() {
+    <span class="ty">std::unique_lock</span>&lt;<span class="ty">std::mutex</span>&gt; lock(mtx);
+    <span class="cm">// ... trabajo crítico ...</span>
+    lock.<span class="fn">unlock</span>();  <span class="cm">// liberar antes de fin de scope si es posible</span>
+    <span class="cm">// ... trabajo no crítico ...</span>
+}
+
+<span class="cm">// Evitar deadlocks: bloquear múltiples mutexes</span>
+<span class="ty">std::mutex</span> m1, m2;
+<span class="ty">std::lock</span>(m1, m2);  <span class="cm">// bloquea ambos sin riesgo de deadlock</span>
+<span class="ty">std::lock_guard</span> lg1(m1, <span class="ty">std::adopt_lock</span>);
+<span class="ty">std::lock_guard</span> lg2(m2, <span class="ty">std::adopt_lock</span>);</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 19. UNDEFINED BEHAVIOR -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="ub">
+      <h2><span class="section-num">19</span>Undefined Behavior</h2>
+      <div class="topic-divider"></div>
+
+      <p>El Undefined Behavior (UB) es la trampa más peligrosa de C/C++. Cuando el programa ejecuta UB, el estándar dice literalmente que <em>cualquier cosa puede suceder</em>: el compilador puede asumir que UB no ocurre y optimizar basándose en esa suposición, produciendo resultados sorprendentes.</p>
+
+      <h3>Ejemplos de UB Comunes</h3>
+<pre data-lang="C++"><code><span class="cm">// 1. Acceso a memoria fuera de bounds</span>
+<span class="kw">int</span> arr[<span class="nm">5</span>];
+arr[<span class="nm">10</span>] = <span class="nm">42</span>;   <span class="cm">// UB: puede corromper memoria o no</span>
+
+<span class="cm">// 2. Desreferenciar nullptr o puntero inválido</span>
+<span class="kw">int</span>* p = <span class="kw">nullptr</span>;
+*p = <span class="nm">5</span>;         <span class="cm">// UB: crash en la práctica, pero no garantizado</span>
+
+<span class="cm">// 3. Desbordamiento de enteros con signo</span>
+<span class="kw">int</span> x = <span class="ty">INT_MAX</span>;
+x = x + <span class="nm">1</span>;       <span class="cm">// UB: el compilador puede ASUMIR que esto no ocurre</span>
+                  <span class="cm">// y optimizar código que depende de ello</span>
+
+<span class="cm">// 4. Uso de variable no inicializada</span>
+<span class="kw">int</span> n;
+<span class="ty">std::cout</span> &lt;&lt; n;  <span class="cm">// UB: puede imprimir cualquier cosa</span>
+
+<span class="cm">// 5. Data race</span>
+<span class="cm">// dos threads escribiendo/leyendo la misma variable sin sincronización</span>
+
+<span class="cm">// 6. Signed shift demasiado amplio</span>
+<span class="kw">int</span> y = <span class="nm">1</span> &lt;&lt; <span class="nm">32</span>;  <span class="cm">// UB en int de 32 bits</span>
+
+<span class="cm">// 7. Strict aliasing violation</span>
+<span class="kw">float</span> f = <span class="nm">3.14f</span>;
+<span class="kw">int</span>* ip = (<span class="kw">int</span>*)&amp;f;  <span class="cm">// UB: leer float como int viola strict aliasing</span></code></pre>
+
+      <div class="box box-danger">
+        <div class="box-title">🚨 El UB más traicionero</div>
+        <p style="margin:0">El desbordamiento de enteros con signo es UB que el compilador <em>usa activamente</em> para optimizar. Si el compilador ve <code>if (x + 1 &gt; x)</code>, puede simplificarlo a <code>true</code> (porque si <code>x</code> es <code>INT_MAX</code>, sería UB, por lo tanto el compilador asume que no ocurre). Código que "funciona" en Debug puede fallar en Release por estas optimizaciones.</p>
+      </div>
+
+      <h3>Herramientas de Detección</h3>
+      <ul>
+        <li><strong>AddressSanitizer (ASan)</strong>: detecta buffer overflows, use-after-free, etc. Flag: <code>-fsanitize=address</code></li>
+        <li><strong>UndefinedBehaviorSanitizer (UBSan)</strong>: detecta la mayoría de UB. Flag: <code>-fsanitize=undefined</code></li>
+        <li><strong>ThreadSanitizer (TSan)</strong>: detecta data races. Flag: <code>-fsanitize=thread</code></li>
+        <li><strong>Valgrind</strong>: análisis dinámico de memoria (más lento pero sin recompilación especial).</li>
+      </ul>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 20. OPTIMIZACIÓN -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="optimization">
+      <h2><span class="section-num">20</span>Optimización y CPU Cache</h2>
+      <div class="topic-divider"></div>
+
+      <p>El rendimiento real de un programa depende tanto de la complejidad algorítmica como del comportamiento en el hardware. La jerarquía de memoria es determinante.</p>
+
+      <h3>Jerarquía de Memoria</h3>
+      <div class="diagram">
+        <div class="diagram-title">Latencias Aproximadas (CPU moderna)</div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--t2);">
+          <div style="display:flex; gap:10px; margin-bottom:8px; align-items:center;">
+            <div style="width:12px; height:12px; background: var(--acc); border-radius:2px; flex-shrink:0;"></div>
+            <div style="flex:1;">Registros CPU</div>
+            <div style="color:var(--acc)">~0.3 ns  |  KB</div>
+          </div>
+          <div style="display:flex; gap:10px; margin-bottom:8px; align-items:center;">
+            <div style="width:20px; height:12px; background: var(--cyan); border-radius:2px; flex-shrink:0;"></div>
+            <div style="flex:1;">L1 Cache</div>
+            <div style="color:var(--cyan)">~1 ns    |  32–64 KB</div>
+          </div>
+          <div style="display:flex; gap:10px; margin-bottom:8px; align-items:center;">
+            <div style="width:30px; height:12px; background: var(--green); border-radius:2px; flex-shrink:0;"></div>
+            <div style="flex:1;">L2 Cache</div>
+            <div style="color:var(--green)">~4 ns    |  256 KB – 1 MB</div>
+          </div>
+          <div style="display:flex; gap:10px; margin-bottom:8px; align-items:center;">
+            <div style="width:50px; height:12px; background: var(--yellow); border-radius:2px; flex-shrink:0;"></div>
+            <div style="flex:1;">L3 Cache</div>
+            <div style="color:var(--yellow)">~10 ns   |  4–64 MB</div>
+          </div>
+          <div style="display:flex; gap:10px; margin-bottom:8px; align-items:center;">
+            <div style="width:90px; height:12px; background: var(--orange); border-radius:2px; flex-shrink:0;"></div>
+            <div style="flex:1;">RAM</div>
+            <div style="color:var(--orange)">~60-100 ns | GBs</div>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <div style="width:180px; height:12px; background: var(--red); border-radius:2px; flex-shrink:0;"></div>
+            <div style="flex:1;">Disco (SSD NVMe)</div>
+            <div style="color:var(--red)">~100 µs  | TBs</div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Cache Locality</h3>
+      <p><strong>Spatial locality</strong>: si accedes a una dirección, la CPU cargará el <em>cache line</em> completo (típicamente 64 bytes). Accesos a elementos contiguos son muy rápidos. <strong>Temporal locality</strong>: datos accedidos recientemente probablemente vuelvan a usarse.</p>
+
+<pre data-lang="C++"><code><span class="cm">// ❌ Mal: acceso por columnas — pésima localidad</span>
+<span class="kw">for</span> (<span class="kw">int</span> j = <span class="nm">0</span>; j &lt; N; j++)
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nm">0</span>; i &lt; N; i++)
+        suma += matrix[i][j];  <span class="cm">// salta N*4 bytes cada acceso</span>
+
+<span class="cm">// ✅ Bien: acceso por filas — óptima localidad</span>
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="nm">0</span>; i &lt; N; i++)
+    <span class="kw">for</span> (<span class="kw">int</span> j = <span class="nm">0</span>; j &lt; N; j++)
+        suma += matrix[i][j];  <span class="cm">// acceso secuencial, siempre en cache</span>
+
+<span class="cm">// Estructuras: AoS vs SoA</span>
+<span class="cm">// AoS (Array of Structs) — mal si solo usas un campo a la vez</span>
+<span class="kw">struct</span> <span class="ty">Particle</span> { <span class="kw">float</span> x, y, z, mass; };
+<span class="ty">Particle</span> particles[<span class="nm">10000</span>];   <span class="cm">// si solo accedes a x: cargas y,z,mass en cache inútilmente</span>
+
+<span class="cm">// SoA (Struct of Arrays) — mejor para procesamiento SIMD y vectorización</span>
+<span class="kw">struct</span> <span class="ty">Particles</span> {
+    <span class="kw">float</span> x[<span class="nm">10000</span>], y[<span class="nm">10000</span>], z[<span class="nm">10000</span>], mass[<span class="nm">10000</span>];
+};</code></pre>
+
+      <h3>Optimizaciones del Compilador</h3>
+      <ul>
+        <li><strong>Inlining</strong>: el compilador puede sustituir una llamada a función con el cuerpo de la función, eliminando el overhead de la llamada.</li>
+        <li><strong>Loop unrolling</strong>: expande iteraciones del loop para reducir overhead del branch.</li>
+        <li><strong>SIMD vectorization</strong>: convierte loops en instrucciones que procesan múltiples datos a la vez (SSE, AVX).</li>
+        <li><strong>Dead code elimination</strong>: elimina código que nunca se ejecuta.</li>
+        <li><strong>Constant propagation / folding</strong>: evalúa expresiones constantes en tiempo de compilación.</li>
+      </ul>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 21. MEMORY LAYOUT -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="memory-layout">
+      <h2><span class="section-num">21</span>Memory Layout de Objetos</h2>
+      <div class="topic-divider"></div>
+
+      <p>El tamaño de un struct o clase en C++ no es siempre la suma de sus miembros. El compilador puede añadir <strong>padding</strong> para alinear los campos.</p>
+
+<pre data-lang="C++"><code><span class="kw">struct</span> <span class="ty">MalOrdenado</span> {
+    <span class="kw">char</span>   a;    <span class="cm">// 1 byte</span>
+    <span class="cm">         </span>     <span class="cm">// [3 bytes de padding]</span>
+    <span class="kw">int</span>    b;    <span class="cm">// 4 bytes — debe alinearse a 4</span>
+    <span class="kw">char</span>   c;    <span class="cm">// 1 byte</span>
+    <span class="cm">         </span>     <span class="cm">// [7 bytes de padding]</span>
+    <span class="kw">double</span> d;    <span class="cm">// 8 bytes — debe alinearse a 8</span>
+};
+<span class="cm">// sizeof(MalOrdenado) == 24 (¡no 14!)</span>
+
+<span class="kw">struct</span> <span class="ty">BienOrdenado</span> {
+    <span class="kw">double</span> d;    <span class="cm">// 8 bytes</span>
+    <span class="kw">int</span>    b;    <span class="cm">// 4 bytes</span>
+    <span class="kw">char</span>   a;    <span class="cm">// 1 byte</span>
+    <span class="kw">char</span>   c;    <span class="cm">// 1 byte</span>
+    <span class="cm">         </span>     <span class="cm">// [2 bytes de padding al final]</span>
+};
+<span class="cm">// sizeof(BienOrdenado) == 16</span></code></pre>
+
+      <h3>Virtual Table (vtable)</h3>
+      <p>Cuando una clase tiene funciones virtuales, el compilador añade un puntero oculto al inicio del objeto (<code>vptr</code>) que apunta a una tabla de punteros a funciones (<code>vtable</code>). Esto tiene un costo de 8 bytes por objeto y un indirection extra en cada llamada virtual.</p>
+
+<pre data-lang="C++"><code><span class="kw">class</span> <span class="ty">Base</span> {
+<span class="kw">public</span>:
+    <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">f</span>();  <span class="cm">// genera vtable</span>
+};
+<span class="cm">// sizeof(Base) == 8 (solo el vptr)</span>
+
+<span class="kw">class</span> <span class="ty">SinVirtual</span> {
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">f</span>();  <span class="cm">// sin vtable</span>
+};
+<span class="cm">// sizeof(SinVirtual) == 1 (clase vacía mínima)</span></code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 22. DISEÑO DE APIs -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="api-design">
+      <h2><span class="section-num">22</span>Diseño de APIs en C++</h2>
+      <div class="topic-divider"></div>
+
+      <h3>Principios Fundamentales</h3>
+      <ul>
+        <li><strong>Difícil de usar incorrectamente</strong>: el tipo de retorno, los parámetros y la semántica deben hacer que el uso correcto sea el camino de menor resistencia.</li>
+        <li><strong>Constructor = invariante válido</strong>: si el constructor termina, el objeto está en un estado válido. Lanza excepción si no es posible construirlo.</li>
+        <li><strong>Explicit</strong>: marca constructores de un argumento con <code>explicit</code> para evitar conversiones implícitas inesperadas.</li>
+        <li><strong>Const correctness</strong>: todo método que no modifica el objeto debe ser <code>const</code>.</li>
+      </ul>
+
+<pre data-lang="C++"><code><span class="cm">// ❌ Difícil de usar correctamente: ¿qué es el primer bool? ¿el segundo?</span>
+<span class="ty">Socket</span> <span class="fn">connect</span>(<span class="kw">bool</span> ssl, <span class="kw">bool</span> blocking, <span class="kw">int</span> timeout);
+
+<span class="cm">// ✅ Usar tipos fuertes o builders</span>
+<span class="kw">struct</span> <span class="ty">SocketOptions</span> {
+    <span class="kw">bool</span> use_ssl = <span class="bool">false</span>;
+    <span class="kw">bool</span> blocking = <span class="bool">true</span>;
+    <span class="ty">std::chrono::milliseconds</span> timeout{<span class="nm">5000</span>};
+};
+<span class="ty">Socket</span> <span class="fn">connect</span>(<span class="kw">const</span> <span class="ty">SocketOptions</span>&amp; opts);</code></pre>
+
+      <h3>noexcept</h3>
+      <p>Marcar funciones con <code>noexcept</code> permite optimizaciones del compilador y es contrato explícito. Los move constructors deben ser <code>noexcept</code> para que contenedores como <code>std::vector</code> los usen durante la reubicación.</p>
+
+<pre data-lang="C++"><code><span class="kw">class</span> <span class="ty">MiClase</span> {
+<span class="kw">public</span>:
+    <span class="fn">MiClase</span>(<span class="ty">MiClase</span>&amp;&amp;) noexcept;          <span class="cm">// el vector puede mover</span>
+    <span class="ty">MiClase</span>&amp; <span class="kw">operator</span>=(<span class="ty">MiClase</span>&amp;&amp;) noexcept;
+    ~<span class="fn">MiClase</span>() noexcept;                  <span class="cm">// los destructores siempre noexcept</span>
+};</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 23. PATRONES -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="patterns">
+      <h2><span class="section-num">23</span>Patrones y Buenas Prácticas</h2>
+      <div class="topic-divider"></div>
+
+      <h3>PIMPL — Pointer to Implementation</h3>
+      <p>Esconde los detalles de implementación de un header. Reduce tiempos de compilación y permite binary compatibility.</p>
+<pre data-lang="C++"><code><span class="cm">// miclase.h — solo la interfaz</span>
+<span class="kw">class</span> <span class="ty">MiClase</span> {
+<span class="kw">public</span>:
+    <span class="fn">MiClase</span>();
+    ~<span class="fn">MiClase</span>();
+    <span class="kw">void</span> <span class="fn">hacer_algo</span>();
+<span class="kw">private</span>:
+    <span class="kw">struct</span> <span class="ty">Impl</span>;
+    <span class="ty">std::unique_ptr</span>&lt;<span class="ty">Impl</span>&gt; pimpl_;  <span class="cm">// detalles ocultos en .cpp</span>
+};</code></pre>
+
+      <h3>Curiously Recurring Template Pattern (CRTP)</h3>
+      <p>Permite polimorfismo estático (en tiempo de compilación) sin el overhead de funciones virtuales:</p>
+<pre data-lang="C++"><code><span class="kw">template</span>&lt;<span class="kw">typename</span> Derived&gt;
+<span class="kw">class</span> <span class="ty">Base</span> {
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">interfaz</span>() {
+        <span class="kw">static_cast</span>&lt;Derived*&gt;(<span class="kw">this</span>)-&gt;<span class="fn">implementacion</span>();  <span class="cm">// sin vtable</span>
+    }
+};
+
+<span class="kw">class</span> <span class="ty">Concreta</span> : <span class="kw">public</span> <span class="ty">Base</span>&lt;<span class="ty">Concreta</span>&gt; {
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">implementacion</span>() { <span class="cm">/* ... */</span> }
+};</code></pre>
+
+      <h3>Principales Buenas Prácticas</h3>
+      <div class="check-list">
+        <div class="check-list-title">Checklist de Código C++ Profesional</div>
+        <ul>
+          <li><span class="cl-icon">✅</span>Preferir <code>auto</code> cuando el tipo es obvio o redundante</li>
+          <li><span class="cl-icon">✅</span>Usar <code>const</code> siempre que sea posible</li>
+          <li><span class="cl-icon">✅</span>Preferir <code>nullptr</code> a <code>NULL</code> o <code>0</code></li>
+          <li><span class="cl-icon">✅</span>Usar <code>override</code> en funciones virtuales derivadas</li>
+          <li><span class="cl-icon">✅</span>Nunca usar <code>new</code>/<code>delete</code> directamente — usar smart pointers</li>
+          <li><span class="cl-icon">✅</span>Compilar con <code>-Wall -Wextra -Werror</code></li>
+          <li><span class="cl-icon">✅</span>Correr sanitizers en CI (ASan, UBSan)</li>
+          <li><span class="cl-icon">✅</span>Preferir <code>std::array</code> a arrays C-style</li>
+          <li><span class="cl-icon">✅</span>Inicializar siempre las variables</li>
+          <li><span class="cl-icon">✅</span>Marcar clases no derivables con <code>final</code></li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 24. TESTING -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="testing">
+      <h2><span class="section-num">24</span>Testing en C++</h2>
+      <div class="topic-divider"></div>
+
+      <h3>Frameworks de Testing</h3>
+      <table>
+        <tr><th>Framework</th><th>Características</th><th>Uso típico</th></tr>
+        <tr><td>Google Test (gtest)</td><td>Maduro, rico en macros, mock integrado con GMock</td><td>Proyectos corporativos, proyectos open source grandes</td></tr>
+        <tr><td>Catch2</td><td>Header-only (v2), sintaxis BDD, sin macros extravagantes</td><td>Proyectos medianos, fácil integración</td></tr>
+        <tr><td>doctest</td><td>Extremadamente ligero, puede compartir header con producción</td><td>Proyectos donde el tiempo de compilación importa</td></tr>
+        <tr><td>Boost.Test</td><td>Parte del ecosistema Boost, muy completo</td><td>Proyectos que ya usan Boost</td></tr>
+      </table>
+
+<pre data-lang="C++"><code><span class="cm">// Ejemplo con Google Test</span>
+<span class="pp">#include</span> <span class="st">&lt;gtest/gtest.h&gt;</span>
+
+<span class="cm">// La función a testear</span>
+<span class="kw">int</span> <span class="fn">suma</span>(<span class="kw">int</span> a, <span class="kw">int</span> b) { <span class="kw">return</span> a + b; }
+
+<span class="cm">// Test fixture</span>
+<span class="kw">class</span> <span class="ty">SumaTest</span> : <span class="kw">public</span> <span class="ty">testing::Test</span> {};
+
+TEST(<span class="ty">SumaTest</span>, PositivosBasico) {
+    EXPECT_EQ(<span class="fn">suma</span>(<span class="nm">2</span>, <span class="nm">3</span>), <span class="nm">5</span>);
+    EXPECT_EQ(<span class="fn">suma</span>(<span class="nm">0</span>, <span class="nm">0</span>), <span class="nm">0</span>);
+}
+
+TEST(<span class="ty">SumaTest</span>, Negativos) {
+    EXPECT_EQ(<span class="fn">suma</span>(-<span class="nm">1</span>, -<span class="nm">1</span>), -<span class="nm">2</span>);
+    EXPECT_EQ(<span class="fn">suma</span>(-<span class="nm">5</span>, <span class="nm">3</span>), -<span class="nm">2</span>);
+}
+
+<span class="kw">int</span> <span class="fn">main</span>(<span class="kw">int</span> argc, <span class="kw">char</span>** argv) {
+    <span class="ty">testing::InitGoogleTest</span>(&amp;argc, argv);
+    <span class="kw">return</span> <span class="fn">RUN_ALL_TESTS</span>();
+}</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 25. ENTREVISTAS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="interviews">
+      <h2><span class="section-num">25</span>Preguntas de Entrevista</h2>
+      <div class="topic-divider"></div>
+
+      <p>Haz clic en cada pregunta para revelar la respuesta.</p>
+
+      <div class="interview-grid">
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Cuál es la diferencia entre <code>new</code> y <code>malloc</code>?</div>
+          <div class="iq-a"><code>malloc</code> es una función de C que solo asigna memoria bruta. <code>new</code> es un operador de C++ que asigna memoria <em>y</em> llama al constructor. <code>free</code> solo libera memoria; <code>delete</code> llama al destructor y luego libera. Mezclarlos (<code>malloc</code>+<code>delete</code> o <code>new</code>+<code>free</code>) es Undefined Behavior.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué es RAII y por qué importa?</div>
+          <div class="iq-a">Resource Acquisition Is Initialization: los recursos se adquieren en el constructor y se liberan en el destructor. Importa porque garantiza liberación de recursos incluso ante excepciones, elimina leaks, y hace el código exception-safe sin bloques <code>try/finally</code>.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Cuándo usar <code>shared_ptr</code> vs <code>unique_ptr</code>?</div>
+          <div class="iq-a"><code>unique_ptr</code> siempre que sea posible: ownership exclusivo, cero overhead. <code>shared_ptr</code> solo cuando el ownership genuinamente se comparte entre múltiples partes del código y no hay un dueño claro. <code>shared_ptr</code> tiene overhead de conteo atómico de referencias.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué es el Undefined Behavior y qué consecuencias tiene?</div>
+          <div class="iq-a">Comportamiento que el estándar de C++ no define. El compilador puede asumir que UB no ocurre y optimizar en base a esa suposición, produciendo código incorrecto de maneras difíciles de predecir. Ejemplos: desbordamiento de entero con signo, acceso fuera de bounds, data races, uso de variables no inicializadas.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué hace <code>std::move</code> realmente?</div>
+          <div class="iq-a"><code>std::move</code> es un cast a rvalue reference (<code>T&&</code>). No mueve nada por sí solo. Su propósito es "marcar" un valor como "está bien robarte los recursos". El movimiento real ocurre en el constructor o operador de asignación por movimiento del tipo correspondiente.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">Explica la Rule of Five</div>
+          <div class="iq-a">Si defines cualquiera de: destructor, copy constructor, copy assignment, move constructor, move assignment — debes considerar los cinco. Si necesitas un destructor custom (gestionas un recurso), la copia/movimiento generados por defecto casi siempre serán incorrectos (shallow copy del puntero).</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué <code>std::vector</code> es más rápido que <code>std::list</code> en la práctica?</div>
+          <div class="iq-a">Aunque la inserción en medio de <code>list</code> es O(1) vs O(n) de <code>vector</code>, en la práctica <code>vector</code> es más rápido porque sus elementos son contiguos en memoria. Los accesos secuenciales aprovechan el cache L1/L2. <code>list</code> genera cache misses en cada nodo. El costo de mover elementos en <code>vector</code> es generalmente menor que los misses de memoria de <code>list</code>.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Cuál es la diferencia entre un puntero y una referencia?</div>
+          <div class="iq-a">Un puntero puede ser nulo, puede apuntar a distintos objetos (se puede redirigir), y requiere sintaxis de desreferenciación (<code>*ptr</code>). Una referencia siempre apunta al mismo objeto, no puede ser nula, no puede redirigirse, y se accede con sintaxis normal. Las referencias son aliases; los punteros son variables que almacenan direcciones.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+      </div>
+
+      <div class="check-list" style="margin-top: 20px;">
+        <div class="check-list-title">Resumen — Lo que debes dominar para una entrevista Senior C++</div>
+        <ul>
+          <li><span class="cl-icon">📌</span>Modelo de memoria completo (stack, heap, BSS, data, text)</li>
+          <li><span class="cl-icon">📌</span>Diferencia entre compilación estática y dinámica</li>
+          <li><span class="cl-icon">📌</span>RAII y smart pointers</li>
+          <li><span class="cl-icon">📌</span>Move semantics y cuando usarlas</li>
+          <li><span class="cl-icon">📌</span>Templates, partial specialization y SFINAE/Concepts</li>
+          <li><span class="cl-icon">📌</span>STL: complejidad de operaciones y cuándo elegir cada contenedor</li>
+          <li><span class="cl-icon">📌</span>Concurrencia: data races, mutexes, atomics, memory order</li>
+          <li><span class="cl-icon">📌</span>Undefined Behavior: los 10 tipos más comunes</li>
+          <li><span class="cl-icon">📌</span>CPU cache: spatial/temporal locality, AoS vs SoA</li>
+          <li><span class="cl-icon">📌</span>Diseño de clases: const correctness, noexcept, Rule of 5</li>
+        </ul>
+      </div>
+
+    </section>
+
+  </div><!-- /content -->
+</main>
+
+<script>
+// Progress tracking
+const TODOS = Array.from(document.querySelectorAll('.toc-item[data-id]')).length;
+let done_count = 0;
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('cpp_module_progress') || '{}');
+    document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+      const id = item.dataset.id;
+      if (saved[id]) {
+        item.classList.add('done');
+        done_count++;
+      }
+    });
+    updateProgress();
+  } catch(e) {}
+}
+
+function saveProgress() {
+  const state = {};
+  document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+    if (item.classList.contains('done')) state[item.dataset.id] = true;
+  });
+  try { localStorage.setItem('cpp_module_progress', JSON.stringify(state)); } catch(e) {}
+}
+
+function updateProgress() {
+  const pct = TODOS > 0 ? Math.round((done_count / TODOS) * 100) : 0;
+  document.getElementById('toc-pct').textContent = pct + '%';
+  document.getElementById('toc-fill').style.width = pct + '%';
+  try {
+    if (window.parent && window.parent.TechAcademy) {
+      window.parent.TechAcademy.setModuleProgress('cpp', pct);
+    }
+  } catch(e) {}
+}
+
+// TOC click — mark as done when navigating
+document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+  item.addEventListener('click', () => {
+    if (!item.classList.contains('done')) {
+      item.classList.add('done');
+      done_count++;
+      saveProgress();
+      updateProgress();
+    }
+    closeToc();
+    highlightActive(item);
+  });
+});
+
+function highlightActive(el) {
+  document.querySelectorAll('.toc-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function markAllDone() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(item => item.classList.add('done'));
+  done_count = TODOS;
+  saveProgress();
+  updateProgress();
+}
+
+function resetProgress() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(item => item.classList.remove('done'));
+  done_count = 0;
+  try { localStorage.removeItem('cpp_module_progress'); } catch(e) {}
+  updateProgress();
+}
+
+// Theme
+function toggleTheme() {
+  const html = document.documentElement;
+  const curr = html.getAttribute('data-theme');
+  html.setAttribute('data-theme', curr === 'dark' ? 'light' : 'dark');
+  try { localStorage.setItem('theme', curr === 'dark' ? 'light' : 'dark'); } catch(e) {}
+}
+
+function loadTheme() {
+  try {
+    const t = localStorage.getItem('theme');
+    if (t) document.documentElement.setAttribute('data-theme', t);
+  } catch(e) {}
+}
+
+// Sidebar mobile
+function openToc() {
+  document.getElementById('toc').classList.add('open');
+  document.getElementById('toc-overlay').classList.add('show');
+}
+function closeToc() {
+  document.getElementById('toc').classList.remove('open');
+  document.getElementById('toc-overlay').classList.remove('show');
+}
+
+// Interview cards
+function toggleIQ(card) {
+  card.classList.toggle('open');
+  const toggle = card.querySelector('.iq-toggle');
+  toggle.textContent = card.classList.contains('open') ? '▼ Ocultar' : '▶ Ver respuesta';
+}
+
+// Intersection Observer for TOC active state
+const sections = document.querySelectorAll('.topic-section[id]');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      document.querySelectorAll('.toc-item').forEach(item => {
+        item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+
+sections.forEach(s => observer.observe(s));
+
+// Init
+loadTheme();
+loadProgress();
+</script>
+</body>
+</html>

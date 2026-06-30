@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechAcademy Pro — Centro de Conocimiento Técnico</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap');
+
+  :root[data-theme="dark"] {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #0f0f1a;
+    --bg-card: #12121e;
+    --bg-hover: #1a1a2e;
+    --border: #1e1e35;
+    --border-accent: #2a2a4a;
+    --text-primary: #e8e8f0;
+    --text-secondary: #8888aa;
+    --text-muted: #44445a;
+    --accent-primary: #5b5bff;
+    --accent-secondary: #00d4ff;
+    --accent-green: #00e676;
+    --accent-orange: #ff6b35;
+    --accent-red: #ff4757;
+    --accent-purple: #bf5af2;
+    --accent-yellow: #ffd60a;
+    --glow: rgba(91,91,255,0.15);
+    --sidebar-w: 280px;
+  }
+
+  :root[data-theme="light"] {
+    --bg-primary: #f4f4f8;
+    --bg-secondary: #ffffff;
+    --bg-card: #ffffff;
+    --bg-hover: #eeeef8;
+    --border: #dddde8;
+    --border-accent: #c8c8e0;
+    --text-primary: #0f0f1a;
+    --text-secondary: #555570;
+    --text-muted: #aaaacc;
+    --accent-primary: #4040ee;
+    --accent-secondary: #0088cc;
+    --accent-green: #00aa55;
+    --accent-orange: #dd5500;
+    --accent-red: #cc2233;
+    --accent-purple: #8833cc;
+    --accent-yellow: #cc9900;
+    --glow: rgba(64,64,238,0.08);
+    --sidebar-w: 280px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    display: flex;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  /* ===== SIDEBAR ===== */
+  #sidebar {
+    width: var(--sidebar-w);
+    min-height: 100vh;
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    z-index: 100;
+    overflow-y: auto;
+    transition: transform 0.3s ease, background 0.3s;
+  }
+
+  .sidebar-logo {
+    padding: 24px 20px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo-mark {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--accent-primary);
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-icon {
+    width: 32px; height: 32px;
+    background: var(--accent-primary);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; color: #fff;
+    flex-shrink: 0;
+  }
+
+  .logo-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  /* Search */
+  .sidebar-search {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .search-wrap {
+    position: relative;
+  }
+
+  .search-wrap input {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px 8px 34px;
+    font-size: 13px;
+    color: var(--text-primary);
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-wrap input:focus { border-color: var(--accent-primary); }
+  .search-wrap input::placeholder { color: var(--text-muted); }
+
+  .search-icon {
+    position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+    color: var(--text-muted); font-size: 14px;
+    pointer-events: none;
+  }
+
+  /* Nav */
+  .sidebar-nav { padding: 12px 8px; flex: 1; }
+
+  .nav-section-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 8px 12px 4px;
+    margin-top: 8px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 13.5px;
+    font-weight: 400;
+    transition: all 0.15s;
+    position: relative;
+    margin-bottom: 1px;
+  }
+
+  .nav-item:hover { background: var(--bg-hover); color: var(--text-primary); }
+  .nav-item.active { background: var(--glow); color: var(--accent-primary); font-weight: 500; }
+  .nav-item.active::before {
+    content: '';
+    position: absolute; left: 0; top: 20%; height: 60%; width: 3px;
+    background: var(--accent-primary); border-radius: 0 3px 3px 0;
+  }
+
+  .nav-icon { width: 18px; height: 18px; flex-shrink: 0; font-size: 16px; text-align: center; }
+
+  .nav-badge {
+    margin-left: auto;
+    background: var(--bg-hover);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 10px;
+    padding: 1px 7px;
+    color: var(--text-muted);
+  }
+
+  .nav-badge.new { background: var(--accent-primary); color: #fff; border-color: transparent; }
+
+  .nav-progress {
+    margin-left: auto;
+    font-size: 10px;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Progress mini bar */
+  .nav-item .mini-bar {
+    position: absolute; bottom: 4px; left: 42px; right: 12px;
+    height: 2px; background: var(--border); border-radius: 2px; overflow: hidden;
+  }
+  .nav-item .mini-bar-fill {
+    height: 100%; border-radius: 2px;
+    background: var(--accent-primary);
+    transition: width 0.4s ease;
+  }
+
+  /* Sidebar footer */
+  .sidebar-footer {
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .theme-toggle {
+    display: flex; align-items: center; gap: 6px;
+    cursor: pointer;
+    font-size: 12px; color: var(--text-secondary);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px; padding: 5px 12px;
+    transition: all 0.2s;
+  }
+  .theme-toggle:hover { border-color: var(--accent-primary); color: var(--text-primary); }
+
+  /* ===== MAIN ===== */
+  #main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    min-height: 100vh;
+    padding: 0;
+    transition: margin-left 0.3s;
+  }
+
+  /* Topbar */
+  #topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+    padding: 0 28px;
+    height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .topbar-left { display: flex; align-items: center; gap: 12px; }
+
+  .topbar-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 17px;
+    color: var(--text-primary);
+  }
+
+  .topbar-breadcrumb {
+    font-size: 12px; color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .topbar-right { display: flex; align-items: center; gap: 12px; }
+
+  .topbar-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .topbar-btn:hover { border-color: var(--accent-primary); color: var(--text-primary); }
+
+  .hamburger {
+    display: none;
+    background: none; border: none;
+    cursor: pointer; color: var(--text-secondary);
+    font-size: 20px; padding: 4px;
+  }
+
+  /* ===== CONTENT ===== */
+  #content { padding: 28px; }
+
+  /* Global progress */
+  .global-progress-bar {
+    height: 3px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+  .global-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+    border-radius: 3px;
+    width: 0%;
+    transition: width 0.6s ease;
+  }
+
+  /* Stats row */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+
+  .stat-card:hover { border-color: var(--border-accent); transform: translateY(-1px); }
+
+  .stat-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  }
+  .stat-card:nth-child(1)::before { background: var(--accent-primary); }
+  .stat-card:nth-child(2)::before { background: var(--accent-secondary); }
+  .stat-card:nth-child(3)::before { background: var(--accent-green); }
+  .stat-card:nth-child(4)::before { background: var(--accent-orange); }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .stat-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-sub { font-size: 12px; color: var(--text-secondary); }
+
+  .stat-icon {
+    position: absolute; right: 18px; top: 18px;
+    font-size: 28px; opacity: 0.15;
+  }
+
+  /* Modules grid */
+  .section-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 18px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px; font-weight: 700;
+    color: var(--text-primary);
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .section-title::before {
+    content: '';
+    width: 4px; height: 16px;
+    background: var(--accent-primary);
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  .section-action {
+    font-size: 12px; color: var(--accent-primary);
+    cursor: pointer; text-decoration: none;
+  }
+
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .module-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .module-card:hover {
+    border-color: var(--border-accent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+  }
+
+  .module-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--glow) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .module-card:hover::after { opacity: 1; }
+
+  .module-top {
+    display: flex; align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .module-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .module-status {
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .status-active { background: rgba(0,230,118,0.1); color: var(--accent-green); border: 1px solid rgba(0,230,118,0.25); }
+  .status-progress { background: rgba(91,91,255,0.1); color: var(--accent-primary); border: 1px solid rgba(91,91,255,0.25); }
+  .status-locked { background: rgba(136,136,170,0.1); color: var(--text-muted); border: 1px solid var(--border); }
+
+  .module-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px; font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--text-primary);
+  }
+
+  .module-desc {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+
+  .module-meta {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 11px; color: var(--text-muted);
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .module-meta span { display: flex; align-items: center; gap: 4px; }
+
+  .module-progress-track {
+    height: 3px; background: var(--border);
+    border-radius: 3px; overflow: hidden;
+  }
+
+  .module-progress-fill {
+    height: 100%; border-radius: 3px;
+    transition: width 0.5s ease;
+  }
+
+  .module-tags {
+    display: flex; flex-wrap: wrap; gap: 5px;
+    margin-top: 12px;
+  }
+
+  .tag {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--bg-hover);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Checklist Panel */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+
+  .panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    overflow: hidden;
+  }
+
+  .panel-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .panel-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px; font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .panel-badge {
+    font-size: 11px;
+    padding: 2px 10px;
+    border-radius: 20px;
+    background: var(--bg-hover);
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Checklist */
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text-secondary);
+    transition: color 0.15s;
+    user-select: none;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li:hover { color: var(--text-primary); }
+  .checklist li.done { color: var(--text-muted); text-decoration: line-through; }
+
+  .check-box {
+    width: 16px; height: 16px;
+    border: 1.5px solid var(--border-accent);
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    font-size: 10px;
+  }
+  .checklist li.done .check-box {
+    background: var(--accent-green);
+    border-color: var(--accent-green);
+    color: #fff;
+  }
+
+  /* Bookmarks */
+  .bookmark-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .bookmark-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 12px;
+    background: var(--bg-hover);
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 13px;
+    transition: all 0.15s;
+    border: 1px solid transparent;
+  }
+
+  .bookmark-item:hover { border-color: var(--border-accent); color: var(--text-primary); }
+
+  .bookmark-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .bookmark-module { font-size: 10px; color: var(--text-muted); margin-left: auto; font-family: 'JetBrains Mono', monospace; }
+
+  /* Activity timeline */
+  .timeline { position: relative; padding-left: 20px; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 5px; top: 0; bottom: 0;
+    width: 1px; background: var(--border);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 16px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute; left: -17px; top: 5px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent-primary);
+    border: 2px solid var(--bg-card);
+  }
+
+  .timeline-item:last-child { padding-bottom: 0; }
+
+  .timeline-title { color: var(--text-primary); font-weight: 500; margin-bottom: 2px; }
+  .timeline-time { font-size: 11px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+
+  /* Quick access shortcuts */
+  .shortcuts-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+
+  .shortcut {
+    background: var(--bg-hover);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 10px;
+    text-align: center;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 11.5px;
+    transition: all 0.15s;
+    display: flex; flex-direction: column; align-items: center; gap: 7px;
+  }
+  .shortcut:hover { border-color: var(--accent-primary); color: var(--accent-primary); transform: translateY(-1px); }
+  .shortcut-icon { font-size: 22px; }
+
+  /* Floating action button */
+  .fab {
+    position: fixed; bottom: 28px; right: 28px;
+    width: 48px; height: 48px;
+    background: var(--accent-primary);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; box-shadow: 0 4px 20px rgba(91,91,255,0.4);
+    font-size: 20px; color: #fff;
+    transition: all 0.2s;
+    border: none;
+    z-index: 200;
+  }
+  .fab:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(91,91,255,0.5); }
+
+  /* Search overlay */
+  #search-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 500;
+    display: flex; align-items: flex-start; justify-content: center;
+    padding-top: 80px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.2s;
+    backdrop-filter: blur(4px);
+  }
+  #search-overlay.open { opacity: 1; pointer-events: all; }
+
+  .search-modal {
+    width: 620px; max-width: 90vw;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-accent);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 32px 64px rgba(0,0,0,0.5);
+    transform: translateY(-10px);
+    transition: transform 0.2s;
+  }
+  #search-overlay.open .search-modal { transform: translateY(0); }
+
+  .search-modal-input {
+    display: flex; align-items: center; gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .search-modal-input input {
+    flex: 1; background: none; border: none;
+    font-size: 16px; color: var(--text-primary);
+    font-family: inherit; outline: none;
+  }
+
+  .search-modal-input input::placeholder { color: var(--text-muted); }
+
+  .search-results { max-height: 400px; overflow-y: auto; padding: 8px; }
+
+  .search-result-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 12px; border-radius: 8px;
+    cursor: pointer; text-decoration: none;
+    color: var(--text-secondary); font-size: 13.5px;
+    transition: background 0.15s;
+  }
+  .search-result-item:hover { background: var(--bg-hover); color: var(--text-primary); }
+  .search-result-module { font-size: 11px; color: var(--text-muted); margin-left: auto; }
+
+  .search-empty {
+    text-align: center; padding: 32px;
+    color: var(--text-muted); font-size: 13px;
+  }
+
+  .search-kbd {
+    display: flex; align-items: center; gap: 8px;
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    font-size: 11px; color: var(--text-muted);
+  }
+
+  kbd {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 4px; padding: 2px 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+  }
+
+  /* Notification toast */
+  #toast {
+    position: fixed; bottom: 90px; right: 28px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-accent);
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-size: 13px; color: var(--text-primary);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    transform: translateY(20px); opacity: 0;
+    transition: all 0.3s;
+    z-index: 300;
+    max-width: 280px;
+    pointer-events: none;
+  }
+  #toast.show { transform: translateY(0); opacity: 1; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border-accent); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    #sidebar { transform: translateX(-100%); }
+    #sidebar.open { transform: translateX(0); }
+    #main { margin-left: 0; }
+    .hamburger { display: block; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .two-col, .three-col { grid-template-columns: 1fr; }
+    .shortcuts-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 600px) {
+    #content { padding: 16px; }
+    .stats-grid { grid-template-columns: 1fr; }
+    .modules-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Highlight search */
+  mark { background: rgba(91,91,255,0.25); color: var(--accent-primary); padding: 0 2px; border-radius: 2px; }
+
+  /* Animated gradient border on hover for module cards */
+  @keyframes borderPulse {
+    0% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+    100% { opacity: 0.4; }
+  }
+
+  /* Welcome banner */
+  .welcome-banner {
+    background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-hover) 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .welcome-banner::before {
+    content: '';
+    position: absolute; right: -40px; top: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
+  }
+
+  .welcome-text h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px; font-weight: 800;
+    margin-bottom: 6px;
+    background: linear-gradient(90deg, var(--text-primary), var(--text-secondary));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .welcome-text p { font-size: 13.5px; color: var(--text-secondary); max-width: 480px; line-height: 1.5; }
+
+  .welcome-cta {
+    background: var(--accent-primary);
+    color: #fff;
+    border: none; border-radius: 10px;
+    padding: 10px 22px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer; font-family: inherit;
+    white-space: nowrap;
+    text-decoration: none;
+    display: flex; align-items: center; gap: 6px;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    margin-left: 20px;
+  }
+  .welcome-cta:hover { background: var(--accent-secondary); transform: translateY(-1px); }
+
+  /* Favorites section */
+  .fav-empty {
+    text-align: center; padding: 24px;
+    color: var(--text-muted); font-size: 13px;
+  }
+
+  /* Code font helper */
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* Color helpers for module icons */
+  .ic-cpp  { background: rgba(0,124,255,0.1); }
+  .ic-cs   { background: rgba(91,91,255,0.1); }
+  .ic-back { background: rgba(0,212,255,0.1); }
+  .ic-db   { background: rgba(0,230,118,0.1); }
+  .ic-sec  { background: rgba(255,71,87,0.1); }
+  .ic-emb  { background: rgba(255,107,53,0.1); }
+  .ic-aud  { background: rgba(191,90,242,0.1); }
+  .ic-arch { background: rgba(255,214,10,0.1); }
+  .ic-dev  { background: rgba(0,212,255,0.1); }
+  .ic-proj { background: rgba(0,230,118,0.1); }
+  .ic-res  { background: rgba(136,136,170,0.1); }
+
+  /* Overlay backdrop for mobile sidebar */
+  #sidebar-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 99;
+  }
+
+  @media (max-width: 900px) {
+    #sidebar-overlay.show { display: block; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">
+      <div class="logo-icon">⚡</div>
+      <div>
+        <div>TechAcademy</div>
+        <div class="logo-sub">Centro de Conocimiento</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-search">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="sidebar-search-input" placeholder="Buscar en módulos..." autocomplete="off">
+    </div>
+  </div>
+
+  <nav class="sidebar-nav" id="sidebar-nav">
+    <div class="nav-section-label">Plataforma</div>
+
+    <a href="#" class="nav-item active" data-section="dashboard">
+      <span class="nav-icon">🏠</span>
+      Dashboard
+    </a>
+
+    <a href="#" class="nav-item" data-section="favorites">
+      <span class="nav-icon">⭐</span>
+      Favoritos
+      <span class="nav-badge" id="fav-count">0</span>
+    </a>
+
+    <a href="#" class="nav-item" data-section="bookmarks">
+      <span class="nav-icon">🔖</span>
+      Marcadores
+    </a>
+
+    <a href="#" class="nav-item" data-section="progress">
+      <span class="nav-icon">📊</span>
+      Mi Progreso
+    </a>
+
+    <div class="nav-section-label">Módulos de Estudio</div>
+
+    <a href="modules/cpp-module.html" class="nav-item" data-module="cpp">
+      <span class="nav-icon">⚙️</span>
+      C / C++
+      <span class="nav-progress mono" id="prog-cpp">0%</span>
+    </a>
+
+    <a href="modules/csharp-module.html" class="nav-item" data-module="csharp">
+      <span class="nav-icon">🔷</span>
+      C# / .NET
+      <span class="nav-progress mono" id="prog-csharp">0%</span>
+    </a>
+
+    <a href="modules/backend-module.html" class="nav-item" data-module="backend">
+      <span class="nav-icon">🖥️</span>
+      Backend
+      <span class="nav-progress mono" id="prog-backend">0%</span>
+    </a>
+
+    <a href="modules/databases-module.html" class="nav-item" data-module="databases">
+      <span class="nav-icon">🗄️</span>
+      Bases de Datos
+      <span class="nav-progress mono" id="prog-databases">0%</span>
+    </a>
+
+    <a href="modules/cybersecurity-module.html" class="nav-item" data-module="cybersecurity">
+      <span class="nav-icon">🛡️</span>
+      Ciberseguridad
+      <span class="nav-progress mono" id="prog-cybersecurity">0%</span>
+    </a>
+
+    <a href="modules/embedded-module.html" class="nav-item" data-module="embedded">
+      <span class="nav-icon">🔌</span>
+      Embebidos / IoT
+      <span class="nav-progress mono" id="prog-embedded">0%</span>
+    </a>
+
+    <a href="modules/audio-midi-module.html" class="nav-item" data-module="audio">
+      <span class="nav-icon">🎵</span>
+      Audio & MIDI
+      <span class="nav-progress mono" id="prog-audio">0%</span>
+    </a>
+
+    <a href="modules/architecture-module.html" class="nav-item" data-module="architecture">
+      <span class="nav-icon">🏗️</span>
+      Arquitectura
+      <span class="nav-progress mono" id="prog-architecture">0%</span>
+    </a>
+
+    <a href="modules/devops-module.html" class="nav-item" data-module="devops">
+      <span class="nav-icon">🚀</span>
+      DevOps
+      <span class="nav-progress mono" id="prog-devops">0%</span>
+    </a>
+
+    <a href="modules/projects-module.html" class="nav-item" data-module="projects">
+      <span class="nav-icon">📁</span>
+      Proyectos
+      <span class="nav-progress mono" id="prog-projects">0%</span>
+    </a>
+
+    <a href="modules/resources-module.html" class="nav-item" data-module="resources">
+      <span class="nav-icon">📚</span>
+      Recursos
+    </a>
+
+    <div class="nav-section-label">Herramientas</div>
+
+    <a href="#" class="nav-item" data-section="search-global" id="open-search-btn">
+      <span class="nav-icon">🔍</span>
+      Búsqueda Global
+      <kbd style="margin-left:auto; font-size:10px; background: var(--bg-card); border: 1px solid var(--border); border-radius:3px; padding: 1px 5px; color: var(--text-muted);">Ctrl+K</kbd>
+    </a>
+
+    <a href="#" class="nav-item" data-section="notes">
+      <span class="nav-icon">📝</span>
+      Mis Notas
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <button class="theme-toggle" onclick="toggleTheme()">
+      <span id="theme-icon">☀️</span>
+      <span id="theme-label">Modo Claro</span>
+    </button>
+    <span style="font-size:11px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">v1.0</span>
+  </div>
+</aside>
+
+<!-- Sidebar overlay for mobile -->
+<div id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<!-- MAIN -->
+<main id="main">
+  <!-- Topbar -->
+  <header id="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="toggleSidebar()">☰</button>
+      <div>
+        <div class="topbar-title">Dashboard</div>
+        <div class="topbar-breadcrumb">TechAcademy Pro <span style="opacity:0.4">›</span> Inicio</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="topbar-btn" onclick="openSearch()">🔍 Buscar <kbd>Ctrl+K</kbd></button>
+      <button class="topbar-btn" onclick="resetProgress()" title="Reiniciar progreso">↺ Reset</button>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <div id="content">
+
+    <!-- Global progress bar -->
+    <div class="global-progress-bar">
+      <div class="global-progress-fill" id="global-progress-fill"></div>
+    </div>
+
+    <!-- Welcome banner -->
+    <div class="welcome-banner">
+      <div class="welcome-text">
+        <h1>Centro de Conocimiento Técnico</h1>
+        <p>Plataforma profesional de aprendizaje técnico. Domina C++, C#, Backend, Bases de Datos, Ciberseguridad, Embebidos, Audio/MIDI, Arquitectura y DevOps desde teoría profunda hasta implementación real.</p>
+      </div>
+      <a href="modules/cpp-module.html" class="welcome-cta">Comenzar → C++</a>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📚</div>
+        <div class="stat-label">Módulos Totales</div>
+        <div class="stat-value">11</div>
+        <div class="stat-sub">Especializaciones técnicas</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-label">Temas Completados</div>
+        <div class="stat-value" id="stat-completed">0</div>
+        <div class="stat-sub">De <span id="stat-total">0</span> totales</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📈</div>
+        <div class="stat-label">Progreso Global</div>
+        <div class="stat-value" id="stat-percent">0%</div>
+        <div class="stat-sub">Del plan de estudios</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⭐</div>
+        <div class="stat-label">Favoritos</div>
+        <div class="stat-value" id="stat-favs">0</div>
+        <div class="stat-sub">Guardados para revisar</div>
+      </div>
+    </div>
+
+    <!-- Quick access shortcuts -->
+    <div class="section-header">
+      <div class="section-title">Accesos Rápidos</div>
+    </div>
+    <div class="shortcuts-grid" style="margin-bottom: 28px;">
+      <a href="modules/cpp-module.html#pointers" class="shortcut">
+        <div class="shortcut-icon">🎯</div>
+        <div>Punteros C++</div>
+      </a>
+      <a href="modules/databases-module.html#acid" class="shortcut">
+        <div class="shortcut-icon">🔐</div>
+        <div>ACID en BD</div>
+      </a>
+      <a href="modules/backend-module.html#cleanarch" class="shortcut">
+        <div class="shortcut-icon">🏗️</div>
+        <div>Clean Architecture</div>
+      </a>
+      <a href="modules/cybersecurity-module.html#owasp" class="shortcut">
+        <div class="shortcut-icon">🛡️</div>
+        <div>OWASP Top 10</div>
+      </a>
+      <a href="modules/devops-module.html#docker" class="shortcut">
+        <div class="shortcut-icon">🐳</div>
+        <div>Docker</div>
+      </a>
+      <a href="modules/csharp-module.html#gc" class="shortcut">
+        <div class="shortcut-icon">♻️</div>
+        <div>GC en .NET</div>
+      </a>
+      <a href="modules/embedded-module.html#rtos" class="shortcut">
+        <div class="shortcut-icon">⚡</div>
+        <div>FreeRTOS</div>
+      </a>
+      <a href="modules/audio-midi-module.html#fft" class="shortcut">
+        <div class="shortcut-icon">🎛️</div>
+        <div>FFT & DSP</div>
+      </a>
+    </div>
+
+    <!-- Modules grid -->
+    <div class="section-header">
+      <div class="section-title">Módulos de Estudio</div>
+      <span class="section-action" id="filter-all" onclick="filterModules('all')">Ver todos</span>
+    </div>
+
+    <div class="modules-grid" id="modules-grid">
+
+      <!-- C++ -->
+      <a href="modules/cpp-module.html" class="module-card" data-module="cpp" data-tags="c++ c punteros memoria templates stl concurrencia">
+        <div class="module-top">
+          <div class="module-icon ic-cpp">⚙️</div>
+          <span class="module-status status-active">Disponible</span>
+        </div>
+        <div class="module-title">C / C++</div>
+        <div class="module-desc">Historia, paradigmas, gestión de memoria, punteros, RAII, templates, STL, concurrencia, performance y arquitectura de sistemas.</div>
+        <div class="module-meta">
+          <span>📖 42 temas</span>
+          <span>⏱️ ~80h</span>
+          <span>🎯 Avanzado</span>
+        </div>
+        <div class="module-progress-track">
+          <div class="module-progress-fill" id="mfill-cpp" style="width:0%; background: var(--accent-primary);"></div>
+        </div>
+        <div class="module-tags">
+          <span class="tag">C++23</span>
+          <span class="tag">STL</span>
+          <span class="tag">RAII</span>
+          <span class="tag">Templates</span>
+          <span class="tag">Concurrency</span>
+        </div>
+      </a>
+
+      <!-- C# -->
+      <a href="modules/csharp-module.html" class="module-card" data-module="csharp" data-tags="csharp dotnet clr jit gc linq async threading">
+        <div class="module-top">
+          <div class="module-icon ic-cs">🔷</div>
+          <span class="module-status status-active">Disponible</span>
+        </div>
+        <div class="module-title">C# / .NET</div>
+        <div class="module-desc">CLR, JIT, AOT, Garbage Collector, Delegates, Events, LINQ, Generics, Reflection, DI, Async/Await, TPL y arquitectura .NET moderna.</div>
+        <div class="module-meta">
+          <span>📖 38 temas</span>
+          <span>⏱️ ~65h</span>
+          <span>🎯 Intermedio–Avanzado</span>
+        </div>
+        <div class="module-progress-track">
+          <div class="module-progress-fill" id="mfill-csharp" style="width:0%; background: #5b5bff;"></div>
+        </div>
+        <div class="module-tags">
+          <span class="tag">.NET 8</span>
+          <span class="tag">LINQ</span>
+          <span class="tag">Async/Await</span>
+          <span class="tag">TPL</span>
+          <span class="tag">Reflection</span>
+        </div>
+      </a>
+
+      <!-- Backend -->
+      <a href="modules/backend-module.html" class="module-card" data-module="backend" data-tags="aspnet backend api rest jwt oauth2 microservices cqrs ddd">
+        <div class="module-top">
+          <div class="module-icon ic-back">🖥️</div>
+          <span class="module-status status-active">Disponible</span>
+        </div>
+        <div class="module-title">Backend Profesional</div>
+        <div class="module-desc">ASP.NET Core, EF Core, REST, JWT, OAuth2, MediatR, RabbitMQ, Kafka, gRPC, Clean Architecture, CQRS, DDD y microservicios.</div>
+        <div class="module-meta">
+          <span>📖 45 temas</span>
+          <span>⏱️ ~90h</span>
+          <span>🎯 Profesional</span>
+        </div>
+        <div class="module-progress-track">
+          <div class="module-progress-fill" id="mfill-backend" style="width:0%; background: var(--accent-secondary);"></div>
+        </div>
+        <div class="module-tags">
+          <span class="tag">ASP.NET Core</span>
+          <span class="tag">EF Core</span>
+          <span class="tag">Kafka</span>
+          <span class="tag">gRPC</span>
+          <span class="tag">Clean Arch</span>
+        </div>
+      </a>
+
+      <!-- Databases -->
+      <a href="modules/databases-module.html" class="module-card" data-module="databases" data-tags="sql postgresql mysql mongodb redis nosql acid cap transacciones índices">
+        <div class="module-top">
+          <div class="module-icon ic-db">🗄️</div>
+          <span class="module-status status-active">Disponible</span>
+        </div>
+        <div class="module-title">Bases de Datos</div>
+        <div class="module-desc">Álgebra relacional, normalización, ACID, CAP, MVCC, índices, Query Planner, PostgreSQL, MongoDB, Redis y administración avanzada.</div>
+        <div class="module-meta">
+          <span>📖 36 temas</span>
+          <span>⏱️ ~55h</span>
+          <span>🎯 Intermedio–Avanzado</span>
+        </div>
+        <div class="module-progress-track">
+          <div class="module-progress-fill" id="mfill-databases" style="width:0%; background: var(--accent-green);"></div>
+        </div>
+        <div class="module-tags">
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">MongoDB</span>
+          <span class="tag">Redis</span>
+          <span class="tag">ACID</span>
+          <span class="tag">MVCC</span>
+        </div>
+      </a>
+
+      <!-- Cybersecurity -->
+      <a href="modules/cybersecurity-module.html" class="module-card" data-module="cybersecurity" data-tags="seguridad owasp criptografía tls jwt oauth hardening">
+        <div class="module-top">
+          <div class="module-icon ic-sec">🛡️</div>
+          <span class="module-status status-active">Disponible</span>
+        </div>
+        <div class="module-title">Ciberseguridad</div>
+        <div class="module-desc">OWASP Top 10, criptografía, PKI, TLS, Threat Modeling, hardening de infraestructura, seguridad en APIs y auditorías.</div>
+        <div class="module-meta">
+          <span>📖 32 temas</span>
+          <span>⏱️ ~50h</span>
+          <span>🎯 Defensivo</span>
+        </div>
+        <div class="module-progress-track">
+          <div class="module-progress-fill" id="mfill-cybersecurity" style="width:0%; background: var(--accent-red);"></div>
+        </div>
+        <div class="module-tags">
+          <span class="tag">OWASP</span>
+          <span class="tag">Criptografía</span>
+          <span class="tag">TLS</span>
+          <span class="tag">PKI</span>
+          <span class="tag">Hardening</span>
+        </div>
+      </a>
+
+      <!-- Embedded -->
+      <a href="modules/embedded-module.html" class="module-card" data-module="embedded" data-tags="embedded arm esp32 stm32 freertos uart spi i2c ble mqtt iot">
+        <div class="module-top">
+          <div class="module-icon ic-emb">🔌</div>
+          <span class="module-status status-active">Disponible</span>
+        </div>
+        <div class="module-title">Sistemas Embebidos / IoT</div>
+        <div class="module-desc">Electrónica básica, ARM, ESP32, STM32, RP2040, FreeRTOS, protocolos de comunicación, BLE, WiFi, MQTT y arquitecturas IoT.</div>
+        <div class="module-meta">
+          <span>📖 34 temas</span>
+          <span>⏱️ ~60h</span>
+          <span>🎯 Especializado</span>
+        </div>
+        <div class="module-progress-track">
+          <div class="module-progress-fill" id="mfill-embedded" style="width:0%; background: var(--accent-orange);"></div>
+        </div>
+        <div class="module-tags">
+          <span class="tag">ESP32</span>
+          <span class="tag">STM32</span>
+          <span class="tag">FreeRTOS</span>
+          <span class="tag">MQTT</span>
+          <span class="tag">BLE</span>
+        </div>
+      </a>
+
+      <!-- Audio -->
+      <a href="modules/audio-midi-module.html" class="module-card" data-module="audio" data-tags="dsp audio midi vst3 juce fft nyquist sampling filtros">
+        <div class="module-top">
+          <div class="module-icon ic-aud">🎵</div>
+          <span class="module-status status-active">Disponible</span>
+        </div>
+        <div class="module-title">Audio & MIDI</div>
+        <div class="module-desc">DSP, Sampling, Nyquist, Aliasing, FFT, Filtros digitales, JUCE, VST3, audio en tiempo real, MIDI 2.0 y desarrollo de plugins.</div>
+        <div class="module-meta">
+          <span>📖 30 temas</span>
+          <span>⏱️ ~45h</span>
+          <span>🎯 Especializado</span>
+        </div>
+        <div class="module-progress-track">
+          <div class="module-progress-fill" id="mfill-audio" style="width:0%; background: var(--accent-purple);"></div>
+        </div>
+        <div class="module-tags">
+          <span class="tag">DSP</span>
+          <span class="tag">JUCE</span>
+          <span class="tag">VST3</span>
+          <span class="tag">MIDI 2.0</span>
+          <span class="tag">FFT</span>
+        </div>
+      </a>
+
+      <!-- Architecture -->
+      <a href="modules/architecture-module.html" class="module-card" data-module="architecture" data-tags="solid gof ddd cqrs clean architecture hexagonal event sourcing patrones">
+        <div class="module-top">
+          <div class="module-icon ic-arch">🏗️</div>
+          <span class="module-status status-active">Disponible</span>
+        </div>
+        <div class="module-title">Arquitectura de Software</div>
+        <div class="module-desc">SOLID, GRASP, GoF Design Patterns, DDD, Clean Architecture, Hexagonal, Onion, CQRS, Event Sourcing y patrones empresariales.</div>
+        <div class="module-meta">
+          <span>📖 28 temas</span>
+          <span>⏱️ ~40h</span>
+          <span>🎯 Profesional</span>
+        </div>
+        <div class="module-progress-track">
+          <div class="module-progress-fill" id="mfill-architecture" style="width:0%; background: var(--accent-yellow);"></div>
+        </div>
+        <div class="module-tags">
+          <span class="tag">SOLID</span>
+          <span class="tag">GoF</span>
+          <span class="tag">DDD</span>
+          <span class="tag">CQRS</span>
+          <span class="tag">Event Sourcing</span>
+        </div>
+      </a>
+
+      <!-- DevOps -->
+      <a href="modules/devops-module.html" class="module-card" data-module="devops" data-tags="docker git cicd nginx linux observabilidad prometheus grafana">
+        <div class="module-top">
+          <div class="module-icon ic-dev">🚀</div>
+          <span class="module-status status-active">Disponible</span>
+        </div>
+        <div class="module-title">DevOps</div>
+        <div class="module-desc">Git, GitFlow, Docker, Docker Compose, Linux, Nginx, CI/CD, Observabilidad, Prometheus, Grafana, OpenTelemetry y deploy profesional.</div>
+        <div class="module-meta">
+          <span>📖 33 temas</span>
+          <span>⏱️ ~55h</span>
+          <span>🎯 Operacional</span>
+        </div>
+        <div class="module-progress-track">
+          <div class="module-progress-fill" id="mfill-devops" style="width:0%; background: var(--accent-secondary);"></div>
+        </div>
+        <div class="module-tags">
+          <span class="tag">Docker</span>
+          <span class="tag">Git</span>
+          <span class="tag">CI/CD</span>
+          <span class="tag">Prometheus</span>
+          <span class="tag">Grafana</span>
+        </div>
+      </a>
+
+      <!-- Projects -->
+      <a href="modules/projects-module.html" class="module-card" data-module="projects" data-tags="proyectos práctica implementación full stack sistema">
+        <div class="module-top">
+          <div class="module-icon ic-proj">📁</div>
+          <span class="module-status status-active">Disponible</span>
+        </div>
+        <div class="module-title">Proyectos Prácticos</div>
+        <div class="module-desc">Proyectos completos desde nivel inicial hasta profesional, con arquitectura definida, roadmap, checklist, testing, seguridad y deploy.</div>
+        <div class="module-meta">
+          <span>📖 16 proyectos</span>
+          <span>⏱️ Variable</span>
+          <span>🎯 Todos los niveles</span>
+        </div>
+        <div class="module-progress-track">
+          <div class="module-progress-fill" id="mfill-projects" style="width:0%; background: var(--accent-green);"></div>
+        </div>
+        <div class="module-tags">
+          <span class="tag">Inicial</span>
+          <span class="tag">Intermedio</span>
+          <span class="tag">Avanzado</span>
+          <span class="tag">Profesional</span>
+        </div>
+      </a>
+
+      <!-- Resources -->
+      <a href="modules/resources-module.html" class="module-card" data-module="resources" data-tags="recursos libros herramientas referencias cheatsheet">
+        <div class="module-top">
+          <div class="module-icon ic-res">📚</div>
+          <span class="module-status status-active">Disponible</span>
+        </div>
+        <div class="module-title">Recursos & Referencias</div>
+        <div class="module-desc">Cheatsheets, glosario técnico, referencias rápidas, libros recomendados, herramientas profesionales y guías de estudio.</div>
+        <div class="module-meta">
+          <span>📖 Referencia</span>
+          <span>⏱️ Consulta rápida</span>
+          <span>🎯 Todos los niveles</span>
+        </div>
+        <div class="module-progress-track">
+          <div class="module-progress-fill" id="mfill-resources" style="width:0%; background: var(--text-muted);"></div>
+        </div>
+        <div class="module-tags">
+          <span class="tag">Cheatsheet</span>
+          <span class="tag">Glosario</span>
+          <span class="tag">Referencias</span>
+        </div>
+      </a>
+
+    </div><!-- /modules-grid -->
+
+    <!-- Two column panels -->
+    <div class="two-col">
+
+      <!-- Checklist Global -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">📋 Checklist de Fundamentos</div>
+          <span class="panel-badge" id="checklist-count">0/20</span>
+        </div>
+        <ul class="checklist" id="global-checklist">
+          <li data-id="c1" onclick="toggleCheck(this)">
+            <div class="check-box">✓</div>
+            <span>Entender el modelo de memoria de C/C++ (stack vs heap)</span>
+          </li>
+          <li data-id="c2" onclick="toggleCheck(this)">
+            <div class="check-box">✓</div>
+            <span>Dominar punteros, referencias y ownership</span>
+          </li>
+          <li data-id="c3" onclick="toggleCheck(this)">
+            <div class="check-box">✓</div>
+            <span>Comprender el ciclo de vida del GC en .NET</span>
+          </li>
+          <li data-id="c4" onclick="toggleCheck(this)">
+            <div class="check-box">✓</div>
+            <span>Aplicar SOLID en diseño de clases</span>
+          </li>
+          <li data-id="c5" onclick="toggleCheck(this)">
+            <div class="check-box">✓</div>
+            <span>Diseñar una REST API con autenticación JWT</span>
+          </li>
+          <li data-id="c6" onclick="toggleCheck(this)">
+            <div class="check-box">✓</div>
+            <span>Entender ACID y cuándo se rompe</span>
+          </li>
+          <li data-id="c7" onclick="toggleCheck(this)">
+            <div class="check-box">✓</div>
+            <span>Conocer OWASP Top 10 y mitigaciones</span>
+          </li>
+          <li data-id="c8" onclick="toggleCheck(this)">
+            <div class="check-box">✓</div>
+            <span>Implementar Clean Architecture en un proyecto</span>
+          </li>
+          <li data-id="c9" onclick="toggleCheck(this)">
+            <div class="check-box">✓</div>
+            <span>Configurar Docker y Docker Compose</span>
+          </li>
+          <li data-id="c10" onclick="toggleCheck(this)">
+            <div class="check-box">✓</div>
+            <span>Entender FFT y su aplicación en audio</span>
+          </li>
+          <li data-id="c11" onclick="toggleCheck(this)">
+            <div class="check-box">✓</div>
+            <span>Configurar comunicación I2C en un microcontrolador</span>
+          </li>
+          <li data-id="c12" onclick="toggleCheck(this)">
+            <div class="check-box">✓</div>
+            <span>Aplicar CQRS y Event Sourcing en un dominio</span>
+          </li>
+          <li data-id="c13" onclick="toggleCheck(this)">
+            <div class="check-box">✓</div>
+            <span>Entender y escribir templates en C++</span>
+          </li>
+          <li data-id="c14" onclick="toggleCheck(this)">
+            <div class="check-box">✓</div>
+            <span>Configurar CI/CD con GitHub Actions</span>
+          </li>
+          <li data-id="c15" onclick="toggleCheck(this)">
+            <div class="check-box">✓</div>
+            <span>Dominar async/await y la TPL en C#</span>
+          </li>
+          <li data-id="c16" onclick="toggleCheck(this)">
+            <div class="check-box">✓</div>
+            <span>Optimizar consultas SQL con índices</span>
+          </li>
+          <li data-id="c17" onclick="toggleCheck(this)">
+            <div class="check-box">✓</div>
+            <span>Implementar TLS y gestión de certificados</span>
+          </li>
+          <li data-id="c18" onclick="toggleCheck(this)">
+            <div class="check-box">✓</div>
+            <span>Diseñar e implementar un sistema embebido con FreeRTOS</span>
+          </li>
+          <li data-id="c19" onclick="toggleCheck(this)">
+            <div class="check-box">✓</div>
+            <span>Comprender DDD: entidades, value objects, aggregates</span>
+          </li>
+          <li data-id="c20" onclick="toggleCheck(this)">
+            <div class="check-box">✓</div>
+            <span>Configurar Prometheus + Grafana para observabilidad</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Bookmarks & Activity -->
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">🔖 Marcadores Recientes</div>
+            <span class="panel-badge" id="bookmark-count">0</span>
+          </div>
+          <div class="bookmark-list" id="bookmark-list">
+            <div class="fav-empty">No tienes marcadores aún.<br>Usa el botón 🔖 dentro de cada módulo.</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">🕐 Actividad Reciente</div>
+          </div>
+          <div class="timeline" id="activity-timeline">
+            <div class="timeline-item">
+              <div class="timeline-title">Plataforma inicializada</div>
+              <div class="timeline-time">Ahora mismo</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-title">11 módulos disponibles</div>
+              <div class="timeline-time">Listo para estudiar</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Roadmap visual -->
+    <div class="section-header" style="margin-top: 8px;">
+      <div class="section-title">Ruta de Aprendizaje Recomendada</div>
+    </div>
+
+    <div class="panel" style="margin-bottom: 28px;">
+      <div style="display: flex; align-items: center; gap: 0; flex-wrap: wrap; padding: 8px 0;">
+
+        <div style="text-align:center; padding: 12px 16px; flex: 1; min-width: 100px;">
+          <div style="font-size: 24px; margin-bottom: 4px;">⚙️</div>
+          <div style="font-size: 11px; font-weight: 600; color: var(--text-primary); font-family: 'Syne', sans-serif;">C / C++</div>
+          <div style="font-size: 10px; color: var(--text-muted);">Fundamentos</div>
+        </div>
+
+        <div style="color: var(--accent-primary); font-size: 18px; opacity: 0.5;">→</div>
+
+        <div style="text-align:center; padding: 12px 16px; flex: 1; min-width: 100px;">
+          <div style="font-size: 24px; margin-bottom: 4px;">🔷</div>
+          <div style="font-size: 11px; font-weight: 600; color: var(--text-primary); font-family: 'Syne', sans-serif;">C# / .NET</div>
+          <div style="font-size: 10px; color: var(--text-muted);">Runtime & Lenguaje</div>
+        </div>
+
+        <div style="color: var(--accent-primary); font-size: 18px; opacity: 0.5;">→</div>
+
+        <div style="text-align:center; padding: 12px 16px; flex: 1; min-width: 100px;">
+          <div style="font-size: 24px; margin-bottom: 4px;">🗄️</div>
+          <div style="font-size: 11px; font-weight: 600; color: var(--text-primary); font-family: 'Syne', sans-serif;">Bases de Datos</div>
+          <div style="font-size: 10px; color: var(--text-muted);">Persistencia</div>
+        </div>
+
+        <div style="color: var(--accent-primary); font-size: 18px; opacity: 0.5;">→</div>
+
+        <div style="text-align:center; padding: 12px 16px; flex: 1; min-width: 100px;">
+          <div style="font-size: 24px; margin-bottom: 4px;">🖥️</div>
+          <div style="font-size: 11px; font-weight: 600; color: var(--text-primary); font-family: 'Syne', sans-serif;">Backend</div>
+          <div style="font-size: 10px; color: var(--text-muted);">APIs & Sistemas</div>
+        </div>
+
+        <div style="color: var(--accent-primary); font-size: 18px; opacity: 0.5;">→</div>
+
+        <div style="text-align:center; padding: 12px 16px; flex: 1; min-width: 100px;">
+          <div style="font-size: 24px; margin-bottom: 4px;">🏗️</div>
+          <div style="font-size: 11px; font-weight: 600; color: var(--text-primary); font-family: 'Syne', sans-serif;">Arquitectura</div>
+          <div style="font-size: 10px; color: var(--text-muted);">Diseño & Patrones</div>
+        </div>
+
+        <div style="color: var(--accent-primary); font-size: 18px; opacity: 0.5;">→</div>
+
+        <div style="text-align:center; padding: 12px 16px; flex: 1; min-width: 100px;">
+          <div style="font-size: 24px; margin-bottom: 4px;">🛡️</div>
+          <div style="font-size: 11px; font-weight: 600; color: var(--text-primary); font-family: 'Syne', sans-serif;">Seguridad</div>
+          <div style="font-size: 10px; color: var(--text-muted);">Hardening</div>
+        </div>
+
+        <div style="color: var(--accent-primary); font-size: 18px; opacity: 0.5;">→</div>
+
+        <div style="text-align:center; padding: 12px 16px; flex: 1; min-width: 100px;">
+          <div style="font-size: 24px; margin-bottom: 4px;">🚀</div>
+          <div style="font-size: 11px; font-weight: 600; color: var(--text-primary); font-family: 'Syne', sans-serif;">DevOps</div>
+          <div style="font-size: 10px; color: var(--text-muted);">Deploy & Ops</div>
+        </div>
+
+        <div style="color: var(--accent-primary); font-size: 18px; opacity: 0.5;">→</div>
+
+        <div style="text-align:center; padding: 12px 16px; flex: 1; min-width: 100px;">
+          <div style="font-size: 24px; margin-bottom: 4px;">📁</div>
+          <div style="font-size: 11px; font-weight: 600; color: var(--text-primary); font-family: 'Syne', sans-serif;">Proyectos</div>
+          <div style="font-size: 10px; color: var(--text-muted);">Práctica real</div>
+        </div>
+
+      </div>
+      <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted);">
+        💡 Los módulos de <strong style="color:var(--text-secondary)">Audio/MIDI</strong> y <strong style="color:var(--text-secondary)">Embebidos</strong> son especializaciones independientes que puedes abordar en paralelo desde nivel intermedio.
+      </div>
+    </div>
+
+    <!-- Notes panel -->
+    <div class="panel" style="margin-bottom: 28px;">
+      <div class="panel-header">
+        <div class="panel-title">📝 Mis Notas</div>
+        <button class="topbar-btn" onclick="saveNote()" style="font-size:11px;">💾 Guardar</button>
+      </div>
+      <textarea id="notes-area"
+        style="width:100%; min-height:120px; background: var(--bg-hover); border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-size: 13px; color: var(--text-primary); font-family: 'JetBrains Mono', monospace; resize: vertical; outline: none; transition: border-color 0.2s; line-height: 1.5;"
+        placeholder="Escribe tus notas de estudio aquí... Se guardan automáticamente en el navegador."
+        onfocus="this.style.borderColor='var(--accent-primary)'"
+        onblur="this.style.borderColor='var(--border)'"
+      ></textarea>
+    </div>
+
+    <!-- Footer info -->
+    <div style="text-align:center; padding: 20px 0; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 12px; font-family: 'JetBrains Mono', monospace;">
+      TechAcademy Pro — Plataforma 100% Offline — Todo el contenido está escrito dentro de cada módulo HTML
+    </div>
+
+  </div><!-- /content -->
+</main>
+
+<!-- FAB -->
+<button class="fab" onclick="openSearch()" title="Búsqueda global">🔍</button>
+
+<!-- SEARCH OVERLAY -->
+<div id="search-overlay" onclick="closeSearchOutside(event)">
+  <div class="search-modal">
+    <div class="search-modal-input">
+      <span style="font-size: 18px; color: var(--text-muted);">🔍</span>
+      <input type="text" id="global-search-input" placeholder="Buscar módulos, temas, conceptos..." autocomplete="off">
+      <button onclick="closeSearch()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:18px;">✕</button>
+    </div>
+    <div class="search-results" id="search-results"></div>
+    <div class="search-kbd">
+      <kbd>↑↓</kbd> Navegar &nbsp;
+      <kbd>Enter</kbd> Abrir &nbsp;
+      <kbd>Esc</kbd> Cerrar
+    </div>
+  </div>
+</div>
+
+<!-- Toast notification -->
+<div id="toast"></div>
+
+<script>
+// ============================================
+// ESTADO Y ALMACENAMIENTO LOCAL
+// ============================================
+const STATE = {
+  theme: 'dark',
+  checks: {},
+  bookmarks: [],
+  favorites: [],
+  notes: '',
+  progress: {},
+  activity: []
+};
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem('techacademy_state');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      Object.assign(STATE, parsed);
+    }
+  } catch(e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem('techacademy_state', JSON.stringify(STATE));
+  } catch(e) {}
+}
+
+// ============================================
+// INICIALIZACIÓN
+// ============================================
+document.addEventListener('DOMContentLoaded', () => {
+  loadState();
+  applyTheme(STATE.theme);
+  renderChecklist();
+  renderBookmarks();
+  updateStats();
+  loadNotes();
+  updateProgressBars();
+  initSidebarSearch();
+  initGlobalSearch();
+  initKeyboardShortcuts();
+  autoSaveNotes();
+});
+
+// ============================================
+// TEMA
+// ============================================
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  STATE.theme = theme;
+  const icon = document.getElementById('theme-icon');
+  const label = document.getElementById('theme-label');
+  if (theme === 'dark') {
+    icon.textContent = '☀️';
+    label.textContent = 'Modo Claro';
+  } else {
+    icon.textContent = '🌙';
+    label.textContent = 'Modo Oscuro';
+  }
+  saveState();
+}
+
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme');
+  applyTheme(current === 'dark' ? 'light' : 'dark');
+}
+
+// ============================================
+// CHECKLIST
+// ============================================
+function renderChecklist() {
+  const items = document.querySelectorAll('#global-checklist li');
+  let done = 0;
+  items.forEach(li => {
+    const id = li.dataset.id;
+    if (STATE.checks[id]) {
+      li.classList.add('done');
+      done++;
+    } else {
+      li.classList.remove('done');
+    }
+  });
+  document.getElementById('checklist-count').textContent = `${done}/${items.length}`;
+}
+
+function toggleCheck(li) {
+  const id = li.dataset.id;
+  STATE.checks[id] = !STATE.checks[id];
+  saveState();
+  renderChecklist();
+  updateStats();
+  addActivity(STATE.checks[id] ? `Completado: ${li.querySelector('span').textContent.substring(0,40)}...` : `Desmarcado`, 'Ahora');
+}
+
+// ============================================
+// ESTADÍSTICAS
+// ============================================
+function updateStats() {
+  const totalChecks = document.querySelectorAll('#global-checklist li').length;
+  const doneChecks = Object.values(STATE.checks).filter(Boolean).length;
+  const pct = totalChecks > 0 ? Math.round((doneChecks / totalChecks) * 100) : 0;
+
+  document.getElementById('stat-completed').textContent = doneChecks;
+  document.getElementById('stat-total').textContent = totalChecks;
+  document.getElementById('stat-percent').textContent = pct + '%';
+  document.getElementById('stat-favs').textContent = STATE.favorites.length;
+  document.getElementById('fav-count').textContent = STATE.favorites.length;
+  document.getElementById('global-progress-fill').style.width = pct + '%';
+}
+
+// ============================================
+// MARCADORES
+// ============================================
+function renderBookmarks() {
+  const list = document.getElementById('bookmark-list');
+  const count = document.getElementById('bookmark-count');
+  count.textContent = STATE.bookmarks.length;
+
+  if (STATE.bookmarks.length === 0) {
+    list.innerHTML = '<div class="fav-empty">No tienes marcadores aún.<br>Usa el botón 🔖 dentro de cada módulo.</div>';
+    return;
+  }
+
+  list.innerHTML = STATE.bookmarks.slice(-5).reverse().map(b => `
+    <a href="${b.url}" class="bookmark-item">
+      <span class="bookmark-dot" style="background:${b.color || 'var(--accent-primary)'}"></span>
+      <span>${b.title}</span>
+      <span class="bookmark-module">${b.module}</span>
+    </a>
+  `).join('');
+}
+
+// ============================================
+// ACTIVIDAD
+// ============================================
+function addActivity(title, time) {
+  STATE.activity.unshift({ title, time: time || new Date().toLocaleTimeString('es', {hour:'2-digit', minute:'2-digit'}) });
+  STATE.activity = STATE.activity.slice(0, 10);
+  saveState();
+  renderActivity();
+}
+
+function renderActivity() {
+  const tl = document.getElementById('activity-timeline');
+  const items = STATE.activity.slice(0, 5);
+  if (items.length === 0) return;
+  tl.innerHTML = items.map(item => `
+    <div class="timeline-item">
+      <div class="timeline-title">${item.title}</div>
+      <div class="timeline-time">${item.time}</div>
+    </div>
+  `).join('');
+}
+
+// ============================================
+// NOTAS
+// ============================================
+function loadNotes() {
+  const area = document.getElementById('notes-area');
+  if (STATE.notes) area.value = STATE.notes;
+}
+
+function saveNote() {
+  STATE.notes = document.getElementById('notes-area').value;
+  saveState();
+  showToast('✅ Nota guardada');
+}
+
+function autoSaveNotes() {
+  const area = document.getElementById('notes-area');
+  area.addEventListener('input', () => {
+    STATE.notes = area.value;
+    saveState();
+  });
+}
+
+// ============================================
+// PROGRESO BARS
+// ============================================
+function updateProgressBars() {
+  const modules = ['cpp','csharp','backend','databases','cybersecurity','embedded','audio','architecture','devops','projects','resources'];
+  modules.forEach(m => {
+    const pct = STATE.progress[m] || 0;
+    const fill = document.getElementById(`mfill-${m}`);
+    const prog = document.getElementById(`prog-${m}`);
+    if (fill) fill.style.width = pct + '%';
+    if (prog) prog.textContent = pct + '%';
+  });
+}
+
+// ============================================
+// BÚSQUEDA EN SIDEBAR
+// ============================================
+function initSidebarSearch() {
+  const input = document.getElementById('sidebar-search-input');
+  input.addEventListener('input', (e) => {
+    const query = e.target.value.toLowerCase().trim();
+    const cards = document.querySelectorAll('.module-card');
+    cards.forEach(card => {
+      const tags = card.dataset.tags || '';
+      const title = card.querySelector('.module-title')?.textContent?.toLowerCase() || '';
+      const desc = card.querySelector('.module-desc')?.textContent?.toLowerCase() || '';
+      const match = !query || title.includes(query) || tags.includes(query) || desc.includes(query);
+      card.style.display = match ? 'block' : 'none';
+    });
+  });
+}
+
+// ============================================
+// BÚSQUEDA GLOBAL (OVERLAY)
+// ============================================
+const SEARCH_INDEX = [
+  { title: 'Historia de C y C++', module: 'C/C++', url: 'modules/cpp-module.html#historia' },
+  { title: 'Gestión de Memoria — Stack y Heap', module: 'C/C++', url: 'modules/cpp-module.html#memoria' },
+  { title: 'Punteros y Referencias', module: 'C/C++', url: 'modules/cpp-module.html#pointers' },
+  { title: 'RAII — Resource Acquisition Is Initialization', module: 'C/C++', url: 'modules/cpp-module.html#raii' },
+  { title: 'Move Semantics y Rule of Five', module: 'C/C++', url: 'modules/cpp-module.html#move' },
+  { title: 'Templates y Metaprogramación', module: 'C/C++', url: 'modules/cpp-module.html#templates' },
+  { title: 'STL — Contenedores y Algoritmos', module: 'C/C++', url: 'modules/cpp-module.html#stl' },
+  { title: 'Concurrencia y Threads', module: 'C/C++', url: 'modules/cpp-module.html#concurrency' },
+  { title: 'Undefined Behavior', module: 'C/C++', url: 'modules/cpp-module.html#ub' },
+  { title: 'Optimización y CPU Cache', module: 'C/C++', url: 'modules/cpp-module.html#optimization' },
+  { title: 'Historia de .NET y el CLR', module: 'C#/.NET', url: 'modules/csharp-module.html#historia' },
+  { title: 'Garbage Collector en .NET', module: 'C#/.NET', url: 'modules/csharp-module.html#gc' },
+  { title: 'JIT vs AOT Compilation', module: 'C#/.NET', url: 'modules/csharp-module.html#jit' },
+  { title: 'Delegates y Events', module: 'C#/.NET', url: 'modules/csharp-module.html#delegates' },
+  { title: 'LINQ en profundidad', module: 'C#/.NET', url: 'modules/csharp-module.html#linq' },
+  { title: 'Async/Await y Task Parallel Library', module: 'C#/.NET', url: 'modules/csharp-module.html#async' },
+  { title: 'Reflection y Metadatos', module: 'C#/.NET', url: 'modules/csharp-module.html#reflection' },
+  { title: 'Dependency Injection en .NET', module: 'C#/.NET', url: 'modules/csharp-module.html#di' },
+  { title: 'ASP.NET Core — Fundamentos', module: 'Backend', url: 'modules/backend-module.html#aspnet' },
+  { title: 'Entity Framework Core', module: 'Backend', url: 'modules/backend-module.html#efcore' },
+  { title: 'REST APIs y JWT', module: 'Backend', url: 'modules/backend-module.html#rest' },
+  { title: 'OAuth2 e Identity', module: 'Backend', url: 'modules/backend-module.html#oauth2' },
+  { title: 'MediatR y CQRS Pattern', module: 'Backend', url: 'modules/backend-module.html#mediatr' },
+  { title: 'RabbitMQ y Kafka', module: 'Backend', url: 'modules/backend-module.html#messaging' },
+  { title: 'gRPC', module: 'Backend', url: 'modules/backend-module.html#grpc' },
+  { title: 'Clean Architecture', module: 'Backend', url: 'modules/backend-module.html#cleanarch' },
+  { title: 'Microservicios', module: 'Backend', url: 'modules/backend-module.html#microservices' },
+  { title: 'Álgebra Relacional', module: 'Bases de Datos', url: 'modules/databases-module.html#algebra' },
+  { title: 'Normalización y Formas Normales', module: 'Bases de Datos', url: 'modules/databases-module.html#normalizacion' },
+  { title: 'ACID — Atomicidad, Consistencia, Isolation, Durabilidad', module: 'Bases de Datos', url: 'modules/databases-module.html#acid' },
+  { title: 'CAP Theorem', module: 'Bases de Datos', url: 'modules/databases-module.html#cap' },
+  { title: 'MVCC — Multi-Version Concurrency Control', module: 'Bases de Datos', url: 'modules/databases-module.html#mvcc' },
+  { title: 'Índices — B-Tree, Hash, GIN, GiST', module: 'Bases de Datos', url: 'modules/databases-module.html#indices' },
+  { title: 'Query Planner y EXPLAIN', module: 'Bases de Datos', url: 'modules/databases-module.html#query-planner' },
+  { title: 'PostgreSQL en detalle', module: 'Bases de Datos', url: 'modules/databases-module.html#postgresql' },
+  { title: 'MongoDB y documentos', module: 'Bases de Datos', url: 'modules/databases-module.html#mongodb' },
+  { title: 'Redis — Estructuras y casos de uso', module: 'Bases de Datos', url: 'modules/databases-module.html#redis' },
+  { title: 'OWASP Top 10', module: 'Ciberseguridad', url: 'modules/cybersecurity-module.html#owasp' },
+  { title: 'Criptografía — Simétrica y Asimétrica', module: 'Ciberseguridad', url: 'modules/cybersecurity-module.html#cripto' },
+  { title: 'PKI y Certificados X.509', module: 'Ciberseguridad', url: 'modules/cybersecurity-module.html#pki' },
+  { title: 'TLS — Transport Layer Security', module: 'Ciberseguridad', url: 'modules/cybersecurity-module.html#tls' },
+  { title: 'Threat Modeling', module: 'Ciberseguridad', url: 'modules/cybersecurity-module.html#threat-modeling' },
+  { title: 'Hardening de Infraestructura', module: 'Ciberseguridad', url: 'modules/cybersecurity-module.html#hardening' },
+  { title: 'Electrónica Básica y Ley de Ohm', module: 'Embebidos', url: 'modules/embedded-module.html#electronica' },
+  { title: 'Arquitectura ARM', module: 'Embebidos', url: 'modules/embedded-module.html#arm' },
+  { title: 'ESP32 en profundidad', module: 'Embebidos', url: 'modules/embedded-module.html#esp32' },
+  { title: 'FreeRTOS', module: 'Embebidos', url: 'modules/embedded-module.html#rtos' },
+  { title: 'Protocolos: UART, SPI, I2C', module: 'Embebidos', url: 'modules/embedded-module.html#protocolos' },
+  { title: 'MQTT e IoT', module: 'Embebidos', url: 'modules/embedded-module.html#mqtt' },
+  { title: 'DSP — Procesamiento Digital de Señales', module: 'Audio/MIDI', url: 'modules/audio-midi-module.html#dsp' },
+  { title: 'Teorema de Nyquist y Aliasing', module: 'Audio/MIDI', url: 'modules/audio-midi-module.html#nyquist' },
+  { title: 'FFT — Fast Fourier Transform', module: 'Audio/MIDI', url: 'modules/audio-midi-module.html#fft' },
+  { title: 'Filtros Digitales', module: 'Audio/MIDI', url: 'modules/audio-midi-module.html#filtros' },
+  { title: 'JUCE Framework', module: 'Audio/MIDI', url: 'modules/audio-midi-module.html#juce' },
+  { title: 'VST3 Plugin Development', module: 'Audio/MIDI', url: 'modules/audio-midi-module.html#vst3' },
+  { title: 'MIDI 2.0', module: 'Audio/MIDI', url: 'modules/audio-midi-module.html#midi2' },
+  { title: 'SOLID Principles', module: 'Arquitectura', url: 'modules/architecture-module.html#solid' },
+  { title: 'GoF Design Patterns — Los 23 patrones', module: 'Arquitectura', url: 'modules/architecture-module.html#gof' },
+  { title: 'Domain-Driven Design', module: 'Arquitectura', url: 'modules/architecture-module.html#ddd' },
+  { title: 'Clean Architecture', module: 'Arquitectura', url: 'modules/architecture-module.html#clean' },
+  { title: 'Hexagonal Architecture', module: 'Arquitectura', url: 'modules/architecture-module.html#hexagonal' },
+  { title: 'CQRS Pattern', module: 'Arquitectura', url: 'modules/architecture-module.html#cqrs' },
+  { title: 'Event Sourcing', module: 'Arquitectura', url: 'modules/architecture-module.html#event-sourcing' },
+  { title: 'Anti-patterns', module: 'Arquitectura', url: 'modules/architecture-module.html#antipatterns' },
+  { title: 'Git y GitFlow', module: 'DevOps', url: 'modules/devops-module.html#git' },
+  { title: 'Docker y Containers', module: 'DevOps', url: 'modules/devops-module.html#docker' },
+  { title: 'Docker Compose', module: 'DevOps', url: 'modules/devops-module.html#compose' },
+  { title: 'CI/CD Pipelines', module: 'DevOps', url: 'modules/devops-module.html#cicd' },
+  { title: 'Nginx — Configuración y Proxy', module: 'DevOps', url: 'modules/devops-module.html#nginx' },
+  { title: 'Prometheus y Métricas', module: 'DevOps', url: 'modules/devops-module.html#prometheus' },
+  { title: 'Grafana — Dashboards', module: 'DevOps', url: 'modules/devops-module.html#grafana' },
+  { title: 'OpenTelemetry', module: 'DevOps', url: 'modules/devops-module.html#otel' },
+];
+
+let searchSelectedIndex = -1;
+let searchFiltered = [];
+
+function initGlobalSearch() {
+  const input = document.getElementById('global-search-input');
+  input.addEventListener('input', (e) => {
+    renderSearchResults(e.target.value);
+  });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { searchSelectedIndex = Math.min(searchSelectedIndex + 1, searchFiltered.length - 1); highlightSearchResult(); }
+    if (e.key === 'ArrowUp') { searchSelectedIndex = Math.max(searchSelectedIndex - 1, 0); highlightSearchResult(); }
+    if (e.key === 'Enter' && searchSelectedIndex >= 0) {
+      const item = searchFiltered[searchSelectedIndex];
+      if (item) window.location.href = item.url;
+    }
+    if (e.key === 'Escape') closeSearch();
+  });
+}
+
+function renderSearchResults(query) {
+  const container = document.getElementById('search-results');
+  if (!query.trim()) {
+    container.innerHTML = '<div class="search-empty">Escribe para buscar temas, módulos o conceptos...</div>';
+    searchFiltered = [];
+    return;
+  }
+  const q = query.toLowerCase();
+  searchFiltered = SEARCH_INDEX.filter(item =>
+    item.title.toLowerCase().includes(q) ||
+    item.module.toLowerCase().includes(q)
+  ).slice(0, 12);
+
+  if (searchFiltered.length === 0) {
+    container.innerHTML = '<div class="search-empty">No se encontraron resultados para "' + query + '"</div>';
+    return;
+  }
+
+  container.innerHTML = searchFiltered.map((item, i) => `
+    <a href="${item.url}" class="search-result-item" data-idx="${i}">
+      <span>📄</span>
+      <span>${highlight(item.title, query)}</span>
+      <span class="search-result-module">${item.module}</span>
+    </a>
+  `).join('');
+  searchSelectedIndex = -1;
+}
+
+function highlight(text, query) {
+  const re = new RegExp('(' + query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  return text.replace(re, '<mark>$1</mark>');
+}
+
+function highlightSearchResult() {
+  const items = document.querySelectorAll('.search-result-item');
+  items.forEach((el, i) => {
+    el.style.background = i === searchSelectedIndex ? 'var(--bg-hover)' : '';
+    el.style.color = i === searchSelectedIndex ? 'var(--text-primary)' : '';
+  });
+}
+
+function openSearch() {
+  const overlay = document.getElementById('search-overlay');
+  overlay.classList.add('open');
+  setTimeout(() => document.getElementById('global-search-input').focus(), 100);
+  renderSearchResults('');
+}
+
+function closeSearch() {
+  document.getElementById('search-overlay').classList.remove('open');
+  document.getElementById('global-search-input').value = '';
+}
+
+function closeSearchOutside(e) {
+  if (e.target === document.getElementById('search-overlay')) closeSearch();
+}
+
+// ============================================
+// KEYBOARD SHORTCUTS
+// ============================================
+function initKeyboardShortcuts() {
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+      e.preventDefault();
+      openSearch();
+    }
+    if (e.key === 'Escape') {
+      closeSearch();
+      closeSidebar();
+    }
+  });
+}
+
+// ============================================
+// SIDEBAR MOBILE
+// ============================================
+function toggleSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebar-overlay');
+  sidebar.classList.toggle('open');
+  overlay.classList.toggle('show');
+}
+
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebar-overlay').classList.remove('show');
+}
+
+// ============================================
+// TOAST
+// ============================================
+function showToast(msg, duration = 2500) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), duration);
+}
+
+// ============================================
+// FILTER MODULES
+// ============================================
+function filterModules(type) {
+  const cards = document.querySelectorAll('.module-card');
+  cards.forEach(c => c.style.display = 'block');
+}
+
+// ============================================
+// RESET PROGRESS
+// ============================================
+function resetProgress() {
+  if (confirm('¿Resetear todo el progreso y checklist? Esta acción no se puede deshacer.')) {
+    STATE.checks = {};
+    STATE.progress = {};
+    saveState();
+    renderChecklist();
+    updateStats();
+    updateProgressBars();
+    showToast('🔄 Progreso reiniciado');
+  }
+}
+
+// ============================================
+// EXPORT PARA MÓDULOS
+// Permite que los módulos lean y escriban en el state
+// ============================================
+window.TechAcademy = {
+  getState: () => STATE,
+  saveState,
+  addBookmark: (title, url, module, color) => {
+    STATE.bookmarks.push({ title, url, module, color, time: new Date().toISOString() });
+    saveState();
+    showToast('🔖 Marcador guardado');
+  },
+  addFavorite: (title, url, module) => {
+    if (!STATE.favorites.find(f => f.url === url)) {
+      STATE.favorites.push({ title, url, module });
+      saveState();
+      updateStats();
+      showToast('⭐ Añadido a favoritos');
+    }
+  },
+  setModuleProgress: (moduleId, pct) => {
+    STATE.progress[moduleId] = pct;
+    saveState();
+    updateProgressBars();
+  },
+  addActivity,
+  showToast,
+};
+</script>
+</body>
+</html>

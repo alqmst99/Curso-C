@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistemas Embebidos / IoT — TechAcademy Pro</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+:root[data-theme="dark"] {
+  --bg:#0a0a0f;--bg2:#0f0f1a;--bg3:#12121e;--bg4:#1a1a2e;
+  --border:#1e1e35;--border2:#2a2a4a;
+  --t1:#e8e8f0;--t2:#8888aa;--t3:#44445a;
+  --acc:#ff6b35;--acc2:#ff8c5c;
+  --green:#00e676;--orange:#ff6b35;--red:#ff4757;
+  --yellow:#ffd60a;--purple:#bf5af2;--cyan:#00d4ff;--blue:#3b82f6;
+  --code-bg:#0d0d1a;--code-border:#1a1a35;
+}
+:root[data-theme="light"] {
+  --bg:#f0f0f6;--bg2:#ffffff;--bg3:#ffffff;--bg4:#eaeaf4;
+  --border:#dddde8;--border2:#c0c0d8;
+  --t1:#0f0f1a;--t2:#555570;--t3:#aaaacc;
+  --acc:#dd5500;--acc2:#ee6611;
+  --green:#00aa55;--orange:#dd5500;--red:#cc2233;
+  --yellow:#bb8800;--purple:#8833cc;--cyan:#0088cc;--blue:#2563eb;
+  --code-bg:#1a1a2e;--code-border:#2a2a4a;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);line-height:1.7;display:flex}
+
+#toc{width:260px;min-height:100vh;background:var(--bg2);border-right:1px solid var(--border);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;transition:transform .3s;display:flex;flex-direction:column}
+.toc-header{padding:18px 16px 12px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg2);z-index:2}
+.toc-back{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t2);text-decoration:none;margin-bottom:10px;transition:color .15s}
+.toc-back:hover{color:var(--acc)}
+.toc-module-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--t1)}
+.toc-progress-wrap{margin-top:10px}
+.toc-progress-label{display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-bottom:4px;font-family:'JetBrains Mono',monospace}
+.toc-progress-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.toc-progress-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--yellow));border-radius:2px;transition:width .4s ease}
+.toc-list{padding:8px;flex:1}
+.toc-section{font-size:10px;font-weight:600;color:var(--t3);letter-spacing:1.2px;text-transform:uppercase;padding:10px 8px 4px}
+.toc-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;font-size:12.5px;color:var(--t2);cursor:pointer;text-decoration:none;transition:all .15s;margin-bottom:1px;position:relative}
+.toc-item:hover{background:var(--bg4);color:var(--t1)}
+.toc-item.active{background:rgba(255,107,53,.1);color:var(--acc)}
+.toc-item.active::before{content:'';position:absolute;left:0;top:20%;height:60%;width:3px;background:var(--acc);border-radius:0 3px 3px 0}
+.toc-check{width:14px;height:14px;flex-shrink:0;border:1.5px solid var(--border2);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:transparent;transition:all .2s}
+.toc-item.done .toc-check{background:var(--green);border-color:var(--green);color:#fff}
+.toc-footer{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px}
+.toc-btn{flex:1;padding:6px;border-radius:6px;border:1px solid var(--border);background:var(--bg4);color:var(--t2);font-size:11px;cursor:pointer;font-family:inherit;transition:all .15s;text-align:center}
+.toc-btn:hover{border-color:var(--acc);color:var(--acc)}
+
+#main{margin-left:260px;flex:1;min-height:100vh}
+#topbar{position:sticky;top:0;z-index:50;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 32px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.breadcrumb{font-size:12px;color:var(--t2);font-family:'JetBrains Mono',monospace}
+.breadcrumb a{color:var(--acc);text-decoration:none}
+.topbar-right{display:flex;gap:8px}
+.tb-btn{background:var(--bg4);border:1px solid var(--border);border-radius:7px;padding:5px 12px;font-size:12px;color:var(--t2);cursor:pointer;font-family:inherit;transition:all .15s;display:flex;align-items:center;gap:5px;text-decoration:none}
+.tb-btn:hover{border-color:var(--acc);color:var(--t1)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;color:var(--t2);font-size:20px}
+
+#content{max-width:900px;margin:0 auto;padding:40px 32px 80px}
+.module-hero{margin-bottom:48px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+.module-hero-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.module-hero h1{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;line-height:1.1;margin-bottom:16px;background:linear-gradient(135deg,var(--t1) 0%,var(--t2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.module-hero p{font-size:16px;color:var(--t2);max-width:680px;line-height:1.7}
+.module-meta-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}
+.meta-chip{background:var(--bg4);border:1px solid var(--border);border-radius:20px;padding:4px 14px;font-size:12px;color:var(--t2);display:flex;align-items:center;gap:5px}
+
+.topic-section{margin-bottom:64px;scroll-margin-top:70px}
+.topic-section h2{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--t1);margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.section-num{font-size:12px;color:var(--acc);font-family:'JetBrains Mono',monospace;background:rgba(255,107,53,.1);border:1px solid rgba(255,107,53,.2);border-radius:4px;padding:2px 8px}
+.topic-divider{height:1px;background:var(--border);margin-bottom:24px}
+h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--t1);margin:28px 0 12px}
+h4{font-size:14px;font-weight:600;color:var(--acc2);text-transform:uppercase;letter-spacing:.8px;margin:20px 0 8px;font-family:'JetBrains Mono',monospace}
+p{color:var(--t2);margin-bottom:14px;font-size:14.5px;line-height:1.8}
+strong{color:var(--t1);font-weight:600}
+em{color:var(--acc2);font-style:italic}
+ul,ol{color:var(--t2);padding-left:22px;margin-bottom:14px}
+li{margin-bottom:6px;font-size:14.5px;line-height:1.7}
+li::marker{color:var(--acc)}
+
+pre{background:var(--code-bg);border:1px solid var(--code-border);border-radius:10px;padding:20px 22px;overflow-x:auto;margin:16px 0 20px;position:relative;font-size:13px;line-height:1.7}
+pre::before{content:attr(data-lang);position:absolute;top:10px;right:14px;font-size:10px;color:var(--t3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1px}
+code{font-family:'JetBrains Mono',monospace;font-size:13px}
+p code,li code{background:var(--bg4);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:12.5px;color:var(--cyan)}
+
+.kw{color:#c792ea}.ty{color:#82aaff}.fn{color:#82aaff}
+.st{color:#c3e88d}.cm{color:#546e7a;font-style:italic}
+.nm{color:#f78c6c}.op{color:#89ddff}.pp{color:#c792ea}
+
+.box{border-radius:10px;padding:16px 20px;margin:16px 0 20px;border-left:3px solid;font-size:14px}
+.box-info{background:rgba(59,130,246,.07);border-color:var(--blue)}
+.box-warn{background:rgba(255,107,53,.07);border-color:var(--orange)}
+.box-danger{background:rgba(255,71,87,.07);border-color:var(--red)}
+.box-success{background:rgba(0,230,118,.07);border-color:var(--green)}
+.box-note{background:rgba(255,214,10,.07);border-color:var(--yellow)}
+.box-title{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;font-family:'JetBrains Mono',monospace}
+.box-info .box-title{color:var(--blue)}
+.box-warn .box-title{color:var(--orange)}
+.box-danger .box-title{color:var(--red)}
+.box-success .box-title{color:var(--green)}
+.box-note .box-title{color:var(--yellow)}
+
+.diagram{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:24px;margin:20px 0;overflow-x:auto}
+.diagram-title{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:16px;font-family:'JetBrains Mono',monospace}
+
+table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:13.5px}
+th{background:var(--bg4);border:1px solid var(--border);padding:10px 14px;text-align:left;font-weight:600;color:var(--t1);font-family:'Syne',sans-serif;font-size:13px}
+td{border:1px solid var(--border);padding:9px 14px;color:var(--t2);vertical-align:top}
+tr:hover td{background:var(--bg4)}
+td code{font-size:12px}
+
+.interview-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.iq-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px;cursor:pointer;transition:border-color .2s}
+.iq-card:hover{border-color:var(--border2)}
+.iq-q{font-size:13px;color:var(--t1);font-weight:500;margin-bottom:0}
+.iq-a{font-size:12.5px;color:var(--t2);margin-top:8px;display:none;line-height:1.6}
+.iq-card.open .iq-a{display:block}
+.iq-card.open{border-color:var(--acc)}
+.iq-toggle{font-size:10px;color:var(--acc);margin-top:6px;display:block}
+
+.check-list{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:16px 0}
+.check-list-title{font-size:12px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px}
+.check-list ul{list-style:none;padding:0;margin:0}
+.check-list li{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;margin:0}
+.check-list li:last-child{border-bottom:none}
+.check-list li::before{display:none}
+.cl-icon{flex-shrink:0;margin-top:1px}
+
+/* Circuit diagram */
+.circuit{display:flex;align-items:center;justify-content:center;gap:0;font-family:'JetBrains Mono',monospace;font-size:12px;padding:20px}
+.circuit-comp{border:2px solid var(--border2);border-radius:6px;padding:10px 16px;background:var(--bg4);text-align:center}
+.circuit-wire{width:40px;height:2px;background:var(--border2)}
+
+/* Pinout diagram */
+.pinout{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.pin-col{display:flex;flex-direction:column;gap:3px}
+.pin{display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11px}
+.pin-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.pin-label{color:var(--t2)}
+
+/* Protocol comparison */
+.protocol-card{border-radius:10px;padding:16px 20px;margin-bottom:10px;border:1px solid var(--border)}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+@media(max-width:960px){
+  #toc{transform:translateX(-100%)}
+  #toc.open{transform:translateX(0)}
+  #main{margin-left:0}
+  .hamburger{display:block}
+  #content{padding:24px 20px 60px}
+  .interview-grid{grid-template-columns:1fr}
+  .module-hero h1{font-size:28px}
+}
+#toc-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99}
+@media(max-width:960px){#toc-overlay.show{display:block}}
+:target{scroll-margin-top:70px}
+</style>
+</head>
+<body>
+
+<aside id="toc">
+  <div class="toc-header">
+    <a href="../index.html" class="toc-back">← Volver al Dashboard</a>
+    <div class="toc-module-title">🔌 Embebidos / IoT</div>
+    <div class="toc-progress-wrap">
+      <div class="toc-progress-label"><span>Progreso</span><span id="toc-pct">0%</span></div>
+      <div class="toc-progress-bar"><div class="toc-progress-fill" id="toc-fill"></div></div>
+    </div>
+  </div>
+  <nav class="toc-list">
+    <div class="toc-section">Electrónica Básica</div>
+    <a class="toc-item" href="#electronica" data-id="t1"><div class="toc-check">✓</div>Voltaje, Corriente, Resistencia</a>
+    <a class="toc-item" href="#ohm" data-id="t2"><div class="toc-check">✓</div>Ley de Ohm y Potencia</a>
+    <a class="toc-item" href="#componentes" data-id="t3"><div class="toc-check">✓</div>Componentes Básicos</a>
+
+    <div class="toc-section">Arquitecturas</div>
+    <a class="toc-item" href="#arm" data-id="t4"><div class="toc-check">✓</div>Arquitectura ARM</a>
+    <a class="toc-item" href="#esp32" data-id="t5"><div class="toc-check">✓</div>ESP32</a>
+    <a class="toc-item" href="#stm32" data-id="t6"><div class="toc-check">✓</div>STM32</a>
+    <a class="toc-item" href="#rp2040" data-id="t7"><div class="toc-check">✓</div>RP2040 (Raspberry Pi Pico)</a>
+
+    <div class="toc-section">Sistemas Operativos</div>
+    <a class="toc-item" href="#rtos" data-id="t8"><div class="toc-check">✓</div>FreeRTOS</a>
+    <a class="toc-item" href="#bare-metal" data-id="t9"><div class="toc-check">✓</div>Bare Metal vs RTOS</a>
+
+    <div class="toc-section">Protocolos de Comunicación</div>
+    <a class="toc-item" href="#uart" data-id="t10"><div class="toc-check">✓</div>UART</a>
+    <a class="toc-item" href="#spi" data-id="t11"><div class="toc-check">✓</div>SPI</a>
+    <a class="toc-item" href="#i2c" data-id="t12"><div class="toc-check">✓</div>I2C</a>
+
+    <div class="toc-section">Conectividad Inalámbrica</div>
+    <a class="toc-item" href="#ble" data-id="t13"><div class="toc-check">✓</div>BLE — Bluetooth Low Energy</a>
+    <a class="toc-item" href="#wifi" data-id="t14"><div class="toc-check">✓</div>WiFi en Embebidos</a>
+    <a class="toc-item" href="#mqtt" data-id="t15"><div class="toc-check">✓</div>MQTT</a>
+    <a class="toc-item" href="#lora" data-id="t16"><div class="toc-check">✓</div>LoRa / LPWAN</a>
+
+    <div class="toc-section">Arquitectura IoT</div>
+    <a class="toc-item" href="#iot-arch" data-id="t17"><div class="toc-check">✓</div>Arquitecturas IoT Modernas</a>
+    <a class="toc-item" href="#ota" data-id="t18"><div class="toc-check">✓</div>OTA Updates</a>
+    <a class="toc-item" href="#power" data-id="t19"><div class="toc-check">✓</div>Gestión de Energía</a>
+    <a class="toc-item" href="#interviews" data-id="t20"><div class="toc-check">✓</div>Preguntas de Entrevista</a>
+  </nav>
+  <div class="toc-footer">
+    <button class="toc-btn" onclick="toggleTheme()">🌙 Tema</button>
+    <button class="toc-btn" onclick="markAllDone()">✅ Todo</button>
+    <button class="toc-btn" onclick="resetProgress()">↺ Reset</button>
+  </div>
+</aside>
+
+<div id="toc-overlay" onclick="closeToc()"></div>
+
+<main id="main">
+  <header id="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="openToc()">☰</button>
+      <div class="breadcrumb"><a href="../index.html">TechAcademy</a> › Embebidos / IoT</div>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn" onclick="toggleTheme()">🌙</button>
+      <a href="../index.html" class="tb-btn">← Dashboard</a>
+    </div>
+  </header>
+
+  <div id="content">
+
+    <div class="module-hero">
+      <div class="module-hero-label">Módulo 06 — Hardware y Firmware</div>
+      <h1>Sistemas Embebidos / IoT</h1>
+      <p>Desde electrónica básica hasta arquitecturas IoT completas. ARM, ESP32, STM32, FreeRTOS, protocolos de comunicación (UART, SPI, I2C), conectividad inalámbrica (BLE, WiFi, LoRa) y MQTT.</p>
+      <div class="module-meta-row">
+        <span class="meta-chip">📖 20 temas</span>
+        <span class="meta-chip">⏱️ ~60 horas</span>
+        <span class="meta-chip">🎯 Especializado</span>
+        <span class="meta-chip">🔧 ESP32 / STM32 / FreeRTOS</span>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 1. ELECTRÓNICA -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="electronica">
+      <h2><span class="section-num">01</span>Voltaje, Corriente, Resistencia</h2>
+      <div class="topic-divider"></div>
+
+      <p>Todo desarrollo embebido parte de comprender los tres conceptos eléctricos fundamentales. Sin esta base, es imposible razonar sobre por qué un circuito funciona o falla.</p>
+
+      <h3>Voltaje (V) — Diferencia de Potencial</h3>
+      <p>El <strong>voltaje</strong> es la diferencia de energía potencial eléctrica entre dos puntos, medida en <strong>Voltios (V)</strong>. Se puede pensar como la "presión" que empuja a los electrones a moverse. Sin diferencia de voltaje, no hay flujo de corriente — análogo a que el agua no fluye entre dos puntos a la misma altura.</p>
+
+      <h3>Corriente (I) — Flujo de Carga</h3>
+      <p>La <strong>corriente</strong> es la tasa de flujo de carga eléctrica, medida en <strong>Amperios (A)</strong>. Es literalmente cuántos electrones pasan por un punto del circuito por segundo. En electrónica embebida, las corrientes suelen medirse en miliamperios (mA) o microamperios (µA).</p>
+
+      <h3>Resistencia (R) — Oposición al Flujo</h3>
+      <p>La <strong>resistencia</strong>, medida en <strong>Ohmios (Ω)</strong>, es la oposición que un material presenta al flujo de corriente. Los conductores (cobre, oro) tienen resistencia baja; los aislantes (plástico, goma) tienen resistencia muy alta.</p>
+
+      <div class="diagram">
+        <div class="diagram-title">Analogía Hidráulica</div>
+        <table style="margin:0">
+          <tr><th>Eléctrico</th><th>Hidráulico</th><th>Unidad</th></tr>
+          <tr><td>Voltaje (V)</td><td>Presión del agua</td><td>Voltios</td></tr>
+          <tr><td>Corriente (I)</td><td>Caudal de agua (litros/seg)</td><td>Amperios</td></tr>
+          <tr><td>Resistencia (R)</td><td>Estrechez de la tubería</td><td>Ohmios</td></tr>
+        </table>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 2. LEY DE OHM -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="ohm">
+      <h2><span class="section-num">02</span>Ley de Ohm y Potencia</h2>
+      <div class="topic-divider"></div>
+
+      <p>La <strong>Ley de Ohm</strong> es la relación fundamental entre voltaje, corriente y resistencia, descubierta por Georg Ohm en 1827. Es la ecuación más usada en electrónica:</p>
+
+      <div class="diagram">
+        <div class="diagram-title">Ley de Ohm</div>
+        <div style="text-align:center;font-family:'JetBrains Mono',monospace;font-size:28px;color:var(--acc);padding:20px">
+          V = I × R
+        </div>
+        <div style="display:flex;justify-content:center;gap:30px;flex-wrap:wrap;font-size:13px;color:var(--t2)">
+          <div><strong style="color:var(--t1)">V</strong> = Voltaje (Voltios)</div>
+          <div><strong style="color:var(--t1)">I</strong> = Corriente (Amperios)</div>
+          <div><strong style="color:var(--t1)">R</strong> = Resistencia (Ohmios)</div>
+        </div>
+      </div>
+
+      <p>De esta ecuación se derivan las otras dos formas:</p>
+      <ul>
+        <li><code>I = V / R</code> — la corriente es el voltaje dividido por la resistencia</li>
+        <li><code>R = V / I</code> — la resistencia es el voltaje dividido por la corriente</li>
+      </ul>
+
+      <h3>Potencia Eléctrica</h3>
+      <p>La <strong>potencia</strong>, medida en Watts (W), es la tasa de consumo o generación de energía:</p>
+
+<pre data-lang="text"><code>P = V × I           (potencia = voltaje × corriente)
+P = I² × R          (sustituyendo V = I×R)
+P = V² / R          (sustituyendo I = V/R)</code></pre>
+
+      <h3>Aplicación Práctica — Resistencia Limitadora para un LED</h3>
+<pre data-lang="text"><code>Microcontrolador ESP32: pin de salida = 3.3V
+LED rojo típico: cae 2.0V, necesita corriente ~15mA (0.015A)
+
+Voltaje a "absorber" por la resistencia: 3.3V - 2.0V = 1.3V
+R = V / I = 1.3V / 0.015A = 86.6Ω
+
+→ Usar resistencia comercial más cercana: 100Ω (ligeramente más conservador)
+
+Verificar: I = V/R = 1.3V / 100Ω = 13mA (seguro para el LED y el GPIO)</code></pre>
+
+      <div class="circuit">
+        <div class="circuit-comp" style="border-color:var(--green)">GPIO<br>3.3V</div>
+        <div class="circuit-wire"></div>
+        <div class="circuit-comp" style="border-color:var(--yellow)">R = 100Ω</div>
+        <div class="circuit-wire"></div>
+        <div class="circuit-comp" style="border-color:var(--red)">LED</div>
+        <div class="circuit-wire"></div>
+        <div class="circuit-comp" style="border-color:var(--t3)">GND</div>
+      </div>
+
+      <div class="box box-danger">
+        <div class="box-title">🚫 Por Qué Importa: Sin Resistencia Limitadora</div>
+        <p style="margin:0">Un LED conectado directamente sin resistencia presenta muy baja resistencia interna, lo que permite una corriente excesiva (potencialmente cientos de mA). Esto puede destruir el LED instantáneamente y, peor aún, dañar el pin GPIO del microcontrolador, que típicamente solo soporta 20-40mA por pin.</p>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 3. COMPONENTES -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="componentes">
+      <h2><span class="section-num">03</span>Componentes Básicos</h2>
+      <div class="topic-divider"></div>
+
+      <table>
+        <tr><th>Componente</th><th>Función</th><th>Uso típico en embebidos</th></tr>
+        <tr><td>Resistencia</td><td>Limita la corriente, divide voltaje</td><td>Pull-up/pull-down, limitar corriente de LEDs</td></tr>
+        <tr><td>Capacitor</td><td>Almacena energía en campo eléctrico, filtra ruido</td><td>Desacoplo de alimentación, filtros, debouncing</td></tr>
+        <tr><td>Diodo</td><td>Permite flujo de corriente en una sola dirección</td><td>Protección contra polaridad inversa, rectificación</td></tr>
+        <tr><td>Transistor (BJT/MOSFET)</td><td>Amplificación o conmutación de señal</td><td>Driver de motores, relés de estado sólido</td></tr>
+        <tr><td>Cristal Oscilador</td><td>Genera señal de reloj precisa</td><td>Clock del microcontrolador, comunicación serial precisa</td></tr>
+        <tr><td>Regulador de Voltaje (LDO)</td><td>Convierte voltaje a un nivel estable</td><td>Convertir 5V USB a 3.3V para el MCU</td></tr>
+        <tr><td>Pull-up / Pull-down Resistor</td><td>Define estado por defecto de una entrada digital</td><td>Botones, líneas I2C, evitar estados flotantes</td></tr>
+      </table>
+
+      <h3>Pull-up y Pull-down — Concepto Crítico</h3>
+      <p>Un pin GPIO configurado como entrada sin conexión definida está en un estado <strong>flotante</strong> (impredecible, susceptible a ruido). Una resistencia pull-up conecta el pin a VCC a través de una resistencia alta (típicamente 10kΩ); pull-down lo conecta a GND. Esto garantiza un estado conocido (HIGH o LOW) cuando ningún dispositivo activo está manejando la línea.</p>
+
+<pre data-lang="C"><code><span class="cm">// En firmware, los pull-up/pull-down internos del MCU pueden activarse por software</span>
+<span class="kw">pinMode</span>(BUTTON_PIN, INPUT_PULLUP);  <span class="cm">// activa resistencia pull-up interna</span>
+<span class="cm">// El botón conecta a GND cuando se presiona</span>
+<span class="cm">// Sin presionar: pin lee HIGH (gracias al pull-up)</span>
+<span class="cm">// Presionado: pin lee LOW</span></code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 4. ARM -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="arm">
+      <h2><span class="section-num">04</span>Arquitectura ARM</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>ARM</strong> (Advanced RISC Machine) es la arquitectura de procesador dominante en sistemas embebidos. A diferencia de x86 (CISC, usado en PCs), ARM es <strong>RISC</strong> (Reduced Instruction Set Computer): un conjunto de instrucciones más pequeño y simple, lo que resulta en menor consumo energético y menor complejidad del silicio.</p>
+
+      <h3>Familia Cortex — Segmentación por Uso</h3>
+      <table>
+        <tr><th>Familia</th><th>Propósito</th><th>Ejemplos de uso</th></tr>
+        <tr><td>Cortex-M</td><td>Microcontroladores (sin OS complejo)</td><td>STM32, sensores, control de motores</td></tr>
+        <tr><td>Cortex-R</td><td>Tiempo real con alta fiabilidad</td><td>Controladores de discos duros, sistemas automotrices</td></tr>
+        <tr><td>Cortex-A</td><td>Aplicaciones complejas (Linux, Android)</td><td>Raspberry Pi, smartphones, tablets</td></tr>
+      </table>
+
+      <h3>Modelo de Memoria ARM Cortex-M</h3>
+      <div class="diagram">
+        <div class="diagram-title">Mapa de Memoria Típico — Cortex-M</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px">
+          <div style="display:flex;justify-content:space-between;padding:8px 12px;background:var(--bg4);border:1px solid var(--border);border-radius:6px 6px 0 0">
+            <span style="color:var(--purple)">Private Peripheral Bus</span><span style="color:var(--t3)">0xE0000000+</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px 12px;background:var(--bg4);border:1px solid var(--border)">
+            <span style="color:var(--cyan)">Periféricos (GPIO, UART, Timers)</span><span style="color:var(--t3)">0x40000000</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px 12px;background:var(--bg4);border:1px solid var(--border)">
+            <span style="color:var(--green)">SRAM (variables, stack, heap)</span><span style="color:var(--t3)">0x20000000</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px 12px;background:var(--bg4);border:1px solid var(--border);border-radius:0 0 6px 6px">
+            <span style="color:var(--orange)">Flash (código del programa)</span><span style="color:var(--t3)">0x08000000</span>
+          </div>
+        </div>
+      </div>
+
+      <p>A diferencia de sistemas de propósito general, en microcontroladores el código se ejecuta directamente desde <strong>Flash</strong> (memoria no volátil), no se carga a RAM. La SRAM se reserva exclusivamente para datos en ejecución.</p>
+
+      <h3>Registros y el Stack Pointer</h3>
+      <p>ARM Cortex-M tiene 16 registros de propósito general visibles, incluyendo <code>R13</code> (Stack Pointer), <code>R14</code> (Link Register, para retorno de funciones), y <code>R15</code> (Program Counter). El manejo de interrupciones usa un mecanismo de hardware llamado NVIC (Nested Vectored Interrupt Controller) que permite respuesta a interrupciones en pocos ciclos de reloj.</p>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 5. ESP32 -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="esp32">
+      <h2><span class="section-num">05</span>ESP32</h2>
+      <div class="topic-divider"></div>
+
+      <p>El <strong>ESP32</strong> (Espressif Systems) es uno de los microcontroladores más populares para proyectos IoT, gracias a su WiFi y Bluetooth integrados, bajo costo, y ecosistema maduro.</p>
+
+      <h3>Especificaciones Clave</h3>
+      <table>
+        <tr><th>Característica</th><th>Detalle</th></tr>
+        <tr><td>CPU</td><td>Dual-core Xtensa LX6 @ 240MHz (varía según modelo)</td></tr>
+        <tr><td>RAM</td><td>520KB SRAM</td></tr>
+        <tr><td>Flash</td><td>4-16MB (externa, vía SPI)</td></tr>
+        <tr><td>Conectividad</td><td>WiFi 802.11 b/g/n + Bluetooth 4.2/5.0 (BLE)</td></tr>
+        <tr><td>GPIOs</td><td>~34 pines programables</td></tr>
+        <tr><td>Periféricos</td><td>ADC, DAC, PWM, SPI, I2C, UART, CAN, Touch sensors</td></tr>
+        <tr><td>Consumo</td><td>Deep sleep: ~10µA; Activo WiFi: ~160-260mA</td></tr>
+      </table>
+
+<pre data-lang="C++"><code><span class="cm">// ESP32 — Arduino Framework: Blink + lectura de sensor</span>
+<span class="pp">#include</span> <span class="st">&lt;Arduino.h&gt;</span>
+
+<span class="kw">const int</span> LED_PIN = <span class="nm">2</span>;
+<span class="kw">const int</span> SENSOR_PIN = <span class="nm">34</span>;  <span class="cm">// ADC1_CH6</span>
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+    <span class="ty">Serial</span>.<span class="fn">begin</span>(<span class="nm">115200</span>);
+    <span class="fn">pinMode</span>(LED_PIN, OUTPUT);
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+    <span class="kw">int</span> valorAnalogico = <span class="fn">analogRead</span>(SENSOR_PIN);  <span class="cm">// 0-4095 (12 bits)</span>
+    <span class="kw">float</span> voltaje = (valorAnalogico / <span class="nm">4095.0</span>) * <span class="nm">3.3</span>;
+
+    <span class="ty">Serial</span>.<span class="fn">printf</span>(<span class="st">"ADC: %d | Voltaje: %.2fV\n"</span>, valorAnalogico, voltaje);
+
+    <span class="fn">digitalWrite</span>(LED_PIN, HIGH);
+    <span class="fn">delay</span>(<span class="nm">500</span>);
+    <span class="fn">digitalWrite</span>(LED_PIN, LOW);
+    <span class="fn">delay</span>(<span class="nm">500</span>);
+}</code></pre>
+
+<pre data-lang="C++"><code><span class="cm">// ESP-IDF (framework nativo, más control que Arduino)</span>
+<span class="pp">#include</span> <span class="st">"freertos/FreeRTOS.h"</span>
+<span class="pp">#include</span> <span class="st">"freertos/task.h"</span>
+<span class="pp">#include</span> <span class="st">"driver/gpio.h"</span>
+
+<span class="kw">#define</span> LED_GPIO GPIO_NUM_2
+
+<span class="kw">void</span> <span class="fn">app_main</span>(<span class="kw">void</span>) {
+    gpio_reset_pin(LED_GPIO);
+    gpio_set_direction(LED_GPIO, GPIO_MODE_OUTPUT);
+
+    <span class="kw">while</span> (<span class="nm">1</span>) {
+        gpio_set_level(LED_GPIO, <span class="nm">1</span>);
+        vTaskDelay(<span class="nm">500</span> / portTICK_PERIOD_MS);  <span class="cm">// delay basado en FreeRTOS</span>
+        gpio_set_level(LED_GPIO, <span class="nm">0</span>);
+        vTaskDelay(<span class="nm">500</span> / portTICK_PERIOD_MS);
+    }
+}</code></pre>
+
+      <div class="box box-info">
+        <div class="box-title">📌 Arduino Framework vs ESP-IDF</div>
+        <p style="margin:0"><strong>Arduino</strong>: API simplificada, gran ecosistema de librerías, ideal para prototipado rápido. <strong>ESP-IDF</strong> (Espressif IoT Development Framework): acceso completo al hardware, mejor control de FreeRTOS, gestión de energía avanzada, necesario para producción y certificaciones. El ESP-IDF puede usarse con componentes Arduino como librería (arduino-esp32 as component).</p>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 6. STM32 -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="stm32">
+      <h2><span class="section-num">06</span>STM32</h2>
+      <div class="topic-divider"></div>
+
+      <p>La familia <strong>STM32</strong> de STMicroelectronics es el estándar de facto en microcontroladores Cortex-M para aplicaciones industriales y profesionales, gracias a su robustez, documentación exhaustiva, y amplio rango de periféricos.</p>
+
+      <h3>Series Principales</h3>
+      <table>
+        <tr><th>Serie</th><th>Core</th><th>Uso típico</th></tr>
+        <tr><td>STM32F0/F1</td><td>Cortex-M0/M3</td><td>Aplicaciones básicas, bajo costo</td></tr>
+        <tr><td>STM32F4</td><td>Cortex-M4F (con FPU)</td><td>DSP, control de motores, audio</td></tr>
+        <tr><td>STM32H7</td><td>Cortex-M7</td><td>Alto rendimiento, gráficos, procesamiento intensivo</td></tr>
+        <tr><td>STM32L4/L0</td><td>Cortex-M4/M0+</td><td>Ultra bajo consumo, wearables, baterías</td></tr>
+        <tr><td>STM32WB</td><td>Dual-core M4 + M0</td><td>BLE integrado, IoT inalámbrico</td></tr>
+      </table>
+
+      <h3>Programación Bare-Metal con Registros</h3>
+<pre data-lang="C"><code><span class="cm">// STM32 — Acceso directo a registros (sin HAL)</span>
+<span class="cm">// Configurar PA5 (LED en muchas Nucleo boards) como salida</span>
+
+<span class="pp">#define</span> RCC_AHB1ENR   (*(<span class="kw">volatile uint32_t</span>*)<span class="nm">0x40023830</span>)
+<span class="pp">#define</span> GPIOA_MODER   (*(<span class="kw">volatile uint32_t</span>*)<span class="nm">0x40020000</span>)
+<span class="pp">#define</span> GPIOA_ODR     (*(<span class="kw">volatile uint32_t</span>*)<span class="nm">0x40020014</span>)
+
+<span class="kw">int</span> <span class="fn">main</span>(<span class="kw">void</span>) {
+    RCC_AHB1ENR |= (<span class="nm">1</span> &lt;&lt; <span class="nm">0</span>);      <span class="cm">// habilitar clock de GPIOA</span>
+    GPIOA_MODER |= (<span class="nm">1</span> &lt;&lt; <span class="nm">10</span>);    <span class="cm">// PA5 como salida (bits 10-11 = 01)</span>
+
+    <span class="kw">while</span> (<span class="nm">1</span>) {
+        GPIOA_ODR ^= (<span class="nm">1</span> &lt;&lt; <span class="nm">5</span>);   <span class="cm">// toggle PA5</span>
+        <span class="kw">for</span> (<span class="kw">volatile int</span> i = <span class="nm">0</span>; i &lt; <span class="nm">1000000</span>; i++); <span class="cm">// delay aproximado</span>
+    }
+}</code></pre>
+
+<pre data-lang="C"><code><span class="cm">// Con HAL (Hardware Abstraction Layer) de STMicroelectronics — más legible</span>
+<span class="pp">#include</span> <span class="st">"stm32f4xx_hal.h"</span>
+
+<span class="kw">void</span> <span class="fn">SystemClock_Config</span>(<span class="kw">void</span>);
+
+<span class="kw">int</span> <span class="fn">main</span>(<span class="kw">void</span>) {
+    HAL_Init();
+    SystemClock_Config();
+
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+
+    GPIO_InitTypeDef gpio = {<span class="nm">0</span>};
+    gpio.Pin = GPIO_PIN_5;
+    gpio.Mode = GPIO_MODE_OUTPUT_PP;
+    gpio.Pull = GPIO_NOPULL;
+    gpio.Speed = GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_Init(GPIOA, &amp;gpio);
+
+    <span class="kw">while</span> (<span class="nm">1</span>) {
+        HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
+        HAL_Delay(<span class="nm">500</span>);  <span class="cm">// ms, usa SysTick internamente</span>
+    }
+}</code></pre>
+
+      <div class="box box-note">
+        <div class="box-title">💡 Registros Directos vs HAL</div>
+        <p style="margin:0">Acceso directo a registros: máximo control y rendimiento, código no portable entre familias de chip, requiere leer el datasheet/reference manual del chip específico. HAL: portabilidad entre chips STM32, código más legible, ligero overhead de rendimiento. La mayoría de proyectos profesionales usan HAL o LL (Low Layer, intermedio).</p>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 7. RP2040 -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="rp2040">
+      <h2><span class="section-num">07</span>RP2040 (Raspberry Pi Pico)</h2>
+      <div class="topic-divider"></div>
+
+      <p>El <strong>RP2040</strong> es el primer microcontrolador diseñado por la Raspberry Pi Foundation. Su característica distintiva son los <strong>PIO (Programmable I/O) state machines</strong>: ocho procesadores diminutos y programables que pueden implementar protocolos de comunicación personalizados en hardware, sin involucrar al CPU principal.</p>
+
+      <h3>Especificaciones</h3>
+      <ul>
+        <li>Dual-core ARM Cortex-M0+ @ 133MHz</li>
+        <li>264KB SRAM, sin flash interna (requiere flash QSPI externa)</li>
+        <li>2 PIO blocks con 4 state machines cada uno (8 total)</li>
+        <li>26 GPIOs multifuncionales</li>
+        <li>Excelente soporte de C/C++ SDK y MicroPython</li>
+      </ul>
+
+<pre data-lang="C"><code><span class="cm">// RP2040 — Pico SDK: usando PIO para generar señal WS2812 (NeoPixel)</span>
+<span class="pp">#include</span> <span class="st">"hardware/pio.h"</span>
+<span class="pp">#include</span> <span class="st">"ws2812.pio.h"</span>  <span class="cm">// generado desde archivo .pio</span>
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    PIO pio = pio0;
+    <span class="kw">int</span> sm = pio_claim_unused_sm(pio, <span class="bool">true</span>);
+    uint offset = pio_add_program(pio, &amp;ws2812_program);
+
+    ws2812_program_init(pio, sm, offset, WS2812_PIN, <span class="nm">800000</span>, <span class="bool">false</span>);
+
+    <span class="kw">while</span> (<span class="bool">true</span>) {
+        uint32_t color = <span class="nm">0x00FF00</span>;  <span class="cm">// verde, formato GRB</span>
+        pio_sm_put_blocking(pio, sm, color &lt;&lt; <span class="nm">8u</span>);
+        sleep_ms(<span class="nm">100</span>);
+    }
+}</code></pre>
+
+      <p>Generar la señal de tiempo crítico para WS2812 (LEDs direccionables) usando bit-banging con CPU sería propenso a jitter por interrupciones. Con PIO, el state machine genera la señal con timing exacto, independientemente de lo que haga el CPU principal.</p>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 8. FREERTOS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="rtos">
+      <h2><span class="section-num">08</span>FreeRTOS</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>FreeRTOS</strong> es el RTOS (Real-Time Operating System) más utilizado en sistemas embebidos. Es open source, ligero (puede correr en pocos KB de RAM), y soportado por prácticamente todos los fabricantes de microcontroladores.</p>
+
+      <h3>Conceptos Fundamentales</h3>
+      <ul>
+        <li><strong>Task (Tarea)</strong>: una función que se ejecuta de forma "concurrente" con otras tareas, cada una con su propio stack.</li>
+        <li><strong>Scheduler</strong>: decide qué tarea ejecutar en cada momento, basándose en prioridades.</li>
+        <li><strong>Preemption</strong>: el scheduler puede interrumpir una tarea de baja prioridad si una de mayor prioridad está lista para ejecutarse.</li>
+        <li><strong>Queue</strong>: mecanismo seguro para pasar datos entre tareas (o entre ISR y tareas).</li>
+        <li><strong>Semaphore / Mutex</strong>: sincronización entre tareas, protección de recursos compartidos.</li>
+      </ul>
+
+<pre data-lang="C"><code><span class="cm">// FreeRTOS — Crear dos tareas con distinta prioridad</span>
+<span class="pp">#include</span> <span class="st">"freertos/FreeRTOS.h"</span>
+<span class="pp">#include</span> <span class="st">"freertos/task.h"</span>
+<span class="pp">#include</span> <span class="st">"freertos/queue.h"</span>
+
+QueueHandle_t colaSensor;
+
+<span class="kw">void</span> <span class="fn">tareaSensor</span>(<span class="kw">void</span>* parametros) {
+    <span class="kw">int</span> lectura;
+    <span class="kw">while</span> (<span class="nm">1</span>) {
+        lectura = leerSensorADC();
+        xQueueSend(colaSensor, &amp;lectura, portMAX_DELAY);  <span class="cm">// enviar a la cola</span>
+        vTaskDelay(pdMS_TO_TICKS(<span class="nm">100</span>));               <span class="cm">// ceder CPU 100ms</span>
+    }
+}
+
+<span class="kw">void</span> <span class="fn">tareaProcesamiento</span>(<span class="kw">void</span>* parametros) {
+    <span class="kw">int</span> valorRecibido;
+    <span class="kw">while</span> (<span class="nm">1</span>) {
+        <span class="cm">// Bloquea la tarea hasta que llegue un dato (sin gastar CPU)</span>
+        <span class="kw">if</span> (xQueueReceive(colaSensor, &amp;valorRecibido, portMAX_DELAY) == pdTRUE) {
+            procesarYEnviarMQTT(valorRecibido);
+        }
+    }
+}
+
+<span class="kw">void</span> <span class="fn">app_main</span>(<span class="kw">void</span>) {
+    colaSensor = xQueueCreate(<span class="nm">10</span>, <span class="kw">sizeof</span>(<span class="kw">int</span>));
+
+    xTaskCreate(tareaSensor, <span class="st">"Sensor"</span>, <span class="nm">2048</span>, NULL, <span class="nm">2</span>, NULL);          <span class="cm">// prioridad 2</span>
+    xTaskCreate(tareaProcesamiento, <span class="st">"Procesamiento"</span>, <span class="nm">4096</span>, NULL, <span class="nm">1</span>, NULL);  <span class="cm">// prioridad 1</span>
+}</code></pre>
+
+      <h3>Mutex — Protección de Recursos Compartidos</h3>
+<pre data-lang="C"><code>SemaphoreHandle_t mutexUART;
+
+<span class="kw">void</span> <span class="fn">tareaA</span>(<span class="kw">void</span>* params) {
+    <span class="kw">while</span>(<span class="nm">1</span>) {
+        <span class="kw">if</span> (xSemaphoreTake(mutexUART, pdMS_TO_TICKS(<span class="nm">100</span>)) == pdTRUE) {
+            <span class="fn">printf</span>(<span class="st">"Mensaje de Tarea A\n"</span>);
+            xSemaphoreGive(mutexUART);  <span class="cm">// SIEMPRE liberar</span>
+        }
+        vTaskDelay(pdMS_TO_TICKS(<span class="nm">500</span>));
+    }
+}</code></pre>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Priority Inversion</div>
+        <p style="margin:0">Ocurre cuando una tarea de alta prioridad espera un mutex retenido por una tarea de baja prioridad, mientras una tarea de prioridad media bloquea indefinidamente a la de baja prioridad. FreeRTOS implementa <strong>priority inheritance</strong>: la tarea de baja prioridad que retiene el mutex hereda temporalmente la prioridad de la tarea que espera, evitando el bloqueo.</p>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 9. BARE METAL -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="bare-metal">
+      <h2><span class="section-num">09</span>Bare Metal vs RTOS</h2>
+      <div class="topic-divider"></div>
+
+      <table>
+        <tr><th></th><th>Bare Metal (Super Loop)</th><th>RTOS</th></tr>
+        <tr><td>Complejidad</td><td>Baja — un loop principal</td><td>Media-Alta — gestión de tareas y sincronización</td></tr>
+        <tr><td>Determinismo</td><td>Total (si está bien diseñado)</td><td>Alto, con scheduling configurable</td></tr>
+        <tr><td>Multitarea</td><td>Manual (state machines, polling)</td><td>Nativa, preemptiva</td></tr>
+        <tr><td>Uso de RAM</td><td>Mínimo</td><td>Overhead por cada stack de tarea</td></tr>
+        <tr><td>Cuándo usar</td><td>Proyectos simples, recursos muy limitados, máximo determinismo</td><td>Múltiples subsistemas concurrentes (sensores, comunicación, UI)</td></tr>
+      </table>
+
+<pre data-lang="C"><code><span class="cm">// Patrón Super Loop (bare metal) con máquina de estados</span>
+<span class="kw">typedef enum</span> { ESTADO_IDLE, ESTADO_LEYENDO, ESTADO_ENVIANDO } Estado;
+Estado estadoActual = ESTADO_IDLE;
+
+<span class="kw">int</span> <span class="fn">main</span>(<span class="kw">void</span>) {
+    inicializarHardware();
+
+    <span class="kw">while</span> (<span class="nm">1</span>) {
+        <span class="kw">switch</span> (estadoActual) {
+            <span class="kw">case</span> ESTADO_IDLE:
+                <span class="kw">if</span> (temporizadorExpirado()) estadoActual = ESTADO_LEYENDO;
+                <span class="kw">break</span>;
+            <span class="kw">case</span> ESTADO_LEYENDO:
+                leerSensor();
+                estadoActual = ESTADO_ENVIANDO;
+                <span class="kw">break</span>;
+            <span class="kw">case</span> ESTADO_ENVIANDO:
+                enviarDatos();
+                estadoActual = ESTADO_IDLE;
+                <span class="kw">break</span>;
+        }
+        procesarInterrupcionesPendientes();
+    }
+}</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 10. UART -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="uart">
+      <h2><span class="section-num">10</span>UART</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>UART</strong> (Universal Asynchronous Receiver/Transmitter) es el protocolo de comunicación serial más simple: solo dos líneas (TX y RX), sin línea de reloj compartida (asíncrono). Ambos extremos deben acordar la velocidad (baud rate) de antemano.</p>
+
+      <h3>Parámetros de Configuración</h3>
+      <table>
+        <tr><th>Parámetro</th><th>Valores comunes</th><th>Descripción</th></tr>
+        <tr><td>Baud Rate</td><td>9600, 115200, 921600</td><td>Bits por segundo</td></tr>
+        <tr><td>Data Bits</td><td>8 (más común), 7</td><td>Bits de datos por frame</td></tr>
+        <tr><td>Parity</td><td>None, Even, Odd</td><td>Bit de paridad para detección de errores</td></tr>
+        <tr><td>Stop Bits</td><td>1, 2</td><td>Bits que marcan el fin del frame</td></tr>
+      </table>
+
+      <div class="pinout">
+        <div class="pin-col">
+          <div class="pin"><div class="pin-dot" style="background:var(--green)"></div><span class="pin-label">TX (transmite)</span></div>
+          <div class="pin"><div class="pin-dot" style="background:var(--cyan)"></div><span class="pin-label">RX (recibe)</span></div>
+          <div class="pin"><div class="pin-dot" style="background:var(--t3)"></div><span class="pin-label">GND (común)</span></div>
+        </div>
+      </div>
+
+      <p>El TX de un dispositivo debe conectarse al RX del otro (cruzado), no TX-TX. Esto es la fuente más común de errores de cableado en UART.</p>
+
+<pre data-lang="C++"><code><span class="cm">// ESP32 — UART básico (Serial1, segundo puerto UART)</span>
+HardwareSerial miUART(<span class="nm">1</span>);
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+    miUART.<span class="fn">begin</span>(<span class="nm">115200</span>, SERIAL_8N1, RX_PIN, TX_PIN);  <span class="cm">// 8 data, no parity, 1 stop</span>
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+    <span class="kw">if</span> (miUART.<span class="fn">available</span>()) {
+        <span class="ty">String</span> linea = miUART.<span class="fn">readStringUntil</span>(<span class="st">'\n'</span>);
+        <span class="ty">Serial</span>.<span class="fn">println</span>(<span class="st">"Recibido: "</span> + linea);
+    }
+}</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 11. SPI -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="spi">
+      <h2><span class="section-num">11</span>SPI</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>SPI</strong> (Serial Peripheral Interface) es un protocolo síncrono de alta velocidad, ideal para sensores rápidos, pantallas, y memoria flash externa. Usa una línea de reloj compartida, lo que permite velocidades mucho mayores que UART (hasta decenas de MHz).</p>
+
+      <h3>Líneas SPI</h3>
+      <ul>
+        <li><strong>SCLK</strong> (Serial Clock): generada por el master, sincroniza la transferencia.</li>
+        <li><strong>MOSI</strong> (Master Out, Slave In): datos del master al esclavo.</li>
+        <li><strong>MISO</strong> (Master In, Slave Out): datos del esclavo al master.</li>
+        <li><strong>CS/SS</strong> (Chip Select): una línea por cada esclavo, el master la baja para "seleccionar" con cuál esclavo comunica.</li>
+      </ul>
+
+      <div class="box box-info">
+        <div class="box-title">📌 SPI Permite Múltiples Esclavos</div>
+        <p style="margin:0">A diferencia de I2C (que usa direcciones), SPI usa una línea CS dedicada por dispositivo. Esto permite mayor velocidad (sin overhead de direccionamiento) pero requiere más pines del microcontrolador conforme aumentan los esclavos.</p>
+      </div>
+
+<pre data-lang="C++"><code><span class="cm">// ESP32 — Leer un sensor BME280 (temperatura/humedad) por SPI</span>
+<span class="pp">#include</span> <span class="st">&lt;SPI.h&gt;</span>
+
+<span class="kw">const int</span> CS_PIN = <span class="nm">5</span>;
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+    <span class="fn">pinMode</span>(CS_PIN, OUTPUT);
+    <span class="fn">digitalWrite</span>(CS_PIN, HIGH);  <span class="cm">// deseleccionado por defecto</span>
+    SPI.<span class="fn">begin</span>();  <span class="cm">// SCK, MISO, MOSI en pines default del ESP32</span>
+}
+
+<span class="kw">uint8_t</span> <span class="fn">leerRegistro</span>(<span class="kw">uint8_t</span> direccion) {
+    SPI.<span class="fn">beginTransaction</span>(SPISettings(<span class="nm">1000000</span>, MSBFIRST, SPI_MODE0));
+    <span class="fn">digitalWrite</span>(CS_PIN, LOW);          <span class="cm">// seleccionar el dispositivo</span>
+
+    SPI.<span class="fn">transfer</span>(direccion | <span class="nm">0x80</span>);  <span class="cm">// bit 7 = read</span>
+    <span class="kw">uint8_t</span> valor = SPI.<span class="fn">transfer</span>(<span class="nm">0x00</span>); <span class="cm">// enviar dummy, recibir el dato</span>
+
+    <span class="fn">digitalWrite</span>(CS_PIN, HIGH);         <span class="cm">// deseleccionar</span>
+    SPI.<span class="fn">endTransaction</span>();
+    <span class="kw">return</span> valor;
+}</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 12. I2C -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="i2c">
+      <h2><span class="section-num">12</span>I2C</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>I2C</strong> (Inter-Integrated Circuit) usa solo 2 líneas para conectar múltiples dispositivos, cada uno identificado por una dirección de 7 (o 10) bits. Es más lento que SPI pero requiere muchos menos pines, ideal cuando hay muchos sensores en el bus.</p>
+
+      <h3>Líneas I2C</h3>
+      <ul>
+        <li><strong>SDA</strong> (Serial Data): línea bidireccional de datos.</li>
+        <li><strong>SCL</strong> (Serial Clock): generada por el master.</li>
+      </ul>
+
+      <p>Ambas líneas son <strong>open-drain</strong> y requieren resistencias pull-up externas (típicamente 4.7kΩ) porque los dispositivos solo pueden tirar la línea a LOW, nunca forzarla a HIGH activamente.</p>
+
+<pre data-lang="C++"><code><span class="cm">// ESP32 — Escanear el bus I2C para encontrar dispositivos conectados</span>
+<span class="pp">#include</span> <span class="st">&lt;Wire.h&gt;</span>
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+    <span class="ty">Serial</span>.<span class="fn">begin</span>(<span class="nm">115200</span>);
+    Wire.<span class="fn">begin</span>(SDA_PIN, SCL_PIN, <span class="nm">100000</span>);  <span class="cm">// 100kHz standard mode</span>
+
+    <span class="ty">Serial</span>.<span class="fn">println</span>(<span class="st">"Escaneando bus I2C..."</span>);
+    <span class="kw">for</span> (<span class="kw">uint8_t</span> direccion = <span class="nm">1</span>; direccion &lt; <span class="nm">127</span>; direccion++) {
+        Wire.<span class="fn">beginTransmission</span>(direccion);
+        <span class="kw">if</span> (Wire.<span class="fn">endTransmission</span>() == <span class="nm">0</span>) {
+            <span class="ty">Serial</span>.<span class="fn">printf</span>(<span class="st">"Dispositivo encontrado en 0x%02X\n"</span>, direccion);
+        }
+    }
+}
+
+<span class="cm">// Leer un sensor de temperatura (ej: LM75) por I2C</span>
+<span class="kw">float</span> <span class="fn">leerTemperatura</span>() {
+    <span class="kw">const uint8_t</span> DIRECCION_SENSOR = <span class="nm">0x48</span>;
+
+    Wire.<span class="fn">beginTransmission</span>(DIRECCION_SENSOR);
+    Wire.<span class="fn">write</span>(<span class="nm">0x00</span>);  <span class="cm">// registro de temperatura</span>
+    Wire.<span class="fn">endTransmission</span>();
+
+    Wire.<span class="fn">requestFrom</span>(DIRECCION_SENSOR, (<span class="kw">uint8_t</span>)<span class="nm">2</span>);
+    <span class="kw">int16_t</span> raw = (Wire.<span class="fn">read</span>() &lt;&lt; <span class="nm">8</span>) | Wire.<span class="fn">read</span>();
+    <span class="kw">return</span> raw / <span class="nm">256.0</span>;
+}</code></pre>
+
+      <h3>SPI vs I2C — Comparación</h3>
+      <table>
+        <tr><th></th><th>SPI</th><th>I2C</th></tr>
+        <tr><td>Pines necesarios</td><td>4 + 1 por esclavo (CS)</td><td>2 (compartidos por todos)</td></tr>
+        <tr><td>Velocidad típica</td><td>1-50+ MHz</td><td>100kHz-3.4MHz</td></tr>
+        <tr><td>Direccionamiento</td><td>Por línea CS física</td><td>Por dirección de 7 bits</td></tr>
+        <tr><td>Full duplex</td><td>Sí (MOSI y MISO simultáneos)</td><td>No (half duplex en SDA)</td></tr>
+        <tr><td>Confirmación (ACK)</td><td>No</td><td>Sí, en cada byte</td></tr>
+        <tr><td>Uso ideal</td><td>Sensores rápidos, displays, flash</td><td>Múltiples sensores de baja velocidad</td></tr>
+      </table>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 13. BLE -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="ble">
+      <h2><span class="section-num">13</span>BLE — Bluetooth Low Energy</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>BLE</strong> está diseñado para transmisión de datos pequeños con consumo de energía mínimo, ideal para wearables, sensores con batería, y beacons. Es muy diferente del Bluetooth Classic.</p>
+
+      <h3>Conceptos GATT</h3>
+      <ul>
+        <li><strong>Service</strong>: agrupación lógica de funcionalidad (ej: "Heart Rate Service").</li>
+        <li><strong>Characteristic</strong>: un dato específico dentro de un servicio (ej: "Heart Rate Value"), con propiedades como Read, Write, Notify.</li>
+        <li><strong>UUID</strong>: identificador único de 128 bits (o abreviado de 16 bits para servicios estándar) para servicios y características.</li>
+      </ul>
+
+<pre data-lang="C++"><code><span class="cm">// ESP32 — Servidor BLE básico con una característica</span>
+<span class="pp">#include</span> <span class="st">&lt;BLEDevice.h&gt;</span>
+<span class="pp">#include</span> <span class="st">&lt;BLEServer.h&gt;</span>
+<span class="pp">#include</span> <span class="st">&lt;BLEUtils.h&gt;</span>
+
+<span class="pp">#define</span> SERVICE_UUID        <span class="st">"4fafc201-1fb5-459e-8fcc-c5c9c331914b"</span>
+<span class="pp">#define</span> CHARACTERISTIC_UUID <span class="st">"beb5483e-36e1-4688-b7f5-ea07361b26a8"</span>
+
+BLECharacteristic *caracteristica;
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+    BLEDevice::<span class="fn">init</span>(<span class="st">"ESP32-Sensor"</span>);
+    BLEServer *servidor = BLEDevice::<span class="fn">createServer</span>();
+    BLEService *servicio = servidor-&gt;<span class="fn">createService</span>(SERVICE_UUID);
+
+    caracteristica = servicio-&gt;<span class="fn">createCharacteristic</span>(
+        CHARACTERISTIC_UUID,
+        BLECharacteristic::PROPERTY_READ | BLECharacteristic::PROPERTY_NOTIFY
+    );
+
+    servicio-&gt;<span class="fn">start</span>();
+    BLEAdvertising *advertising = BLEDevice::<span class="fn">getAdvertising</span>();
+    advertising-&gt;<span class="fn">addServiceUUID</span>(SERVICE_UUID);
+    advertising-&gt;<span class="fn">start</span>();  <span class="cm">// el dispositivo es ahora descubrible</span>
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+    <span class="kw">float</span> temperatura = leerSensor();
+    caracteristica-&gt;<span class="fn">setValue</span>(temperatura);
+    caracteristica-&gt;<span class="fn">notify</span>();  <span class="cm">// notificar a clientes suscritos</span>
+    <span class="fn">delay</span>(<span class="nm">1000</span>);
+}</code></pre>
+
+      <h3>Consumo de Energía — Por Qué BLE es "Low Energy"</h3>
+      <p>BLE pasa la mayoría del tiempo en estado de bajo consumo, despertando solo brevemente para transmitir (connection events) según un intervalo configurable. Un sensor BLE bien optimizado puede funcionar durante años con una batería de moneda (CR2032).</p>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 14. WIFI -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="wifi">
+      <h2><span class="section-num">14</span>WiFi en Embebidos</h2>
+      <div class="topic-divider"></div>
+
+<pre data-lang="C++"><code><span class="cm">// ESP32 — Conexión WiFi con manejo de eventos</span>
+<span class="pp">#include</span> <span class="st">&lt;WiFi.h&gt;</span>
+
+<span class="kw">void</span> <span class="fn">onWiFiEvent</span>(WiFiEvent_t evento) {
+    <span class="kw">switch</span> (evento) {
+        <span class="kw">case</span> ARDUINO_EVENT_WIFI_STA_CONNECTED:
+            <span class="ty">Serial</span>.<span class="fn">println</span>(<span class="st">"Conectado al AP"</span>);
+            <span class="kw">break</span>;
+        <span class="kw">case</span> ARDUINO_EVENT_WIFI_STA_GOT_IP:
+            <span class="ty">Serial</span>.<span class="fn">print</span>(<span class="st">"IP obtenida: "</span>);
+            <span class="ty">Serial</span>.<span class="fn">println</span>(WiFi.<span class="fn">localIP</span>());
+            <span class="kw">break</span>;
+        <span class="kw">case</span> ARDUINO_EVENT_WIFI_STA_DISCONNECTED:
+            <span class="ty">Serial</span>.<span class="fn">println</span>(<span class="st">"Desconectado, reintentando..."</span>);
+            WiFi.<span class="fn">reconnect</span>();
+            <span class="kw">break</span>;
+    }
+}
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+    <span class="ty">Serial</span>.<span class="fn">begin</span>(<span class="nm">115200</span>);
+    WiFi.<span class="fn">onEvent</span>(onWiFiEvent);
+    WiFi.<span class="fn">mode</span>(WIFI_STA);
+    WiFi.<span class="fn">begin</span>(<span class="st">"NombreRed"</span>, <span class="st">"contraseña"</span>);
+}</code></pre>
+
+      <h3>Modos de Operación WiFi en Embebidos</h3>
+      <table>
+        <tr><th>Modo</th><th>Descripción</th><th>Uso típico</th></tr>
+        <tr><td>Station (STA)</td><td>Se conecta a un router/AP existente</td><td>Sensores conectados a la red doméstica</td></tr>
+        <tr><td>Access Point (AP)</td><td>El dispositivo crea su propia red WiFi</td><td>Configuración inicial (captive portal)</td></tr>
+        <tr><td>STA + AP</td><td>Ambos modos simultáneos</td><td>Mesh networks, configuración mientras conectado</td></tr>
+        <tr><td>ESP-NOW</td><td>Protocolo propietario sin router, baja latencia</td><td>Comunicación directa entre ESP32s</td></tr>
+      </table>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 15. MQTT -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="mqtt">
+      <h2><span class="section-num">15</span>MQTT</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>MQTT</strong> (Message Queuing Telemetry Transport) es el protocolo de mensajería estándar para IoT. Es extremadamente ligero (overhead mínimo de cabecera), usa el patrón publish/subscribe, e ideal para dispositivos con recursos limitados y conexiones inestables.</p>
+
+      <h3>Conceptos MQTT</h3>
+      <ul>
+        <li><strong>Broker</strong>: servidor central que enruta mensajes entre publishers y subscribers (Mosquitto, EMQX, AWS IoT Core).</li>
+        <li><strong>Topic</strong>: ruta jerárquica de mensajes (ej: <code>casa/salon/temperatura</code>).</li>
+        <li><strong>QoS (Quality of Service)</strong>: nivel de garantía de entrega (0, 1, 2).</li>
+        <li><strong>Retained Message</strong>: el broker guarda el último mensaje de un topic para entregarlo a nuevos suscriptores.</li>
+        <li><strong>Last Will and Testament (LWT)</strong>: mensaje que el broker publica automáticamente si el cliente se desconecta inesperadamente.</li>
+      </ul>
+
+      <table>
+        <tr><th>QoS</th><th>Garantía</th><th>Cuándo usar</th></tr>
+        <tr><td>0</td><td>At most once (fire and forget)</td><td>Telemetría frecuente donde perder algún dato es aceptable</td></tr>
+        <tr><td>1</td><td>At least once (puede duplicarse)</td><td>Comandos importantes, donde duplicar es mejor que perder</td></tr>
+        <tr><td>2</td><td>Exactly once (garantía completa)</td><td>Transacciones críticas, facturación</td></tr>
+      </table>
+
+<pre data-lang="C++"><code><span class="cm">// ESP32 — Cliente MQTT con PubSubClient</span>
+<span class="pp">#include</span> <span class="st">&lt;WiFi.h&gt;</span>
+<span class="pp">#include</span> <span class="st">&lt;PubSubClient.h&gt;</span>
+
+WiFiClient espClient;
+PubSubClient mqtt(espClient);
+
+<span class="kw">void</span> <span class="fn">callbackMQTT</span>(<span class="kw">char</span>* topic, <span class="kw">byte</span>* payload, <span class="kw">unsigned int</span> length) {
+    <span class="ty">String</span> mensaje;
+    <span class="kw">for</span> (<span class="kw">unsigned int</span> i = <span class="nm">0</span>; i &lt; length; i++) mensaje += (<span class="kw">char</span>)payload[i];
+
+    <span class="ty">Serial</span>.<span class="fn">printf</span>(<span class="st">"Mensaje en %s: %s\n"</span>, topic, mensaje.<span class="fn">c_str</span>());
+
+    <span class="kw">if</span> (<span class="ty">String</span>(topic) == <span class="st">"casa/salon/led"</span>) {
+        <span class="fn">digitalWrite</span>(LED_PIN, mensaje == <span class="st">"ON"</span> ? HIGH : LOW);
+    }
+}
+
+<span class="kw">void</span> <span class="fn">reconectarMQTT</span>() {
+    <span class="kw">while</span> (!mqtt.<span class="fn">connected</span>()) {
+        <span class="ty">String</span> clientId = <span class="st">"ESP32-"</span> + <span class="ty">String</span>(<span class="fn">random</span>(<span class="nm">0xffff</span>), HEX);
+
+        <span class="cm">// LWT: si se desconecta abruptamente, el broker publica esto</span>
+        <span class="kw">if</span> (mqtt.<span class="fn">connect</span>(clientId.<span class="fn">c_str</span>(),
+                <span class="st">"casa/salon/estado"</span>, <span class="nm">1</span>, <span class="bool">true</span>, <span class="st">"offline"</span>)) {
+            mqtt.<span class="fn">publish</span>(<span class="st">"casa/salon/estado"</span>, <span class="st">"online"</span>, <span class="bool">true</span>);  <span class="cm">// retained</span>
+            mqtt.<span class="fn">subscribe</span>(<span class="st">"casa/salon/led"</span>);
+        } <span class="kw">else</span> {
+            <span class="fn">delay</span>(<span class="nm">5000</span>);
+        }
+    }
+}
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+    mqtt.<span class="fn">setServer</span>(<span class="st">"broker.local"</span>, <span class="nm">1883</span>);
+    mqtt.<span class="fn">setCallback</span>(callbackMQTT);
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+    <span class="kw">if</span> (!mqtt.<span class="fn">connected</span>()) reconectarMQTT();
+    mqtt.<span class="fn">loop</span>();  <span class="cm">// procesa mensajes entrantes y mantiene keep-alive</span>
+
+    <span class="kw">static unsigned long</span> ultimoEnvio = <span class="nm">0</span>;
+    <span class="kw">if</span> (millis() - ultimoEnvio > <span class="nm">5000</span>) {
+        <span class="kw">float</span> temp = leerSensor();
+        <span class="ty">String</span> payload = <span class="ty">String</span>(temp);
+        mqtt.<span class="fn">publish</span>(<span class="st">"casa/salon/temperatura"</span>, payload.<span class="fn">c_str</span>());
+        ultimoEnvio = millis();
+    }
+}</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 16. LORA -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="lora">
+      <h2><span class="section-num">16</span>LoRa / LPWAN</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>LoRa</strong> (Long Range) es una tecnología de modulación de radio que permite transmisión de datos a varios kilómetros con consumo de energía extremadamente bajo, a costa de un ancho de banda muy reducido (cientos de bps a pocos kbps).</p>
+
+      <h3>LoRa vs LoRaWAN</h3>
+      <p><strong>LoRa</strong> es la capa física de radio (modulación). <strong>LoRaWAN</strong> es el protocolo de red completo construido sobre LoRa, definiendo cómo los dispositivos se autentican, transmiten y cómo los gateways reenvían datos a un servidor de red.</p>
+
+      <h3>Comparación de Tecnologías LPWAN</h3>
+      <table>
+        <tr><th>Tecnología</th><th>Alcance</th><th>Consumo</th><th>Ancho de banda</th><th>Costo</th></tr>
+        <tr><td>LoRaWAN</td><td>2-15 km (rural)</td><td>Muy bajo</td><td>Muy bajo (0.3-50 kbps)</td><td>Bajo (sin tarifa de operador si red propia)</td></tr>
+        <tr><td>NB-IoT</td><td>1-10 km</td><td>Bajo</td><td>Bajo (~250 kbps)</td><td>Requiere SIM/tarifa de operador</td></tr>
+        <tr><td>Sigfox</td><td>3-50 km</td><td>Muy bajo</td><td>Muy bajo (100 bps)</td><td>Tarifa por dispositivo/año</td></tr>
+        <tr><td>WiFi</td><td>~50-100m</td><td>Alto</td><td>Alto (Mbps)</td><td>Sin tarifa, requiere router cercano</td></tr>
+        <tr><td>BLE</td><td>~10-100m</td><td>Muy bajo</td><td>Medio</td><td>Sin tarifa</td></tr>
+      </table>
+
+      <div class="box box-success">
+        <div class="box-title">✅ Cuándo Elegir LoRaWAN</div>
+        <p style="margin:0">Ideal para: agricultura (sensores de humedad en campos extensos), monitoreo ambiental, medidores inteligentes (agua, gas), tracking de activos en áreas rurales/industriales — cualquier escenario donde el dispositivo necesita transmitir pocos bytes con baja frecuencia, a gran distancia, con baterías de larga duración (años).</p>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 17. ARQUITECTURA IOT -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="iot-arch">
+      <h2><span class="section-num">17</span>Arquitecturas IoT Modernas</h2>
+      <div class="topic-divider"></div>
+
+      <div class="diagram">
+        <div class="diagram-title">Arquitectura IoT de Tres Capas</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="background:rgba(255,107,53,.08);border:1px solid rgba(255,107,53,.3);border-radius:8px;padding:14px">
+            <strong style="color:var(--orange)">Capa de Dispositivo (Edge)</strong>
+            <div style="font-size:12px;color:var(--t2);margin-top:4px">Sensores, microcontroladores, actuadores. Comunicación local: BLE, LoRa, Zigbee.</div>
+          </div>
+          <div style="text-align:center;color:var(--t3)">↕</div>
+          <div style="background:rgba(255,214,10,.08);border:1px solid rgba(255,214,10,.3);border-radius:8px;padding:14px">
+            <strong style="color:var(--yellow)">Capa de Gateway / Edge Computing</strong>
+            <div style="font-size:12px;color:var(--t2);margin-top:4px">Agrega datos de múltiples dispositivos, preprocesa, traduce protocolos, conecta a Internet. (Raspberry Pi, gateways industriales)</div>
+          </div>
+          <div style="text-align:center;color:var(--t3)">↕</div>
+          <div style="background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.3);border-radius:8px;padding:14px">
+            <strong style="color:var(--blue)">Capa Cloud / Plataforma</strong>
+            <div style="font-size:12px;color:var(--t2);margin-top:4px">Broker MQTT, procesamiento de streams, almacenamiento de series temporales, dashboards, ML.</div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Bases de Datos de Series Temporales</h3>
+      <p>Los datos de sensores son inherentemente series temporales (timestamp + valor). Bases de datos especializadas como <strong>InfluxDB</strong>, <strong>TimescaleDB</strong> (extensión de PostgreSQL) o <strong>Prometheus</strong> están optimizadas para este patrón: escritura de alto volumen, compresión eficiente, queries de agregación por ventanas de tiempo.</p>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 18. OTA -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="ota">
+      <h2><span class="section-num">18</span>OTA Updates</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>OTA</strong> (Over-The-Air) permite actualizar el firmware de dispositivos desplegados remotamente, sin acceso físico. Es esencial para corregir bugs y vulnerabilidades en dispositivos ya instalados en campo.</p>
+
+      <h3>Esquema Dual-Bank (A/B Partitions)</h3>
+      <p>La estrategia más segura: el dispositivo tiene dos particiones de firmware. La actualización se escribe en la partición inactiva mientras el dispositivo sigue funcionando con la activa. Solo tras verificar que la nueva imagen es válida (checksum, firma digital), el bootloader cambia a la nueva partición. Si el nuevo firmware falla en arrancar, el bootloader revierte automáticamente a la partición anterior (rollback).</p>
+
+<pre data-lang="C++"><code><span class="cm">// ESP32 — OTA básico usando la librería Update</span>
+<span class="pp">#include</span> <span class="st">&lt;Update.h&gt;</span>
+<span class="pp">#include</span> <span class="st">&lt;HTTPClient.h&gt;</span>
+
+<span class="kw">void</span> <span class="fn">verificarYActualizar</span>(<span class="ty">String</span> urlFirmware) {
+    HTTPClient http;
+    http.<span class="fn">begin</span>(urlFirmware);
+    <span class="kw">int</span> codigoHttp = http.<span class="fn">GET</span>();
+
+    <span class="kw">if</span> (codigoHttp == HTTP_CODE_OK) {
+        <span class="kw">int</span> tamañoFirmware = http.<span class="fn">getSize</span>();
+
+        <span class="kw">if</span> (Update.<span class="fn">begin</span>(tamañoFirmware)) {
+            WiFiClient* stream = http.<span class="fn">getStreamPtr</span>();
+            <span class="kw">size_t</span> escrito = Update.<span class="fn">writeStream</span>(*stream);
+
+            <span class="kw">if</span> (escrito == tamañoFirmware && Update.<span class="fn">end</span>()) {
+                <span class="kw">if</span> (Update.<span class="fn">isFinished</span>()) {
+                    <span class="ty">Serial</span>.<span class="fn">println</span>(<span class="st">"OTA exitosa, reiniciando..."</span>);
+                    ESP.<span class="fn">restart</span>();  <span class="cm">// arranca con el nuevo firmware</span>
+                }
+            }
+        }
+    }
+    http.<span class="fn">end</span>();
+}</code></pre>
+
+      <div class="check-list">
+        <div class="check-list-title">Checklist de OTA Seguro</div>
+        <ul>
+          <li><span class="cl-icon">✅</span>Firma digital del firmware verificada antes de aplicar</li>
+          <li><span class="cl-icon">✅</span>Descarga sobre HTTPS/TLS</li>
+          <li><span class="cl-icon">✅</span>Checksum (SHA-256) del binario verificado tras descarga</li>
+          <li><span class="cl-icon">✅</span>Particionado dual (A/B) con rollback automático</li>
+          <li><span class="cl-icon">✅</span>Versionado del firmware para evitar downgrade malicioso</li>
+          <li><span class="cl-icon">✅</span>Rollout gradual (canary) en lugar de actualizar toda la flota simultáneamente</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 19. GESTIÓN DE ENERGÍA -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="power">
+      <h2><span class="section-num">19</span>Gestión de Energía</h2>
+      <div class="topic-divider"></div>
+
+      <p>Para dispositivos alimentados por batería, la gestión de energía determina la vida útil del producto. Una estrategia de sleep mal diseñada puede ser la diferencia entre meses y años de autonomía.</p>
+
+      <h3>Modos de Sleep en ESP32</h3>
+      <table>
+        <tr><th>Modo</th><th>Consumo</th><th>Tiempo de despertar</th><th>Qué se mantiene</th></tr>
+        <tr><td>Active</td><td>~160-260mA</td><td>—</td><td>Todo activo</td></tr>
+        <tr><td>Modem Sleep</td><td>~20mA</td><td>Instantáneo</td><td>CPU activo, radio apagada entre transmisiones</td></tr>
+        <tr><td>Light Sleep</td><td>~0.8mA</td><td>~ms</td><td>RAM preservada, periféricos pausados</td></tr>
+        <tr><td>Deep Sleep</td><td>~10µA</td><td>~ms (reboot)</td><td>Solo RTC RAM (datos limitados), reinicia el programa</td></tr>
+        <tr><td>Hibernation</td><td>~2.5µA</td><td>Reboot completo</td><td>Nada — reinicio total</td></tr>
+      </table>
+
+<pre data-lang="C++"><code><span class="cm">// ESP32 — Deep Sleep con wake-up por temporizador</span>
+<span class="pp">#define</span> uS_TO_S_FACTOR <span class="nm">1000000ULL</span>
+<span class="pp">#define</span> TIEMPO_DORMIR  <span class="nm">600</span>  <span class="cm">// 10 minutos</span>
+
+RTC_DATA_ATTR <span class="kw">int</span> contadorDespertar = <span class="nm">0</span>;  <span class="cm">// sobrevive al deep sleep</span>
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+    contadorDespertar++;
+    <span class="ty">Serial</span>.<span class="fn">printf</span>(<span class="st">"Despertar número: %d\n"</span>, contadorDespertar);
+
+    <span class="cm">// Hacer el trabajo: leer sensor, enviar datos por WiFi</span>
+    leerYEnviarDatos();
+
+    <span class="cm">// Configurar wake-up por temporizador y dormir</span>
+    esp_sleep_enable_timer_wakeup(TIEMPO_DORMIR * uS_TO_S_FACTOR);
+    esp_deep_sleep_start();  <span class="cm">// el programa reinicia desde setup() al despertar</span>
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() {} <span class="cm">// nunca se alcanza en deep sleep</span></code></pre>
+
+      <h3>Wake-up por GPIO (Interrupción Externa)</h3>
+<pre data-lang="C++"><code><span class="cm">// Despertar cuando un sensor PIR detecta movimiento</span>
+<span class="kw">void</span> <span class="fn">setup</span>() {
+    esp_sleep_enable_ext0_wakeup(GPIO_NUM_33, <span class="nm">1</span>);  <span class="cm">// despertar en flanco HIGH</span>
+    esp_deep_sleep_start();
+}</code></pre>
+
+      <div class="box box-success">
+        <div class="box-title">✅ Estrategias para Maximizar Autonomía</div>
+        <ul style="margin:0">
+          <li>Usar deep sleep agresivamente; despertar solo lo necesario para leer/transmitir.</li>
+          <li>Minimizar tiempo de conexión WiFi (es el mayor consumidor): usar IPs estáticas para evitar DHCP en cada despertar.</li>
+          <li>Preferir BLE o LoRa sobre WiFi cuando el caso de uso lo permita.</li>
+          <li>Reducir la frecuencia de CPU cuando no se necesita máximo rendimiento.</li>
+          <li>Apagar periféricos no usados (ADC, sensores externos) entre lecturas.</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 20. ENTREVISTAS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="interviews">
+      <h2><span class="section-num">20</span>Preguntas de Entrevista</h2>
+      <div class="topic-divider"></div>
+
+      <div class="interview-grid">
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Cuál es la diferencia entre SPI e I2C?</div>
+          <div class="iq-a">SPI usa 4+ líneas (SCLK, MOSI, MISO, CS por esclavo), es full-duplex, más rápido (hasta decenas de MHz), sin direccionamiento ni ACK. I2C usa solo 2 líneas (SDA, SCL) compartidas por todos los dispositivos, direccionados por 7 bits, half-duplex, más lento pero requiere muchos menos pines. SPI conviene para pocos dispositivos rápidos; I2C para muchos dispositivos lentos.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué I2C necesita resistencias pull-up externas?</div>
+          <div class="iq-a">Las líneas I2C son open-drain: cada dispositivo solo puede tirar la línea a LOW (conectarla a GND), nunca forzarla activamente a HIGH. Sin resistencias pull-up a VCC, la línea quedaría flotante cuando ningún dispositivo la maneja. Las resistencias (típicamente 4.7kΩ) garantizan que la línea regrese a HIGH cuando ningún dispositivo la está bajando.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué es priority inversion en FreeRTOS y cómo se resuelve?</div>
+          <div class="iq-a">Ocurre cuando una tarea de alta prioridad espera un mutex retenido por una de baja prioridad, mientras una tarea de prioridad media bloquea indefinidamente a la de baja. FreeRTOS implementa priority inheritance: la tarea de baja prioridad que retiene el mutex hereda temporalmente la prioridad de la tarea de mayor prioridad que espera, garantizando que termine y libere el mutex más rápido.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Cuándo elegirías bare metal sobre un RTOS?</div>
+          <div class="iq-a">Bare metal conviene cuando: los recursos son extremadamente limitados (pocos KB de RAM), la aplicación es simple con un único flujo de control claro, se necesita determinismo absoluto sin overhead de scheduler, o el equipo no tiene experiencia con RTOS. RTOS conviene cuando hay múltiples subsistemas concurrentes (sensores, comunicación, UI) que se benefician de tareas independientes con prioridades.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué es el esquema dual-bank en OTA y por qué es importante?</div>
+          <div class="iq-a">El dispositivo mantiene dos particiones de firmware. La actualización se escribe en la partición inactiva mientras el dispositivo sigue operando con la activa, evitando downtime. Tras verificar la integridad del nuevo firmware (firma, checksum), el bootloader cambia a la nueva partición. Si el nuevo firmware falla en arrancar correctamente, revierte automáticamente — crítico para dispositivos remotos sin acceso físico, donde un firmware corrupto podría "brickear" el dispositivo permanentemente.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Por qué LoRaWAN es mejor que WiFi para sensores agrícolas?</div>
+          <div class="iq-a">LoRaWAN ofrece alcance de varios kilómetros con consumo de microamperios, permitiendo años de autonomía con una batería pequeña. WiFi tiene alcance de decenas de metros y consume cientos de mA al transmitir, agotando baterías en días/semanas. Para sensores distribuidos en campos extensos transmitiendo pocos bytes esporádicamente, LoRaWAN es la elección correcta; WiFi conviene cuando hay alimentación constante y se necesita alto ancho de banda.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué ventaja ofrecen los PIO state machines del RP2040?</div>
+          <div class="iq-a">Los PIO (Programmable I/O) son procesadores diminutos programables, independientes del CPU principal, que pueden generar o leer señales de timing crítico (como protocolos personalizados o señales para LEDs direccionables WS2812) sin que el CPU se vea afectado por interrupciones u otras tareas. Esto elimina el jitter que ocurriría con bit-banging por software, garantizando timing preciso a nivel de hardware.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué información se pierde al entrar en Deep Sleep en el ESP32?</div>
+          <div class="iq-a">En Deep Sleep, toda la RAM principal se pierde y el programa reinicia completamente desde setup() al despertar. Solo la RTC RAM (un área muy pequeña, ~8KB) persiste, marcada con el atributo RTC_DATA_ATTR. Por eso es necesario diseñar el firmware como si fuera un reinicio completo cada vez, guardando solo el estado mínimo necesario (como contadores) en RTC RAM.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+</main>
+
+<script>
+const TODOS = document.querySelectorAll('.toc-item[data-id]').length;
+let done_count = 0;
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('embedded_module_progress') || '{}');
+    document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+      if (saved[item.dataset.id]) { item.classList.add('done'); done_count++; }
+    });
+    updateProgress();
+  } catch(e) {}
+}
+function saveProgress() {
+  const state = {};
+  document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+    if (item.classList.contains('done')) state[item.dataset.id] = true;
+  });
+  try { localStorage.setItem('embedded_module_progress', JSON.stringify(state)); } catch(e) {}
+}
+function updateProgress() {
+  const pct = TODOS > 0 ? Math.round((done_count / TODOS) * 100) : 0;
+  document.getElementById('toc-pct').textContent = pct + '%';
+  document.getElementById('toc-fill').style.width = pct + '%';
+}
+document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+  item.addEventListener('click', () => {
+    if (!item.classList.contains('done')) { item.classList.add('done'); done_count++; saveProgress(); updateProgress(); }
+    closeToc();
+    document.querySelectorAll('.toc-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+function markAllDone() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.add('done'));
+  done_count = TODOS; saveProgress(); updateProgress();
+}
+function resetProgress() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.remove('done'));
+  done_count = 0; try { localStorage.removeItem('embedded_module_progress'); } catch(e) {} updateProgress();
+}
+function toggleTheme() {
+  const h = document.documentElement;
+  h.setAttribute('data-theme', h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  try { localStorage.setItem('theme', h.getAttribute('data-theme')); } catch(e) {}
+}
+function openToc() { document.getElementById('toc').classList.add('open'); document.getElementById('toc-overlay').classList.add('show'); }
+function closeToc() { document.getElementById('toc').classList.remove('open'); document.getElementById('toc-overlay').classList.remove('show'); }
+function toggleIQ(card) {
+  card.classList.toggle('open');
+  card.querySelector('.iq-toggle').textContent = card.classList.contains('open') ? '▼ Ocultar' : '▶ Ver respuesta';
+}
+const sections = document.querySelectorAll('.topic-section[id]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      document.querySelectorAll('.toc-item').forEach(item => {
+        item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+try { const t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch(e) {}
+loadProgress();
+</script>
+</body>
+</html>
