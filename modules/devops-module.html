@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevOps — TechAcademy Pro</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+:root[data-theme="dark"] {
+  --bg:#0a0a0f;--bg2:#0f0f1a;--bg3:#12121e;--bg4:#1a1a2e;
+  --border:#1e1e35;--border2:#2a2a4a;
+  --t1:#e8e8f0;--t2:#8888aa;--t3:#44445a;
+  --acc:#00d4ff;--acc2:#33ddff;
+  --green:#00e676;--orange:#ff6b35;--red:#ff4757;
+  --yellow:#ffd60a;--purple:#bf5af2;--cyan:#00d4ff;--blue:#3b82f6;
+  --code-bg:#0d0d1a;--code-border:#1a1a35;
+}
+:root[data-theme="light"] {
+  --bg:#f0f0f6;--bg2:#ffffff;--bg3:#ffffff;--bg4:#eaeaf4;
+  --border:#dddde8;--border2:#c0c0d8;
+  --t1:#0f0f1a;--t2:#555570;--t3:#aaaacc;
+  --acc:#0088cc;--acc2:#0099dd;
+  --green:#00aa55;--orange:#dd5500;--red:#cc2233;
+  --yellow:#bb8800;--purple:#8833cc;--cyan:#0088cc;--blue:#2563eb;
+  --code-bg:#1a1a2e;--code-border:#2a2a4a;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);line-height:1.7;display:flex}
+
+#toc{width:260px;min-height:100vh;background:var(--bg2);border-right:1px solid var(--border);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;transition:transform .3s;display:flex;flex-direction:column}
+.toc-header{padding:18px 16px 12px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg2);z-index:2}
+.toc-back{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t2);text-decoration:none;margin-bottom:10px;transition:color .15s}
+.toc-back:hover{color:var(--acc)}
+.toc-module-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--t1)}
+.toc-progress-wrap{margin-top:10px}
+.toc-progress-label{display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-bottom:4px;font-family:'JetBrains Mono',monospace}
+.toc-progress-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.toc-progress-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--green));border-radius:2px;transition:width .4s ease}
+.toc-list{padding:8px;flex:1}
+.toc-section{font-size:10px;font-weight:600;color:var(--t3);letter-spacing:1.2px;text-transform:uppercase;padding:10px 8px 4px}
+.toc-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;font-size:12.5px;color:var(--t2);cursor:pointer;text-decoration:none;transition:all .15s;margin-bottom:1px;position:relative}
+.toc-item:hover{background:var(--bg4);color:var(--t1)}
+.toc-item.active{background:rgba(0,212,255,.08);color:var(--acc)}
+.toc-item.active::before{content:'';position:absolute;left:0;top:20%;height:60%;width:3px;background:var(--acc);border-radius:0 3px 3px 0}
+.toc-check{width:14px;height:14px;flex-shrink:0;border:1.5px solid var(--border2);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:transparent;transition:all .2s}
+.toc-item.done .toc-check{background:var(--green);border-color:var(--green);color:#fff}
+.toc-footer{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px}
+.toc-btn{flex:1;padding:6px;border-radius:6px;border:1px solid var(--border);background:var(--bg4);color:var(--t2);font-size:11px;cursor:pointer;font-family:inherit;transition:all .15s;text-align:center}
+.toc-btn:hover{border-color:var(--acc);color:var(--acc)}
+
+#main{margin-left:260px;flex:1;min-height:100vh}
+#topbar{position:sticky;top:0;z-index:50;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 32px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.breadcrumb{font-size:12px;color:var(--t2);font-family:'JetBrains Mono',monospace}
+.breadcrumb a{color:var(--acc);text-decoration:none}
+.topbar-right{display:flex;gap:8px}
+.tb-btn{background:var(--bg4);border:1px solid var(--border);border-radius:7px;padding:5px 12px;font-size:12px;color:var(--t2);cursor:pointer;font-family:inherit;transition:all .15s;display:flex;align-items:center;gap:5px;text-decoration:none}
+.tb-btn:hover{border-color:var(--acc);color:var(--t1)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;color:var(--t2);font-size:20px}
+
+#content{max-width:900px;margin:0 auto;padding:40px 32px 80px}
+.module-hero{margin-bottom:48px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+.module-hero-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.module-hero h1{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;line-height:1.1;margin-bottom:16px;background:linear-gradient(135deg,var(--t1) 0%,var(--t2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.module-hero p{font-size:16px;color:var(--t2);max-width:680px;line-height:1.7}
+.module-meta-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}
+.meta-chip{background:var(--bg4);border:1px solid var(--border);border-radius:20px;padding:4px 14px;font-size:12px;color:var(--t2)}
+
+.topic-section{margin-bottom:64px;scroll-margin-top:70px}
+.topic-section h2{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--t1);margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.section-num{font-size:12px;color:var(--acc);font-family:'JetBrains Mono',monospace;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.2);border-radius:4px;padding:2px 8px}
+.topic-divider{height:1px;background:var(--border);margin-bottom:24px}
+h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--t1);margin:28px 0 12px}
+h4{font-size:14px;font-weight:600;color:var(--acc2);text-transform:uppercase;letter-spacing:.8px;margin:20px 0 8px;font-family:'JetBrains Mono',monospace}
+p{color:var(--t2);margin-bottom:14px;font-size:14.5px;line-height:1.8}
+strong{color:var(--t1);font-weight:600}
+em{color:var(--acc2);font-style:italic}
+ul,ol{color:var(--t2);padding-left:22px;margin-bottom:14px}
+li{margin-bottom:6px;font-size:14.5px;line-height:1.7}
+li::marker{color:var(--acc)}
+
+pre{background:var(--code-bg);border:1px solid var(--code-border);border-radius:10px;padding:20px 22px;overflow-x:auto;margin:16px 0 20px;position:relative;font-size:13px;line-height:1.7}
+pre::before{content:attr(data-lang);position:absolute;top:10px;right:14px;font-size:10px;color:var(--t3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1px}
+code{font-family:'JetBrains Mono',monospace;font-size:13px}
+p code,li code{background:var(--bg4);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:12.5px;color:var(--cyan)}
+
+.kw{color:#c792ea}.ty{color:#82aaff}.fn{color:#82aaff}
+.st{color:#c3e88d}.cm{color:#546e7a;font-style:italic}
+.nm{color:#f78c6c}.op{color:#89ddff}.pp{color:#ffcb6b}
+.bool{color:#ff9cac}.key{color:#ffd60a}
+
+.box{border-radius:10px;padding:16px 20px;margin:16px 0 20px;border-left:3px solid;font-size:14px}
+.box-info{background:rgba(59,130,246,.07);border-color:var(--blue)}
+.box-warn{background:rgba(255,107,53,.07);border-color:var(--orange)}
+.box-danger{background:rgba(255,71,87,.07);border-color:var(--red)}
+.box-success{background:rgba(0,230,118,.07);border-color:var(--green)}
+.box-note{background:rgba(0,212,255,.07);border-color:var(--cyan)}
+.box-title{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;font-family:'JetBrains Mono',monospace}
+.box-info .box-title{color:var(--blue)}
+.box-warn .box-title{color:var(--orange)}
+.box-danger .box-title{color:var(--red)}
+.box-success .box-title{color:var(--green)}
+.box-note .box-title{color:var(--cyan)}
+
+.diagram{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:24px;margin:20px 0;overflow-x:auto}
+.diagram-title{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:16px;font-family:'JetBrains Mono',monospace}
+
+table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:13.5px}
+th{background:var(--bg4);border:1px solid var(--border);padding:10px 14px;text-align:left;font-weight:600;color:var(--t1);font-family:'Syne',sans-serif;font-size:13px}
+td{border:1px solid var(--border);padding:9px 14px;color:var(--t2);vertical-align:top}
+tr:hover td{background:var(--bg4)}
+td code{font-size:12px}
+
+.interview-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.iq-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px;cursor:pointer;transition:border-color .2s}
+.iq-card:hover{border-color:var(--border2)}
+.iq-q{font-size:13px;color:var(--t1);font-weight:500;margin-bottom:0}
+.iq-a{font-size:12.5px;color:var(--t2);margin-top:8px;display:none;line-height:1.6}
+.iq-card.open .iq-a{display:block}
+.iq-card.open{border-color:var(--acc)}
+.iq-toggle{font-size:10px;color:var(--acc);margin-top:6px;display:block}
+
+.check-list{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:16px 0}
+.check-list-title{font-size:12px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px}
+.check-list ul{list-style:none;padding:0;margin:0}
+.check-list li{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;margin:0}
+.check-list li:last-child{border-bottom:none}
+.check-list li::before{display:none}
+.cl-icon{flex-shrink:0;margin-top:1px}
+
+/* Pipeline visual */
+.pipeline{display:flex;align-items:center;gap:0;overflow-x:auto;margin:16px 0;padding:4px 0}
+.pipeline-stage{background:var(--bg4);border:1px solid var(--border);border-radius:8px;padding:10px 16px;font-size:12px;font-family:'JetBrains Mono',monospace;white-space:nowrap;text-align:center}
+.pipeline-stage.pass{border-color:rgba(0,230,118,.4);color:var(--green)}
+.pipeline-stage.warn{border-color:rgba(255,214,10,.4);color:var(--yellow)}
+.pipeline-arrow{color:var(--t3);padding:0 4px;font-size:16px}
+
+/* K8s diagram */
+.k8s-cluster{border:2px solid rgba(0,212,255,.3);border-radius:12px;padding:16px;margin:16px 0}
+.k8s-node{background:var(--bg4);border:1px solid var(--border);border-radius:8px;padding:12px;margin:6px 0}
+.k8s-pod{display:inline-flex;align-items:center;gap:6px;background:rgba(0,230,118,.08);border:1px solid rgba(0,230,118,.3);border-radius:5px;padding:4px 10px;font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--green);margin:3px}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+@media(max-width:960px){
+  #toc{transform:translateX(-100%)}
+  #toc.open{transform:translateX(0)}
+  #main{margin-left:0}
+  .hamburger{display:block}
+  #content{padding:24px 20px 60px}
+  .interview-grid{grid-template-columns:1fr}
+  .module-hero h1{font-size:28px}
+  .pipeline{flex-direction:column;align-items:flex-start}
+  .pipeline-arrow{transform:rotate(90deg)}
+}
+#toc-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99}
+@media(max-width:960px){#toc-overlay.show{display:block}}
+:target{scroll-margin-top:70px}
+</style>
+</head>
+<body>
+
+<aside id="toc">
+  <div class="toc-header">
+    <a href="../index.html" class="toc-back">← Volver al Dashboard</a>
+    <div class="toc-module-title">⚙️ DevOps</div>
+    <div class="toc-progress-wrap">
+      <div class="toc-progress-label"><span>Progreso</span><span id="toc-pct">0%</span></div>
+      <div class="toc-progress-bar"><div class="toc-progress-fill" id="toc-fill"></div></div>
+    </div>
+  </div>
+  <nav class="toc-list">
+    <div class="toc-section">Fundamentos</div>
+    <a class="toc-item" href="#devops-cultura" data-id="t1"><div class="toc-check">✓</div>Cultura DevOps</a>
+    <a class="toc-item" href="#git-avanzado" data-id="t2"><div class="toc-check">✓</div>Git Avanzado</a>
+    <a class="toc-item" href="#cicd" data-id="t3"><div class="toc-check">✓</div>CI/CD — Integración y Entrega Continua</a>
+    <a class="toc-item" href="#github-actions" data-id="t4"><div class="toc-check">✓</div>GitHub Actions</a>
+
+    <div class="toc-section">Contenedores</div>
+    <a class="toc-item" href="#docker" data-id="t5"><div class="toc-check">✓</div>Docker en Profundidad</a>
+    <a class="toc-item" href="#docker-compose" data-id="t6"><div class="toc-check">✓</div>Docker Compose</a>
+    <a class="toc-item" href="#registros" data-id="t7"><div class="toc-check">✓</div>Registros de Imágenes</a>
+
+    <div class="toc-section">Kubernetes</div>
+    <a class="toc-item" href="#k8s-intro" data-id="t8"><div class="toc-check">✓</div>Kubernetes — Fundamentos</a>
+    <a class="toc-item" href="#k8s-workloads" data-id="t9"><div class="toc-check">✓</div>Workloads y Servicios</a>
+    <a class="toc-item" href="#k8s-config" data-id="t10"><div class="toc-check">✓</div>Configuración y Secretos</a>
+    <a class="toc-item" href="#helm" data-id="t11"><div class="toc-check">✓</div>Helm</a>
+
+    <div class="toc-section">Infraestructura</div>
+    <a class="toc-item" href="#iac" data-id="t12"><div class="toc-check">✓</div>Infrastructure as Code</a>
+    <a class="toc-item" href="#terraform" data-id="t13"><div class="toc-check">✓</div>Terraform</a>
+    <a class="toc-item" href="#cloud" data-id="t14"><div class="toc-check">✓</div>Cloud — Azure / AWS / GCP</a>
+
+    <div class="toc-section">Observabilidad</div>
+    <a class="toc-item" href="#observabilidad" data-id="t15"><div class="toc-check">✓</div>Los Tres Pilares</a>
+    <a class="toc-item" href="#logs" data-id="t16"><div class="toc-check">✓</div>Logging Estructurado</a>
+    <a class="toc-item" href="#metricas" data-id="t17"><div class="toc-check">✓</div>Métricas y Prometheus</a>
+    <a class="toc-item" href="#tracing" data-id="t18"><div class="toc-check">✓</div>Tracing Distribuido</a>
+    <a class="toc-item" href="#sre" data-id="t19"><div class="toc-check">✓</div>SRE — SLO, SLI, SLA</a>
+    <a class="toc-item" href="#interviews" data-id="t20"><div class="toc-check">✓</div>Preguntas de Entrevista</a>
+  </nav>
+  <div class="toc-footer">
+    <button class="toc-btn" onclick="toggleTheme()">🌙 Tema</button>
+    <button class="toc-btn" onclick="markAllDone()">✅ Todo</button>
+    <button class="toc-btn" onclick="resetProgress()">↺ Reset</button>
+  </div>
+</aside>
+
+<div id="toc-overlay" onclick="closeToc()"></div>
+
+<main id="main">
+  <header id="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="openToc()">☰</button>
+      <div class="breadcrumb"><a href="../index.html">TechAcademy</a> › DevOps</div>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn" onclick="toggleTheme()">🌙</button>
+      <a href="../index.html" class="tb-btn">← Dashboard</a>
+    </div>
+  </header>
+
+  <div id="content">
+
+    <div class="module-hero">
+      <div class="module-hero-label">Módulo 09 — Infraestructura y Operaciones</div>
+      <h1>DevOps</h1>
+      <p>CI/CD con GitHub Actions, Docker en profundidad, Kubernetes (workloads, servicios, Helm), Infrastructure as Code con Terraform, y los tres pilares de observabilidad: logs estructurados, métricas con Prometheus y tracing distribuido.</p>
+      <div class="module-meta-row">
+        <span class="meta-chip">📖 20 temas</span>
+        <span class="meta-chip">⏱️ ~55 horas</span>
+        <span class="meta-chip">🎯 Intermedio–Avanzado</span>
+        <span class="meta-chip">🔧 K8s 1.30 / Terraform 1.9</span>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 1. CULTURA DEVOPS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="devops-cultura">
+      <h2><span class="section-num">01</span>Cultura DevOps</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>DevOps</strong> no es una herramienta ni un cargo — es una cultura de colaboración entre desarrollo y operaciones orientada a acortar el ciclo de vida del software y entregar cambios de alta calidad de forma continua. Nació para romper el "wall of confusion" entre Dev (quiere cambios rápidos) y Ops (quiere estabilidad).</p>
+
+      <h3>Los Tres Caminos de DevOps (Gene Kim)</h3>
+      <ul>
+        <li><strong>Flujo</strong>: maximizar el throughput de trabajo de Desarrollo a Operaciones a los clientes. Eliminar cuellos de botella, reducir tamaños de batch, hacer el trabajo visible.</li>
+        <li><strong>Feedback</strong>: crear bucles de retroalimentación rápidos de derecha a izquierda. Detectar problemas tan pronto como sea posible; si algo falla en producción, el equipo de desarrollo lo sabe en minutos.</li>
+        <li><strong>Aprendizaje Continuo</strong>: experimentación continua, tomar riesgos y aprender de los fallos. Las post-mortems sin culpa (blameless post-mortems) son clave.</li>
+      </ul>
+
+      <h3>DORA Metrics — Cómo Medir el Rendimiento</h3>
+      <table>
+        <tr><th>Métrica</th><th>Qué mide</th><th>Élite</th><th>Bajo rendimiento</th></tr>
+        <tr><td>Deployment Frequency</td><td>Frecuencia de despliegues a producción</td><td>Múltiples veces al día</td><td>Mensual o menos</td></tr>
+        <tr><td>Lead Time for Changes</td><td>Tiempo desde commit hasta producción</td><td>&lt; 1 hora</td><td>&gt; 6 meses</td></tr>
+        <tr><td>Change Failure Rate</td><td>% de despliegues que causan incidentes</td><td>0-5%</td><td>46-60%</td></tr>
+        <tr><td>Time to Restore Service</td><td>Tiempo para recuperarse de un incidente</td><td>&lt; 1 hora</td><td>&gt; 6 meses</td></tr>
+      </table>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 2. GIT AVANZADO -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="git-avanzado">
+      <h2><span class="section-num">02</span>Git Avanzado</h2>
+      <div class="topic-divider"></div>
+
+<pre data-lang="bash"><code><span class="cm"># Rebase interactivo: limpiar historial antes de un PR</span>
+git rebase -i HEAD~5  <span class="cm"># editar los últimos 5 commits</span>
+<span class="cm"># pick, squash, reword, drop, fixup</span>
+
+<span class="cm"># Cherry-pick: traer un commit específico a la rama actual</span>
+git cherry-pick abc1234
+
+<span class="cm"># Bisect: encontrar el commit que introdujo un bug</span>
+git bisect start
+git bisect bad          <span class="cm"># HEAD tiene el bug</span>
+git bisect good v1.0.0  <span class="cm"># esta versión estaba bien</span>
+<span class="cm"># git bisect hace búsqueda binaria automáticamente</span>
+git bisect good  <span class="cm">| </span>git bisect bad  <span class="cm"># hasta encontrar el commit culpable</span>
+git bisect reset
+
+<span class="cm"># Reflog: recuperar trabajo "perdido"</span>
+git reflog  <span class="cm"># muestra todo el historial de movimientos de HEAD</span>
+git checkout HEAD@{5}  <span class="cm"># recuperar estado de hace 5 operaciones</span>
+
+<span class="cm"># Worktrees: múltiples ramas checkout simultáneamente</span>
+git worktree add ../mi-app-hotfix hotfix/critical-bug
+
+<span class="cm"># Stash avanzado</span>
+git stash push -m "WIP: feature X" --include-untracked
+git stash list
+git stash pop stash@{2}
+
+<span class="cm"># Firmar commits con GPG</span>
+git config --global user.signingkey KEYID
+git config --global commit.gpgsign true</code></pre>
+
+      <h3>Estrategias de Branching</h3>
+      <table>
+        <tr><th>Estrategia</th><th>Descripción</th><th>Cuándo usar</th></tr>
+        <tr><td>Trunk-Based Development</td><td>Todos commitean a main/trunk directamente o con ramas de muy corta vida (&lt;24h)</td><td>Equipos maduros con buena cobertura de tests, CI rápido</td></tr>
+        <tr><td>GitHub Flow</td><td>main + feature branches + PR. Deploy desde main.</td><td>Equipos pequeños-medianos, despliegue continuo</td></tr>
+        <tr><td>GitFlow</td><td>main, develop, feature, release, hotfix branches</td><td>Software con releases versionadas y múltiples versiones en producción</td></tr>
+        <tr><td>Environment Branching</td><td>Ramas por entorno (dev, staging, prod)</td><td>Generalmente un anti-pattern — promueve divergencia</td></tr>
+      </table>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 3. CI/CD -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="cicd">
+      <h2><span class="section-num">03</span>CI/CD — Integración y Entrega Continua</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>CI</strong> (Continuous Integration) es la práctica de integrar cambios de código frecuentemente, con verificación automática de calidad en cada integración. <strong>CD</strong> puede significar Continuous Delivery (el código está siempre listo para desplegarse) o Continuous Deployment (se despliega automáticamente a producción sin intervención humana).</p>
+
+      <div class="diagram">
+        <div class="diagram-title">Pipeline CI/CD Típico</div>
+        <div class="pipeline">
+          <div class="pipeline-stage pass">📦 Code<br>Push</div>
+          <div class="pipeline-arrow">→</div>
+          <div class="pipeline-stage pass">🔨 Build<br>Compile</div>
+          <div class="pipeline-arrow">→</div>
+          <div class="pipeline-stage pass">🧪 Unit<br>Tests</div>
+          <div class="pipeline-arrow">→</div>
+          <div class="pipeline-stage pass">🔍 Static<br>Analysis</div>
+          <div class="pipeline-arrow">→</div>
+          <div class="pipeline-stage warn">🔗 Integration<br>Tests</div>
+          <div class="pipeline-arrow">→</div>
+          <div class="pipeline-stage warn">🐳 Build<br>Image</div>
+          <div class="pipeline-arrow">→</div>
+          <div class="pipeline-stage warn">🚀 Deploy<br>Staging</div>
+          <div class="pipeline-arrow">→</div>
+          <div class="pipeline-stage">✅ E2E<br>Tests</div>
+          <div class="pipeline-arrow">→</div>
+          <div class="pipeline-stage">🌐 Deploy<br>Prod</div>
+        </div>
+      </div>
+
+      <h3>Principios del Pipeline Efectivo</h3>
+      <ul>
+        <li><strong>Fast feedback</strong>: las pruebas más rápidas primero (unit tests antes que integration tests).</li>
+        <li><strong>Fail fast</strong>: si algo va a fallar, que falle lo antes posible en el pipeline.</li>
+        <li><strong>Idempotente</strong>: ejecutar el pipeline N veces con el mismo input produce el mismo resultado.</li>
+        <li><strong>Build once, deploy many</strong>: el mismo artefacto (imagen Docker) se promueve por los entornos, no se reconstruye.</li>
+        <li><strong>Secrets seguros</strong>: nunca hardcodear secretos; usar variables de entorno del CI o vaults.</li>
+      </ul>
+
+      <h3>Estrategias de Despliegue</h3>
+      <table>
+        <tr><th>Estrategia</th><th>Descripción</th><th>Rollback</th><th>Riesgo</th></tr>
+        <tr><td>Rolling Update</td><td>Actualizar instancias una a una (o en grupos)</td><td>Lento</td><td>Bajo</td></tr>
+        <tr><td>Blue/Green</td><td>Dos entornos idénticos; switch instantáneo del tráfico</td><td>Instantáneo</td><td>Muy bajo</td></tr>
+        <tr><td>Canary Release</td><td>Enviar X% del tráfico a la nueva versión, aumentar gradualmente</td><td>Rápido</td><td>Muy bajo</td></tr>
+        <tr><td>Feature Flags</td><td>Desplegar código desactivado, activar para subconjuntos de usuarios</td><td>Instantáneo (toggle)</td><td>Mínimo</td></tr>
+        <tr><td>Recreate</td><td>Bajar v1, subir v2. Downtime completo.</td><td>Ninguno</td><td>Alto</td></tr>
+      </table>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 4. GITHUB ACTIONS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="github-actions">
+      <h2><span class="section-num">04</span>GitHub Actions</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>GitHub Actions</strong> es la plataforma de CI/CD nativa de GitHub, basada en workflows definidos en YAML que se activan por eventos del repositorio (push, PR, tag, schedule, etc.).</p>
+
+<pre data-lang="yaml"><code><span class="cm"># .github/workflows/ci-cd.yml</span>
+<span class="key">name</span>: CI/CD Pipeline
+
+<span class="key">on</span>:
+  <span class="key">push</span>:
+    <span class="key">branches</span>: [main, develop]
+  <span class="key">pull_request</span>:
+    <span class="key">branches</span>: [main]
+
+<span class="key">env</span>:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: <span class="nm">${{ github.repository }}</span>
+
+<span class="key">jobs</span>:
+  <span class="key">test</span>:
+    <span class="key">runs-on</span>: ubuntu-latest
+    <span class="key">services</span>:
+      <span class="key">postgres</span>:
+        <span class="key">image</span>: postgres:16
+        <span class="key">env</span>:
+          POSTGRES_PASSWORD: <span class="st">testpass</span>
+          POSTGRES_DB: <span class="st">testdb</span>
+        <span class="key">ports</span>: [<span class="st">"5432:5432"</span>]
+        <span class="key">options</span>: --health-cmd pg_isready
+
+    <span class="key">steps</span>:
+      - <span class="key">uses</span>: actions/checkout@v4
+
+      - <span class="key">name</span>: Setup .NET
+        <span class="key">uses</span>: actions/setup-dotnet@v4
+        <span class="key">with</span>:
+          <span class="key">dotnet-version</span>: <span class="st">'8.0.x'</span>
+
+      - <span class="key">name</span>: Cache NuGet packages
+        <span class="key">uses</span>: actions/cache@v4
+        <span class="key">with</span>:
+          <span class="key">path</span>: ~/.nuget/packages
+          <span class="key">key</span>: <span class="nm">${{ runner.os }}</span>-nuget-<span class="nm">${{ hashFiles('**/*.csproj') }}</span>
+
+      - <span class="key">name</span>: Build
+        <span class="key">run</span>: dotnet build --configuration Release
+
+      - <span class="key">name</span>: Test with coverage
+        <span class="key">run</span>: |
+          dotnet test --configuration Release \
+            --collect:"XPlat Code Coverage" \
+            --results-directory ./coverage
+        <span class="key">env</span>:
+          ConnectionStrings__Default: <span class="st">"Host=localhost;Database=testdb;Username=postgres;Password=testpass"</span>
+
+      - <span class="key">name</span>: Upload coverage to Codecov
+        <span class="key">uses</span>: codecov/codecov-action@v4
+        <span class="key">with</span>:
+          <span class="key">token</span>: <span class="nm">${{ secrets.CODECOV_TOKEN }}</span>
+
+  <span class="key">security-scan</span>:
+    <span class="key">runs-on</span>: ubuntu-latest
+    <span class="key">steps</span>:
+      - <span class="key">uses</span>: actions/checkout@v4
+      - <span class="key">name</span>: Run Trivy vulnerability scanner
+        <span class="key">uses</span>: aquasecurity/trivy-action@master
+        <span class="key">with</span>:
+          <span class="key">scan-type</span>: <span class="st">'fs'</span>
+          <span class="key">severity</span>: <span class="st">'CRITICAL,HIGH'</span>
+          <span class="key">exit-code</span>: <span class="st">'1'</span>
+
+  <span class="key">build-and-push</span>:
+    <span class="key">needs</span>: [test, security-scan]
+    <span class="key">runs-on</span>: ubuntu-latest
+    <span class="key">if</span>: github.ref == 'refs/heads/main'
+    <span class="key">permissions</span>:
+      <span class="key">contents</span>: read
+      <span class="key">packages</span>: write
+
+    <span class="key">steps</span>:
+      - <span class="key">uses</span>: actions/checkout@v4
+
+      - <span class="key">name</span>: Log in to Container Registry
+        <span class="key">uses</span>: docker/login-action@v3
+        <span class="key">with</span>:
+          <span class="key">registry</span>: <span class="nm">${{ env.REGISTRY }}</span>
+          <span class="key">username</span>: <span class="nm">${{ github.actor }}</span>
+          <span class="key">password</span>: <span class="nm">${{ secrets.GITHUB_TOKEN }}</span>
+
+      - <span class="key">name</span>: Build and push Docker image
+        <span class="key">uses</span>: docker/build-push-action@v5
+        <span class="key">with</span>:
+          <span class="key">context</span>: .
+          <span class="key">push</span>: <span class="bool">true</span>
+          <span class="key">tags</span>: <span class="nm">${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}</span>
+          <span class="key">cache-from</span>: type=gha
+          <span class="key">cache-to</span>: type=gha,mode=max
+
+  <span class="key">deploy-staging</span>:
+    <span class="key">needs</span>: build-and-push
+    <span class="key">runs-on</span>: ubuntu-latest
+    <span class="key">environment</span>: staging
+    <span class="key">steps</span>:
+      - <span class="key">name</span>: Deploy to Kubernetes
+        <span class="key">run</span>: |
+          kubectl set image deployment/mi-app \
+            app=<span class="nm">${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}</span> \
+            -n staging</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 5. DOCKER -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="docker">
+      <h2><span class="section-num">05</span>Docker en Profundidad</h2>
+      <div class="topic-divider"></div>
+
+      <p>Docker empaqueta aplicaciones con todas sus dependencias en <strong>contenedores</strong>: unidades ejecutables portables que corren igual en cualquier entorno. Los contenedores comparten el kernel del host (a diferencia de las VMs) pero están aislados mediante namespaces y cgroups.</p>
+
+      <h3>Dockerfile Multi-Stage — Best Practices</h3>
+<pre data-lang="dockerfile"><code><span class="cm"># Stage 1: Build (imagen grande con SDK)</span>
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+
+<span class="cm"># Copiar solo archivos de proyecto primero (mejor cache de layers)</span>
+COPY ["MiApp/MiApp.csproj", "MiApp/"]
+COPY ["MiApp.Infrastructure/MiApp.Infrastructure.csproj", "MiApp.Infrastructure/"]
+RUN dotnet restore "MiApp/MiApp.csproj"
+
+<span class="cm"># Copiar el resto del código y compilar</span>
+COPY . .
+WORKDIR "/src/MiApp"
+RUN dotnet build -c Release -o /app/build
+RUN dotnet publish -c Release -o /app/publish /p:UseAppHost=false
+
+<span class="cm"># Stage 2: Runtime (imagen mínima, solo ASP.NET runtime)</span>
+FROM mcr.microsoft.com/dotnet/aspnet:8.0-alpine AS final
+WORKDIR /app
+
+<span class="cm"># No correr como root</span>
+RUN addgroup -g 1000 appgroup && adduser -u 1000 -G appgroup -D appuser
+USER appuser
+
+EXPOSE 8080
+ENV ASPNETCORE_URLS=http://+:8080
+
+COPY --from=build /app/publish .
+
+<span class="cm"># Healthcheck nativo de Docker</span>
+HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
+  CMD wget -qO- http://localhost:8080/health || exit 1
+
+ENTRYPOINT ["dotnet", "MiApp.dll"]</code></pre>
+
+      <h3>Capas de Docker — Cómo Funciona el Cache</h3>
+      <p>Cada instrucción en el Dockerfile crea una <strong>capa</strong> de solo lectura. Docker reutiliza capas cacheadas si el contenido no cambió. Por esto, las instrucciones que cambian raramente (como <code>RUN apt-get install</code> o <code>COPY *.csproj</code>) deben ir primero, y el código fuente (que cambia frecuentemente) al final.</p>
+
+<pre data-lang="bash"><code><span class="cm"># Comandos Docker esenciales</span>
+docker build -t mi-app:latest .
+docker build --no-cache -t mi-app:latest .
+
+<span class="cm"># Ejecutar con variables de entorno y montaje de volumen</span>
+docker run -d \
+  -p 8080:8080 \
+  -e DATABASE_URL="postgres://..." \
+  -v $(pwd)/data:/app/data \
+  --name mi-contenedor \
+  mi-app:latest
+
+<span class="cm"># Inspeccionar capas y tamaño</span>
+docker history mi-app:latest
+docker image inspect mi-app:latest
+
+<span class="cm"># Ver logs en tiempo real</span>
+docker logs -f mi-contenedor
+
+<span class="cm"># Ejecutar shell dentro del contenedor</span>
+docker exec -it mi-contenedor /bin/sh
+
+<span class="cm"># Analizar vulnerabilidades de la imagen</span>
+docker scout cves mi-app:latest
+trivy image mi-app:latest
+
+<span class="cm"># Limpiar recursos sin usar</span>
+docker system prune -af --volumes</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 6. DOCKER COMPOSE -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="docker-compose">
+      <h2><span class="section-num">06</span>Docker Compose</h2>
+      <div class="topic-divider"></div>
+
+<pre data-lang="yaml"><code><span class="cm"># docker-compose.yml — Entorno de desarrollo completo</span>
+<span class="key">services</span>:
+  <span class="key">api</span>:
+    <span class="key">build</span>:
+      <span class="key">context</span>: .
+      <span class="key">target</span>: build  <span class="cm"># usar stage de build para hot reload</span>
+    <span class="key">ports</span>:
+      - <span class="st">"8080:8080"</span>
+      - <span class="st">"5005:5005"</span>  <span class="cm"># debug port</span>
+    <span class="key">environment</span>:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__Default=Host=postgres;Database=mydb;Username=admin;Password=${DB_PASSWORD}
+      - Redis__ConnectionString=redis:6379
+    <span class="key">volumes</span>:
+      - .:/src  <span class="cm"># hot reload en desarrollo</span>
+    <span class="key">depends_on</span>:
+      <span class="key">postgres</span>:
+        <span class="key">condition</span>: service_healthy
+      <span class="key">redis</span>:
+        <span class="key">condition</span>: service_started
+    <span class="key">networks</span>:
+      - app-net
+
+  <span class="key">postgres</span>:
+    <span class="key">image</span>: postgres:16-alpine
+    <span class="key">environment</span>:
+      POSTGRES_DB: mydb
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: <span class="nm">${DB_PASSWORD}</span>
+    <span class="key">volumes</span>:
+      - postgres-data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    <span class="key">healthcheck</span>:
+      <span class="key">test</span>: [<span class="st">"CMD-SHELL"</span>, <span class="st">"pg_isready -U admin -d mydb"</span>]
+      <span class="key">interval</span>: 5s
+      <span class="key">retries</span>: 5
+    <span class="key">networks</span>:
+      - app-net
+
+  <span class="key">redis</span>:
+    <span class="key">image</span>: redis:7-alpine
+    <span class="key">command</span>: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru
+    <span class="key">networks</span>:
+      - app-net
+
+  <span class="key">prometheus</span>:
+    <span class="key">image</span>: prom/prometheus:latest
+    <span class="key">ports</span>: [<span class="st">"9090:9090"</span>]
+    <span class="key">volumes</span>:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    <span class="key">networks</span>:
+      - app-net
+
+  <span class="key">grafana</span>:
+    <span class="key">image</span>: grafana/grafana:latest
+    <span class="key">ports</span>: [<span class="st">"3000:3000"</span>]
+    <span class="key">volumes</span>:
+      - grafana-data:/var/lib/grafana
+    <span class="key">networks</span>:
+      - app-net
+
+<span class="key">volumes</span>:
+  postgres-data:
+  grafana-data:
+
+<span class="key">networks</span>:
+  <span class="key">app-net</span>:
+    <span class="key">driver</span>: bridge</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 7. REGISTROS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="registros">
+      <h2><span class="section-num">07</span>Registros de Imágenes</h2>
+      <div class="topic-divider"></div>
+
+      <table>
+        <tr><th>Registry</th><th>Tipo</th><th>Integración</th></tr>
+        <tr><td>Docker Hub</td><td>Público/Privado</td><td>Universal, las imágenes base oficiales viven aquí</td></tr>
+        <tr><td>GitHub Container Registry (ghcr.io)</td><td>Público/Privado</td><td>Integrado con GitHub Actions (GITHUB_TOKEN automático)</td></tr>
+        <tr><td>Azure Container Registry (ACR)</td><td>Privado</td><td>Integrado con AKS, Azure DevOps, Managed Identity</td></tr>
+        <tr><td>AWS Elastic Container Registry (ECR)</td><td>Privado</td><td>Integrado con EKS, IAM roles</td></tr>
+        <tr><td>Google Artifact Registry</td><td>Privado</td><td>Integrado con GKE, Workload Identity</td></tr>
+      </table>
+
+<pre data-lang="bash"><code><span class="cm"># Tagging convention: semver + git sha</span>
+IMAGE=ghcr.io/miorg/mi-app
+
+docker tag mi-app:latest ${IMAGE}:v1.2.3
+docker tag mi-app:latest ${IMAGE}:v1.2.3-${GIT_SHA}
+docker tag mi-app:latest ${IMAGE}:latest
+
+docker push ${IMAGE}:v1.2.3
+docker push ${IMAGE}:v1.2.3-${GIT_SHA}
+docker push ${IMAGE}:latest
+
+<span class="cm"># Firmar imágenes con cosign (supply chain security)</span>
+cosign sign --key cosign.key ${IMAGE}:v1.2.3@${DIGEST}
+cosign verify --key cosign.pub ${IMAGE}:v1.2.3</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 8. KUBERNETES INTRO -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="k8s-intro">
+      <h2><span class="section-num">08</span>Kubernetes — Fundamentos</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>Kubernetes</strong> (K8s) es el orquestador de contenedores estándar de la industria. Gestiona el ciclo de vida de contenedores a escala: scheduling, auto-scaling, self-healing, rolling updates, service discovery y balanceo de carga.</p>
+
+      <div class="k8s-cluster">
+        <div style="font-size:11px;color:var(--cyan);font-family:'JetBrains Mono',monospace;margin-bottom:12px">CLUSTER KUBERNETES</div>
+        <div style="background:rgba(0,212,255,.05);border:1px solid rgba(0,212,255,.2);border-radius:8px;padding:10px;margin-bottom:8px">
+          <div style="font-size:11px;color:var(--t3);font-family:'JetBrains Mono',monospace;margin-bottom:6px">Control Plane</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:11px;font-family:'JetBrains Mono',monospace">
+            <span style="background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.3);padding:4px 10px;border-radius:5px;color:var(--cyan)">kube-apiserver</span>
+            <span style="background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.3);padding:4px 10px;border-radius:5px;color:var(--cyan)">etcd</span>
+            <span style="background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.3);padding:4px 10px;border-radius:5px;color:var(--cyan)">kube-scheduler</span>
+            <span style="background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.3);padding:4px 10px;border-radius:5px;color:var(--cyan)">controller-manager</span>
+          </div>
+        </div>
+        <div class="k8s-node">
+          <div style="font-size:11px;color:var(--t3);font-family:'JetBrains Mono',monospace;margin-bottom:6px">Worker Node 1</div>
+          <div class="k8s-pod">🐳 api-pod-abc12</div>
+          <div class="k8s-pod">🐳 api-pod-def34</div>
+          <div class="k8s-pod">🐳 worker-pod-xyz99</div>
+        </div>
+        <div class="k8s-node">
+          <div style="font-size:11px;color:var(--t3);font-family:'JetBrains Mono',monospace;margin-bottom:6px">Worker Node 2</div>
+          <div class="k8s-pod">🐳 api-pod-ghi56</div>
+          <div class="k8s-pod">🐳 db-pod-jkl78</div>
+        </div>
+      </div>
+
+      <h3>Componentes del Control Plane</h3>
+      <ul>
+        <li><strong>kube-apiserver</strong>: punto de entrada de toda la API de K8s. Todo pasa por él.</li>
+        <li><strong>etcd</strong>: base de datos key-value distribuida que almacena el estado del cluster.</li>
+        <li><strong>kube-scheduler</strong>: decide en qué nodo se ejecuta cada Pod nuevo.</li>
+        <li><strong>controller-manager</strong>: bucle de control que reconcilia el estado deseado con el actual (ej: si un Pod muere, el ReplicaSet controller crea uno nuevo).</li>
+        <li><strong>kubelet</strong>: agente en cada nodo worker que gestiona los Pods del nodo.</li>
+        <li><strong>kube-proxy</strong>: gestiona las reglas de red en cada nodo para los Services.</li>
+      </ul>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 9. K8S WORKLOADS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="k8s-workloads">
+      <h2><span class="section-num">09</span>Workloads y Servicios en Kubernetes</h2>
+      <div class="topic-divider"></div>
+
+<pre data-lang="yaml"><code><span class="cm"># Deployment: gestiona réplicas de Pods, rolling updates</span>
+<span class="key">apiVersion</span>: apps/v1
+<span class="key">kind</span>: Deployment
+<span class="key">metadata</span>:
+  <span class="key">name</span>: mi-api
+  <span class="key">namespace</span>: produccion
+<span class="key">spec</span>:
+  <span class="key">replicas</span>: 3
+  <span class="key">selector</span>:
+    <span class="key">matchLabels</span>:
+      <span class="key">app</span>: mi-api
+  <span class="key">strategy</span>:
+    <span class="key">type</span>: RollingUpdate
+    <span class="key">rollingUpdate</span>:
+      <span class="key">maxSurge</span>: 1         <span class="cm"># pods extra durante el update</span>
+      <span class="key">maxUnavailable</span>: 0    <span class="cm"># ningún pod puede estar no disponible</span>
+  <span class="key">template</span>:
+    <span class="key">metadata</span>:
+      <span class="key">labels</span>:
+        <span class="key">app</span>: mi-api
+    <span class="key">spec</span>:
+      <span class="key">containers</span>:
+        - <span class="key">name</span>: api
+          <span class="key">image</span>: ghcr.io/miorg/mi-app:v1.2.3
+          <span class="key">ports</span>:
+            - <span class="key">containerPort</span>: 8080
+          <span class="key">resources</span>:
+            <span class="key">requests</span>:         <span class="cm"># mínimo garantizado al pod</span>
+              <span class="key">cpu</span>: <span class="st">"100m"</span>      <span class="cm"># 100 milicores</span>
+              <span class="key">memory</span>: <span class="st">"128Mi"</span>
+            <span class="key">limits</span>:           <span class="cm"># máximo permitido</span>
+              <span class="key">cpu</span>: <span class="st">"500m"</span>
+              <span class="key">memory</span>: <span class="st">"512Mi"</span>
+          <span class="key">livenessProbe</span>:    <span class="cm"># si falla → reiniciar el pod</span>
+            <span class="key">httpGet</span>:
+              <span class="key">path</span>: /health/live
+              <span class="key">port</span>: 8080
+            <span class="key">initialDelaySeconds</span>: 30
+            <span class="key">periodSeconds</span>: 10
+          <span class="key">readinessProbe</span>:  <span class="cm"># si falla → no enviar tráfico</span>
+            <span class="key">httpGet</span>:
+              <span class="key">path</span>: /health/ready
+              <span class="key">port</span>: 8080
+            <span class="key">periodSeconds</span>: 5
+          <span class="key">envFrom</span>:
+            - <span class="key">secretRef</span>:
+                <span class="key">name</span>: mi-api-secrets
+            - <span class="key">configMapRef</span>:
+                <span class="key">name</span>: mi-api-config
+---
+<span class="cm"># Service: balanceo de carga y discovery interno</span>
+<span class="key">apiVersion</span>: v1
+<span class="key">kind</span>: Service
+<span class="key">metadata</span>:
+  <span class="key">name</span>: mi-api-svc
+<span class="key">spec</span>:
+  <span class="key">selector</span>:
+    <span class="key">app</span>: mi-api
+  <span class="key">ports</span>:
+    - <span class="key">port</span>: 80
+      <span class="key">targetPort</span>: 8080
+  <span class="key">type</span>: ClusterIP  <span class="cm"># solo acceso interno</span>
+---
+<span class="cm"># Ingress: punto de entrada HTTP/HTTPS externo con routing</span>
+<span class="key">apiVersion</span>: networking.k8s.io/v1
+<span class="key">kind</span>: Ingress
+<span class="key">metadata</span>:
+  <span class="key">name</span>: mi-api-ingress
+  <span class="key">annotations</span>:
+    <span class="key">cert-manager.io/cluster-issuer</span>: letsencrypt-prod
+    <span class="key">nginx.ingress.kubernetes.io/rate-limit</span>: <span class="st">"100"</span>
+<span class="key">spec</span>:
+  <span class="key">tls</span>:
+    - <span class="key">hosts</span>: [api.miapp.com]
+      <span class="key">secretName</span>: mi-api-tls
+  <span class="key">rules</span>:
+    - <span class="key">host</span>: api.miapp.com
+      <span class="key">http</span>:
+        <span class="key">paths</span>:
+          - <span class="key">path</span>: /
+            <span class="key">pathType</span>: Prefix
+            <span class="key">backend</span>:
+              <span class="key">service</span>:
+                <span class="key">name</span>: mi-api-svc
+                <span class="key">port</span>:
+                  <span class="key">number</span>: 80
+---
+<span class="cm"># HorizontalPodAutoscaler: escalar según CPU o métricas custom</span>
+<span class="key">apiVersion</span>: autoscaling/v2
+<span class="key">kind</span>: HorizontalPodAutoscaler
+<span class="key">metadata</span>:
+  <span class="key">name</span>: mi-api-hpa
+<span class="key">spec</span>:
+  <span class="key">scaleTargetRef</span>:
+    <span class="key">apiVersion</span>: apps/v1
+    <span class="key">kind</span>: Deployment
+    <span class="key">name</span>: mi-api
+  <span class="key">minReplicas</span>: 2
+  <span class="key">maxReplicas</span>: 20
+  <span class="key">metrics</span>:
+    - <span class="key">type</span>: Resource
+      <span class="key">resource</span>:
+        <span class="key">name</span>: cpu
+        <span class="key">target</span>:
+          <span class="key">type</span>: Utilization
+          <span class="key">averageUtilization</span>: 70</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 10. K8S CONFIG -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="k8s-config">
+      <h2><span class="section-num">10</span>Configuración y Secretos en Kubernetes</h2>
+      <div class="topic-divider"></div>
+
+<pre data-lang="bash"><code><span class="cm"># ConfigMap: configuración no sensible</span>
+kubectl create configmap mi-api-config \
+  --from-literal=ASPNETCORE_ENVIRONMENT=Production \
+  --from-literal=FeatureFlags__NuevaUI=true
+
+<span class="cm"># Secret: configuración sensible (base64 encoded en etcd)</span>
+kubectl create secret generic mi-api-secrets \
+  --from-literal=ConnectionStrings__Default="Host=pg;..." \
+  --from-literal=JwtSettings__Secret="mi-secreto-jwt"
+
+<span class="cm"># Mejor práctica: Sealed Secrets (encrypta el secreto para el repo)</span>
+kubeseal --format yaml < secret.yaml > sealed-secret.yaml
+<span class="cm"># sealed-secret.yaml es seguro para guardar en Git</span>
+
+<span class="cm"># O usar External Secrets Operator con Azure Key Vault</span></code></pre>
+
+<pre data-lang="yaml"><code><span class="cm"># ExternalSecret: sincronizar secretos desde Azure Key Vault</span>
+<span class="key">apiVersion</span>: external-secrets.io/v1beta1
+<span class="key">kind</span>: ExternalSecret
+<span class="key">metadata</span>:
+  <span class="key">name</span>: mi-api-secrets
+<span class="key">spec</span>:
+  <span class="key">refreshInterval</span>: 1h
+  <span class="key">secretStoreRef</span>:
+    <span class="key">name</span>: azure-keyvault
+    <span class="key">kind</span>: ClusterSecretStore
+  <span class="key">target</span>:
+    <span class="key">name</span>: mi-api-secrets  <span class="cm"># nombre del Secret de K8s a crear</span>
+  <span class="key">data</span>:
+    - <span class="key">secretKey</span>: ConnectionStrings__Default
+      <span class="key">remoteRef</span>:
+        <span class="key">key</span>: mi-app-db-connection-string</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 11. HELM -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="helm">
+      <h2><span class="section-num">11</span>Helm</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>Helm</strong> es el gestor de paquetes para Kubernetes. Un <strong>Chart</strong> es un paquete de manifiestos K8s con templates parametrizables. Permite instalar aplicaciones complejas (Prometheus, cert-manager, Nginx Ingress) con un solo comando, y gestionar actualizaciones y rollbacks.</p>
+
+<pre data-lang="bash"><code><span class="cm"># Añadir un repositorio de charts</span>
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm repo update
+
+<span class="cm"># Instalar Prometheus con valores custom</span>
+helm install prometheus prometheus-community/kube-prometheus-stack \
+  --namespace monitoring --create-namespace \
+  --values monitoring-values.yaml
+
+<span class="cm"># Actualizar una release</span>
+helm upgrade mi-app ./mi-app-chart \
+  --set image.tag=v1.2.4 \
+  --set replicas=5
+
+<span class="cm"># Listar releases instaladas</span>
+helm list -A
+
+<span class="cm"># Rollback a versión anterior</span>
+helm rollback mi-app 2</code></pre>
+
+<pre data-lang="yaml"><code><span class="cm"># Chart básico: values.yaml</span>
+<span class="key">replicaCount</span>: 3
+
+<span class="key">image</span>:
+  <span class="key">repository</span>: ghcr.io/miorg/mi-app
+  <span class="key">tag</span>: latest
+  <span class="key">pullPolicy</span>: IfNotPresent
+
+<span class="key">service</span>:
+  <span class="key">port</span>: 80
+
+<span class="key">ingress</span>:
+  <span class="key">enabled</span>: <span class="bool">true</span>
+  <span class="key">host</span>: api.miapp.com
+
+<span class="key">resources</span>:
+  <span class="key">requests</span>:
+    <span class="key">cpu</span>: 100m
+    <span class="key">memory</span>: 128Mi
+  <span class="key">limits</span>:
+    <span class="key">cpu</span>: 500m
+    <span class="key">memory</span>: 512Mi</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 12. IAC -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="iac">
+      <h2><span class="section-num">12</span>Infrastructure as Code</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>Infrastructure as Code (IaC)</strong> es la práctica de gestionar y provisionar infraestructura mediante archivos de configuración, tratándolos como código fuente (versionado, revisado, testeado). Elimina la infraestructura "snowflake" (configurada manualmente, irrepetible).</p>
+
+      <h3>Beneficios</h3>
+      <ul>
+        <li><strong>Reproducibilidad</strong>: el mismo código produce la misma infraestructura, siempre.</li>
+        <li><strong>Historial de cambios</strong>: cualquier modificación está en Git con su autor y razón.</li>
+        <li><strong>Revisión de código</strong>: los cambios de infraestructura pasan por PR, no por consola.</li>
+        <li><strong>Disaster recovery</strong>: recrear toda la infraestructura desde cero es un <code>terraform apply</code>.</li>
+      </ul>
+
+      <h3>Herramientas de IaC</h3>
+      <table>
+        <tr><th>Herramienta</th><th>Enfoque</th><th>Cuándo usar</th></tr>
+        <tr><td>Terraform / OpenTofu</td><td>Declarativo, multi-cloud, HCL</td><td>Provisionar infraestructura cloud (VMs, redes, BD gestionadas)</td></tr>
+        <tr><td>Ansible</td><td>Imperativo (playbooks), agentless</td><td>Configuración de servidores, despliegue de aplicaciones</td></tr>
+        <tr><td>Pulumi</td><td>Declarativo, usando lenguajes reales (Python, TS, Go)</td><td>Equipos que prefieren código a DSL</td></tr>
+        <tr><td>AWS CloudFormation</td><td>Declarativo, YAML/JSON, solo AWS</td><td>Stacks 100% en AWS con integración nativa</td></tr>
+        <tr><td>Azure Bicep / ARM</td><td>Declarativo, solo Azure</td><td>Stacks 100% en Azure</td></tr>
+      </table>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 13. TERRAFORM -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="terraform">
+      <h2><span class="section-num">13</span>Terraform</h2>
+      <div class="topic-divider"></div>
+
+<pre data-lang="hcl"><code><span class="cm"># main.tf — Infraestructura en Azure (AKS + ACR + PostgreSQL)</span>
+
+terraform {
+  required_providers {
+    azurerm = {
+      source  = <span class="st">"hashicorp/azurerm"</span>
+      version = <span class="st">"~> 3.0"</span>
+    }
+  }
+  backend <span class="st">"azurerm"</span> {
+    resource_group_name  = <span class="st">"tf-state-rg"</span>
+    storage_account_name = <span class="st">"tfstatestorage"</span>
+    container_name       = <span class="st">"tfstate"</span>
+    key                  = <span class="st">"prod.terraform.tfstate"</span>
+  }
+}
+
+provider <span class="st">"azurerm"</span> {
+  features {}
+}
+
+<span class="cm"># Variables</span>
+variable <span class="st">"environment"</span> {
+  type        = string
+  description = <span class="st">"prod | staging | dev"</span>
+  default     = <span class="st">"dev"</span>
+}
+
+variable <span class="st">"location"</span> {
+  type    = string
+  default = <span class="st">"eastus"</span>
+}
+
+<span class="cm"># Resource Group</span>
+resource <span class="st">"azurerm_resource_group"</span> <span class="st">"main"</span> {
+  name     = <span class="st">"mi-app-${var.environment}-rg"</span>
+  location = var.location
+
+  tags = {
+    environment = var.environment
+    managed_by  = <span class="st">"terraform"</span>
+  }
+}
+
+<span class="cm"># AKS Cluster</span>
+resource <span class="st">"azurerm_kubernetes_cluster"</span> <span class="st">"aks"</span> {
+  name                = <span class="st">"mi-app-${var.environment}-aks"</span>
+  location            = azurerm_resource_group.main.location
+  resource_group_name = azurerm_resource_group.main.name
+  dns_prefix          = <span class="st">"mi-app-${var.environment}"</span>
+
+  default_node_pool {
+    name                = <span class="st">"systempool"</span>
+    node_count          = 2
+    vm_size             = <span class="st">"Standard_D2s_v3"</span>
+    enable_auto_scaling = true
+    min_count           = 2
+    max_count           = 10
+  }
+
+  identity {
+    type = <span class="st">"SystemAssigned"</span>
+  }
+
+  network_profile {
+    network_plugin = <span class="st">"azure"</span>
+    network_policy = <span class="st">"calico"</span>
+  }
+}
+
+<span class="cm"># Outputs</span>
+output <span class="st">"kube_config"</span> {
+  value     = azurerm_kubernetes_cluster.aks.kube_config_raw
+  sensitive = true
+}</code></pre>
+
+<pre data-lang="bash"><code><span class="cm"># Flujo de trabajo Terraform</span>
+terraform init          <span class="cm"># descargar providers y configurar backend</span>
+terraform plan          <span class="cm"># previewing changes (sin aplicar)</span>
+terraform apply         <span class="cm"># aplicar cambios</span>
+terraform apply -auto-approve  <span class="cm"># en CI/CD</span>
+terraform destroy       <span class="cm"># destruir toda la infraestructura</span>
+
+<span class="cm"># Formatear y validar</span>
+terraform fmt -recursive
+terraform validate</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 14. CLOUD -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="cloud">
+      <h2><span class="section-num">14</span>Cloud — Azure / AWS / GCP</h2>
+      <div class="topic-divider"></div>
+
+      <h3>Servicios Equivalentes entre Clouds</h3>
+      <table>
+        <tr><th>Categoría</th><th>Azure</th><th>AWS</th><th>GCP</th></tr>
+        <tr><td>Kubernetes gestionado</td><td>AKS</td><td>EKS</td><td>GKE</td></tr>
+        <tr><td>Base de datos relacional</td><td>Azure PostgreSQL Flexible</td><td>RDS</td><td>Cloud SQL</td></tr>
+        <tr><td>Cache en memoria</td><td>Azure Cache for Redis</td><td>ElastiCache</td><td>Memorystore</td></tr>
+        <tr><td>Serverless functions</td><td>Azure Functions</td><td>Lambda</td><td>Cloud Functions</td></tr>
+        <tr><td>Message broker</td><td>Service Bus</td><td>SQS / SNS</td><td>Pub/Sub</td></tr>
+        <tr><td>Object storage</td><td>Blob Storage</td><td>S3</td><td>Cloud Storage</td></tr>
+        <tr><td>Secrets manager</td><td>Key Vault</td><td>Secrets Manager</td><td>Secret Manager</td></tr>
+        <tr><td>Container registry</td><td>ACR</td><td>ECR</td><td>Artifact Registry</td></tr>
+        <tr><td>CDN</td><td>Azure Front Door</td><td>CloudFront</td><td>Cloud CDN</td></tr>
+        <tr><td>Load balancer</td><td>Application Gateway</td><td>ALB</td><td>Cloud Load Balancing</td></tr>
+      </table>
+
+      <div class="box box-note">
+        <div class="box-title">💡 Elegir Cloud Provider</div>
+        <p style="margin:0">Para equipos .NET y empresas con licencias Microsoft: <strong>Azure</strong> (integración nativa, Entra ID, DevOps). Para equipos con más ecosistema open source: <strong>AWS</strong> (mayor ecosistema, más servicios). Para ML/analytics y equipos con experiencia Google: <strong>GCP</strong>. En la práctica, muchas empresas son multi-cloud. La abstracción con Terraform y Kubernetes permite portar cargas de trabajo.</p>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 15. OBSERVABILIDAD -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="observabilidad">
+      <h2><span class="section-num">15</span>Los Tres Pilares de la Observabilidad</h2>
+      <div class="topic-divider"></div>
+
+      <p>La <strong>observabilidad</strong> es la capacidad de entender el estado interno de un sistema a partir de sus salidas externas. En sistemas distribuidos, no basta con saber que algo falló — necesitas entender <em>por qué</em> y <em>dónde</em>.</p>
+
+      <div class="diagram">
+        <div class="diagram-title">Los Tres Pilares</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;flex-wrap:wrap">
+          <div style="background:rgba(0,230,118,.07);border:1px solid rgba(0,230,118,.3);border-radius:8px;padding:14px;text-align:center">
+            <div style="font-size:24px;margin-bottom:6px">📋</div>
+            <div style="color:var(--green);font-weight:700;font-family:'Syne',sans-serif;margin-bottom:6px">Logs</div>
+            <div style="font-size:12px;color:var(--t2)">Eventos discretos con timestamp. "¿Qué pasó?"</div>
+          </div>
+          <div style="background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.3);border-radius:8px;padding:14px;text-align:center">
+            <div style="font-size:24px;margin-bottom:6px">📊</div>
+            <div style="color:var(--blue);font-weight:700;font-family:'Syne',sans-serif;margin-bottom:6px">Métricas</div>
+            <div style="font-size:12px;color:var(--t2)">Series temporales numéricas. "¿Cuánto/Cuántos?"</div>
+          </div>
+          <div style="background:rgba(191,90,242,.07);border:1px solid rgba(191,90,242,.3);border-radius:8px;padding:14px;text-align:center">
+            <div style="font-size:24px;margin-bottom:6px">🔍</div>
+            <div style="color:var(--purple);font-weight:700;font-family:'Syne',sans-serif;margin-bottom:6px">Trazas</div>
+            <div style="font-size:12px;color:var(--t2)">Flujo de una request entre servicios. "¿Por dónde?"</div>
+          </div>
+        </div>
+      </div>
+
+      <h3>OpenTelemetry — El Estándar</h3>
+      <p><strong>OpenTelemetry</strong> (OTel) es el estándar open source para instrumentar aplicaciones — genera logs, métricas y trazas en un formato unificado que puede enviarse a cualquier backend (Datadog, Grafana, Jaeger, etc.) sin cambiar el código de la aplicación.</p>
+
+<pre data-lang="C#"><code><span class="cm">// Configurar OpenTelemetry en ASP.NET Core 8</span>
+builder.Services.<span class="fn">AddOpenTelemetry</span>()
+    .<span class="fn">ConfigureResource</span>(r => r
+        .<span class="fn">AddService</span>(<span class="st">"mi-api"</span>, serviceVersion: <span class="st">"1.2.3"</span>))
+    .<span class="fn">WithTracing</span>(t => t
+        .<span class="fn">AddAspNetCoreInstrumentation</span>()
+        .<span class="fn">AddHttpClientInstrumentation</span>()
+        .<span class="fn">AddEntityFrameworkCoreInstrumentation</span>()
+        .<span class="fn">AddOtlpExporter</span>(o => o.Endpoint = <span class="kw">new</span> <span class="ty">Uri</span>(<span class="st">"http://otel-collector:4317"</span>)))
+    .<span class="fn">WithMetrics</span>(m => m
+        .<span class="fn">AddAspNetCoreInstrumentation</span>()
+        .<span class="fn">AddPrometheusExporter</span>())
+    .<span class="fn">WithLogging</span>(l => l
+        .<span class="fn">AddOtlpExporter</span>());</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 16. LOGS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="logs">
+      <h2><span class="section-num">16</span>Logging Estructurado</h2>
+      <div class="topic-divider"></div>
+
+      <p>El logging estructurado emite logs como datos (JSON) en lugar de texto libre, lo que permite filtrado, búsqueda y agregación eficiente en sistemas como Elasticsearch, Grafana Loki, o Azure Monitor.</p>
+
+<pre data-lang="C#"><code><span class="cm">// Configurar Serilog con structured logging</span>
+builder.Host.<span class="fn">UseSerilog</span>((ctx, services, config) => config
+    .<span class="fn">ReadFrom</span>.<span class="fn">Configuration</span>(ctx.Configuration)
+    .<span class="fn">ReadFrom</span>.<span class="fn">Services</span>(services)
+    .<span class="fn">Enrich</span>.<span class="fn">FromLogContext</span>()
+    .<span class="fn">Enrich</span>.<span class="fn">WithMachineName</span>()
+    .<span class="fn">Enrich</span>.<span class="fn">WithProperty</span>(<span class="st">"Application"</span>, <span class="st">"MiApp"</span>)
+    .<span class="fn">WriteTo</span>.<span class="fn">Console</span>(<span class="kw">new</span> <span class="ty">CompactJsonFormatter</span>())  <span class="cm">// JSON en producción</span>
+    .<span class="fn">WriteTo</span>.<span class="fn">OpenTelemetry</span>());
+
+<span class="cm">// Uso: logging estructurado con propiedades</span>
+_logger.<span class="fn">LogInformation</span>(
+    <span class="st">"Pedido {PedidoId} confirmado para cliente {ClienteId} por {Monto:C}"</span>,
+    pedido.Id, pedido.ClienteId, pedido.Total);
+<span class="cm">// Genera JSON: {"PedidoId":"uuid","ClienteId":"uuid","Monto":150.00,"@mt":"..."}</span>
+<span class="cm">// Cada propiedad es indexable, no hay que parsear texto libre</span>
+
+<span class="cm">// Añadir contexto con LogContext (ej: en middleware)</span>
+<span class="kw">using</span> (<span class="ty">LogContext</span>.<span class="fn">PushProperty</span>(<span class="st">"TraceId"</span>, Activity.Current?.Id))
+<span class="kw">using</span> (<span class="ty">LogContext</span>.<span class="fn">PushProperty</span>(<span class="st">"UserId"</span>, httpContext.User.<span class="fn">GetUserId</span>()))
+{
+    <span class="kw">await</span> next();
+}</code></pre>
+
+      <div class="box box-danger">
+        <div class="box-title">🚫 Qué NUNCA loggear</div>
+        <ul style="margin:0">
+          <li>Contraseñas, tokens, API keys, connection strings con credenciales.</li>
+          <li>Datos personales sin necesidad de cumplimiento y consentimiento explícito.</li>
+          <li>Números de tarjetas de crédito o datos financieros sensibles.</li>
+          <li>Objetos completos no inspeccionados que puedan contener datos sensibles.</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 17. MÉTRICAS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="metricas">
+      <h2><span class="section-num">17</span>Métricas y Prometheus</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>Prometheus</strong> es el sistema de monitorización open source estándar en el ecosistema cloud-native. Recolecta métricas haciendo scraping de endpoints HTTP (<code>/metrics</code>) de las aplicaciones en formato de texto.</p>
+
+      <h3>Tipos de Métricas Prometheus</h3>
+      <table>
+        <tr><th>Tipo</th><th>Descripción</th><th>Ejemplo</th></tr>
+        <tr><td>Counter</td><td>Solo sube, nunca baja. Para contar eventos.</td><td>Número total de requests, errores</td></tr>
+        <tr><td>Gauge</td><td>Puede subir y bajar. Valores instantáneos.</td><td>Conexiones activas, uso de memoria, temperatura</td></tr>
+        <tr><td>Histogram</td><td>Distribución de valores en buckets predefinidos.</td><td>Latencia de requests en percentiles (p50, p95, p99)</td></tr>
+        <tr><td>Summary</td><td>Similar a Histogram pero calcula percentiles en el cliente.</td><td>Menos recomendado — dificulta la agregación</td></tr>
+      </table>
+
+<pre data-lang="C#"><code><span class="cm">// Métricas custom con System.Diagnostics.Metrics (.NET 8)</span>
+<span class="kw">public class</span> <span class="ty">PedidoMetrics</span>
+{
+    <span class="kw">private readonly</span> <span class="ty">Counter</span>&lt;<span class="kw">long</span>&gt; _pedidosCreados;
+    <span class="kw">private readonly</span> <span class="ty">Histogram</span>&lt;<span class="kw">double</span>&gt; _tiempoProcesamiento;
+    <span class="kw">private readonly</span> <span class="ty">Gauge</span>&lt;<span class="kw">int</span>&gt; _pedidosPendientes;
+
+    <span class="kw">public</span> <span class="fn">PedidoMetrics</span>(<span class="ty">IMeterFactory</span> factory)
+    {
+        <span class="kw">var</span> meter = factory.<span class="fn">Create</span>(<span class="st">"MiApp.Pedidos"</span>);
+        _pedidosCreados = meter.<span class="fn">CreateCounter</span>&lt;<span class="kw">long</span>&gt;(
+            <span class="st">"pedidos_creados_total"</span>,
+            description: <span class="st">"Total de pedidos creados"</span>);
+        _tiempoProcesamiento = meter.<span class="fn">CreateHistogram</span>&lt;<span class="kw">double</span>&gt;(
+            <span class="st">"pedido_procesamiento_seconds"</span>,
+            unit: <span class="st">"s"</span>);
+        _pedidosPendientes = meter.<span class="fn">CreateObservableGauge</span>&lt;<span class="kw">int</span>&gt;(
+            <span class="st">"pedidos_pendientes"</span>,
+            observeValue: () => _repo.<span class="fn">ContarPendientes</span>());
+    }
+
+    <span class="kw">public void</span> <span class="fn">PedidoCreado</span>(<span class="ty">string</span> tipo) =>
+        _pedidosCreados.<span class="fn">Add</span>(<span class="nm">1</span>, <span class="kw">new</span> <span class="ty">TagList</span> { { <span class="st">"tipo"</span>, tipo } });
+
+    <span class="kw">public void</span> <span class="fn">RegistrarTiempo</span>(<span class="kw">double</span> segundos, <span class="ty">string</span> estado) =>
+        _tiempoProcesamiento.<span class="fn">Record</span>(segundos, <span class="kw">new</span> <span class="ty">TagList</span> { { <span class="st">"estado"</span>, estado } });
+}</code></pre>
+
+<pre data-lang="yaml"><code><span class="cm"># Alerta de Prometheus: latencia alta</span>
+<span class="key">groups</span>:
+  - <span class="key">name</span>: mi-api
+    <span class="key">rules</span>:
+      - <span class="key">alert</span>: LatenciaAltaP99
+        <span class="key">expr</span>: |
+          histogram_quantile(0.99,
+            sum(rate(http_request_duration_seconds_bucket[5m])) by (le, service)
+          ) > 0.5
+        <span class="key">for</span>: 2m
+        <span class="key">labels</span>:
+          <span class="key">severity</span>: warning
+        <span class="key">annotations</span>:
+          <span class="key">summary</span>: <span class="st">"P99 latencia {{ $labels.service }} = {{ $value | humanizeDuration }}"</span>
+
+      - <span class="key">alert</span>: TasaErrorAlta
+        <span class="key">expr</span>: |
+          sum(rate(http_requests_total{status=~"5.."}[5m])) by (service)
+          /
+          sum(rate(http_requests_total[5m])) by (service) > 0.01
+        <span class="key">for</span>: 1m
+        <span class="key">labels</span>:
+          <span class="key">severity</span>: critical</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 18. TRACING -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="tracing">
+      <h2><span class="section-num">18</span>Tracing Distribuido</h2>
+      <div class="topic-divider"></div>
+
+      <p>El <strong>tracing distribuido</strong> permite seguir el recorrido de una request a través de múltiples servicios. Cada operación genera un <strong>span</strong>; el conjunto de spans relacionados forma una <strong>trace</strong>. El Trace ID se propaga entre servicios vía headers HTTP.</p>
+
+<pre data-lang="text"><code>Ejemplo: Request POST /pedidos
+
+Trace ID: abc123
+
+[Span: api-gateway 45ms]
+  ├─ [Span: validacion 5ms]
+  ├─ [Span: pedido-service 35ms]
+  │    ├─ [Span: db-insert 12ms]  → postgres
+  │    ├─ [Span: inventario-service 8ms]
+  │    │    └─ [Span: db-read 3ms]
+  │    └─ [Span: publish-evento 5ms]  → rabbitmq
+  └─ [Span: respuesta 2ms]</code></pre>
+
+<pre data-lang="C#"><code><span class="cm">// Crear spans personalizados con ActivitySource</span>
+<span class="kw">private static readonly</span> <span class="ty">ActivitySource</span> _activitySource = <span class="kw">new</span>(<span class="st">"MiApp.PedidoService"</span>);
+
+<span class="kw">public async</span> <span class="ty">Task</span>&lt;<span class="ty">Result</span>&gt; <span class="fn">ProcesarPedido</span>(<span class="ty">CrearPedidoCommand</span> cmd)
+{
+    <span class="kw">using var</span> activity = _activitySource.<span class="fn">StartActivity</span>(<span class="st">"ProcesarPedido"</span>);
+    activity?.<span class="fn">SetTag</span>(<span class="st">"pedido.cliente_id"</span>, cmd.ClienteId.ToString());
+    activity?.<span class="fn">SetTag</span>(<span class="st">"pedido.total"</span>, cmd.Total.ToString());
+
+    <span class="kw">try</span>
+    {
+        <span class="kw">var</span> resultado = <span class="kw">await</span> _handler.<span class="fn">Handle</span>(cmd);
+        activity?.<span class="fn">SetStatus</span>(<span class="ty">ActivityStatusCode</span>.Ok);
+        <span class="kw">return</span> resultado;
+    }
+    <span class="kw">catch</span> (<span class="ty">Exception</span> ex)
+    {
+        activity?.<span class="fn">SetStatus</span>(<span class="ty">ActivityStatusCode</span>.Error, ex.Message);
+        activity?.<span class="fn">RecordException</span>(ex);
+        <span class="kw">throw</span>;
+    }
+}</code></pre>
+
+      <h3>Backends de Tracing</h3>
+      <table>
+        <tr><th>Herramienta</th><th>Tipo</th><th>Características</th></tr>
+        <tr><td>Jaeger</td><td>Open source</td><td>Nativo de CNCF, excelente para K8s, OTel nativo</td></tr>
+        <tr><td>Grafana Tempo</td><td>Open source</td><td>Integración perfecta con Grafana y Loki</td></tr>
+        <tr><td>Zipkin</td><td>Open source</td><td>Más simple, menor ecosistema</td></tr>
+        <tr><td>Datadog APM</td><td>SaaS</td><td>Full observability stack, costoso en escala</td></tr>
+        <tr><td>Azure Application Insights</td><td>SaaS</td><td>Integración nativa Azure, fácil configuración .NET</td></tr>
+      </table>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 19. SRE -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="sre">
+      <h2><span class="section-num">19</span>SRE — SLO, SLI, SLA</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>Site Reliability Engineering</strong> (Google, 2003) aplica principios de ingeniería de software a la gestión de operaciones, con el objetivo de crear sistemas escalables y altamente confiables.</p>
+
+      <h3>Definiciones</h3>
+      <ul>
+        <li><strong>SLI</strong> (Service Level Indicator): métrica que mide un aspecto del servicio. Ejemplo: porcentaje de requests HTTP que terminan con código 2xx o 3xx en menos de 500ms.</li>
+        <li><strong>SLO</strong> (Service Level Objective): objetivo sobre el SLI. Ejemplo: el 99.5% de las requests deben completarse exitosamente. Es lo que el equipo decide que es "suficientemente bueno".</li>
+        <li><strong>SLA</strong> (Service Level Agreement): contrato legal con el cliente basado en los SLOs, con consecuencias si no se cumplen (créditos de servicio, penalizaciones).</li>
+        <li><strong>Error Budget</strong>: el margen de error permitido. Si el SLO es 99.5%, el error budget es 0.5% del tiempo. Mientras quede error budget, el equipo puede desplegar con normalidad; si se agota, hay que priorizar estabilidad.</li>
+      </ul>
+
+<pre data-lang="yaml"><code><span class="cm"># Ejemplo de SLOs para un API de e-commerce</span>
+<span class="cm">---</span>
+<span class="cm">SLO: Disponibilidad del API</span>
+  SLI: "% requests con status 2xx o 3xx (excluye errores de cliente 4xx)"
+  Objetivo: 99.9% en rolling window de 30 días
+  Error Budget: 43.8 minutos/mes de downtime permitido
+
+<span class="cm">SLO: Latencia</span>
+  SLI: "% requests completados en < 300ms (p99)"
+  Objetivo: 99.5% de requests
+  Error Budget: 0.5% de requests lentos aceptados
+
+<span class="cm">SLO: Tasa de Error</span>
+  SLI: "% de transacciones de checkout completadas exitosamente"
+  Objetivo: 99.95%
+  Error Budget: 0.05% de checkouts fallidos</code></pre>
+
+      <div class="check-list">
+        <div class="check-list-title">Runbook de Respuesta a Incidentes</div>
+        <ul>
+          <li><span class="cl-icon">🚨</span>Detectar: alerta en PagerDuty/OpsGenie, verificar dashboards de Grafana</li>
+          <li><span class="cl-icon">📣</span>Comunicar: notificar al canal de incidentes, abrir war room si es crítico</li>
+          <li><span class="cl-icon">🔍</span>Investigar: correlacionar logs (Loki), métricas (Prometheus), trazas (Jaeger)</li>
+          <li><span class="cl-icon">🛠️</span>Mitigar: rollback de deploy, escalar instancias, redirigir tráfico</li>
+          <li><span class="cl-icon">✅</span>Resolver: confirmar métricas vuelven a normal, SLI dentro del SLO</li>
+          <li><span class="cl-icon">📝</span>Post-mortem: sin culpa, línea de tiempo, causa raíz, acciones preventivas</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 20. ENTREVISTAS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="interviews">
+      <h2><span class="section-num">20</span>Preguntas de Entrevista</h2>
+      <div class="topic-divider"></div>
+
+      <div class="interview-grid">
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Cuál es la diferencia entre Continuous Delivery y Continuous Deployment?</div>
+          <div class="iq-a">Continuous Delivery: el software está siempre en estado desplegable a producción, pero el despliegue lo aprueba un humano. Continuous Deployment: cada commit que pasa el pipeline se despliega automáticamente a producción sin intervención humana. CD requiere alta confianza en el pipeline de tests. La mayoría de empresas usan Continuous Delivery con aprobación para producción.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Cuál es la diferencia entre un Pod, un Deployment y un Service en K8s?</div>
+          <div class="iq-a">Pod: la unidad mínima de K8s — uno o más contenedores que comparten red y almacenamiento. Efímero, sin self-healing. Deployment: controller que gestiona un conjunto de Pods, garantizando un número determinado de réplicas y gestionando rolling updates. Si un Pod muere, el Deployment crea otro. Service: abstracción de red que expone un Deployment con IP y DNS estable, haciendo load balancing entre los Pods. Los Pods tienen IPs cambiantes; el Service tiene IP fija.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué hace el multi-stage build en Docker y por qué es importante?</div>
+          <div class="iq-a">Multi-stage build permite usar múltiples FROM en un Dockerfile. El stage de build tiene el SDK completo (grande); el stage final tiene solo el runtime (pequeño). Solo se copia al stage final el artefacto compilado. Resultado: imagen de producción que puede pasar de 1.5GB a 100-200MB. Menor superficie de ataque (sin compilers, herramientas de build), descargas más rápidas, menor costo de storage en registros.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Cuál es la diferencia entre liveness probe y readiness probe?</div>
+          <div class="iq-a">Liveness probe: verifica si el contenedor está vivo. Si falla, K8s reinicia el Pod (útil si el proceso está bloqueado en un deadlock). Readiness probe: verifica si el Pod está listo para recibir tráfico. Si falla, K8s lo saca del pool del Service pero NO lo reinicia. Útil durante startup, cuando se cargan caches, o cuando hay dependencias externas no disponibles. Un Pod puede estar "vivo" pero "no listo".</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">Explica la diferencia entre los tres pilares de observabilidad</div>
+          <div class="iq-a">Logs: eventos discretos con timestamp y contexto ("Pedido 123 creado a las 14:30"). Responden "¿qué pasó exactamente?". Métricas: valores numéricos agregados en el tiempo (CPU 75%, latencia p99 320ms). Responden "¿cuánto/cómo está el sistema ahora?". Trazas: el recorrido completo de una request a través de múltiples servicios con latencia de cada paso. Responden "¿por qué esta request tardó 2 segundos?". Los tres son complementarios y juntos dan observabilidad completa.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué es el Error Budget en SRE?</div>
+          <div class="iq-a">El error budget es el margen de incumplimiento del SLO permitido. Si el SLO es 99.9% de disponibilidad, el error budget es 0.1% — equivalente a ~43.8 minutos de downtime mensual. Mientras queda error budget, el equipo puede desplegar con normalidad. Si se agota, las deploys deben congelarse y el equipo prioriza fiabilidad. Es un mecanismo que equilibra la velocidad de desarrollo con la estabilidad del servicio, basado en datos reales en lugar de debate subjetivo.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Cuándo usar Canary Release vs Blue/Green?</div>
+          <div class="iq-a">Blue/Green: dos entornos idénticos, switch instantáneo del 100% del tráfico. Rollback instantáneo pero costo de mantener doble infraestructura. Ideal cuando los cambios son de todo-o-nada y el costo no es problema. Canary: enviar X% del tráfico a la nueva versión, aumentar gradualmente mientras se monitorizan métricas. Detecta problemas con impacto mínimo. Más complejo (requiere routing inteligente) pero menor riesgo. Ideal para cambios en sistemas de alto tráfico donde incluso un 1% de usuarios afectados es mucho.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué es Infrastructure as Code y por qué es mejor que configurar manualmente?</div>
+          <div class="iq-a">IaC define la infraestructura en archivos de código (Terraform, Bicep) versionados en Git. Ventajas vs manual: reproducibilidad (mismo código = misma infraestructura, siempre), historial completo de cambios con autor y razón, revisión por PR, disaster recovery instantáneo (terraform apply), entornos de dev/staging/prod consistentes, elimina la infraestructura "snowflake" (irrepetible, solo alguien sabe cómo funciona). La configuración manual no escala y es propensa a errores humanos.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+</main>
+
+<script>
+const TODOS = document.querySelectorAll('.toc-item[data-id]').length;
+let done_count = 0;
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('devops_module_progress') || '{}');
+    document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+      if (saved[item.dataset.id]) { item.classList.add('done'); done_count++; }
+    });
+    updateProgress();
+  } catch(e) {}
+}
+function saveProgress() {
+  const state = {};
+  document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+    if (item.classList.contains('done')) state[item.dataset.id] = true;
+  });
+  try { localStorage.setItem('devops_module_progress', JSON.stringify(state)); } catch(e) {}
+}
+function updateProgress() {
+  const pct = TODOS > 0 ? Math.round((done_count / TODOS) * 100) : 0;
+  document.getElementById('toc-pct').textContent = pct + '%';
+  document.getElementById('toc-fill').style.width = pct + '%';
+}
+document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+  item.addEventListener('click', () => {
+    if (!item.classList.contains('done')) { item.classList.add('done'); done_count++; saveProgress(); updateProgress(); }
+    closeToc();
+    document.querySelectorAll('.toc-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+function markAllDone() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.add('done'));
+  done_count = TODOS; saveProgress(); updateProgress();
+}
+function resetProgress() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.remove('done'));
+  done_count = 0; try { localStorage.removeItem('devops_module_progress'); } catch(e) {} updateProgress();
+}
+function toggleTheme() {
+  const h = document.documentElement;
+  h.setAttribute('data-theme', h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  try { localStorage.setItem('theme', h.getAttribute('data-theme')); } catch(e) {}
+}
+function openToc() { document.getElementById('toc').classList.add('open'); document.getElementById('toc-overlay').classList.add('show'); }
+function closeToc() { document.getElementById('toc').classList.remove('open'); document.getElementById('toc-overlay').classList.remove('show'); }
+function toggleIQ(card) {
+  card.classList.toggle('open');
+  card.querySelector('.iq-toggle').textContent = card.classList.contains('open') ? '▼ Ocultar' : '▶ Ver respuesta';
+}
+const sections = document.querySelectorAll('.topic-section[id]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      document.querySelectorAll('.toc-item').forEach(item => {
+        item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+try { const t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch(e) {}
+loadProgress();
+</script>
+</body>
+</html>

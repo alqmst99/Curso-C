@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arquitectura de Software — TechAcademy Pro</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+:root[data-theme="dark"] {
+  --bg:#0a0a0f;--bg2:#0f0f1a;--bg3:#12121e;--bg4:#1a1a2e;
+  --border:#1e1e35;--border2:#2a2a4a;
+  --t1:#e8e8f0;--t2:#8888aa;--t3:#44445a;
+  --acc:#ffd60a;--acc2:#ffe451;
+  --green:#00e676;--orange:#ff6b35;--red:#ff4757;
+  --yellow:#ffd60a;--purple:#bf5af2;--cyan:#00d4ff;--blue:#3b82f6;
+  --code-bg:#0d0d1a;--code-border:#1a1a35;
+}
+:root[data-theme="light"] {
+  --bg:#f0f0f6;--bg2:#ffffff;--bg3:#ffffff;--bg4:#eaeaf4;
+  --border:#dddde8;--border2:#c0c0d8;
+  --t1:#0f0f1a;--t2:#555570;--t3:#aaaacc;
+  --acc:#bb8800;--acc2:#cc9900;
+  --green:#00aa55;--orange:#dd5500;--red:#cc2233;
+  --yellow:#bb8800;--purple:#8833cc;--cyan:#0088cc;--blue:#2563eb;
+  --code-bg:#1a1a2e;--code-border:#2a2a4a;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);line-height:1.7;display:flex}
+
+#toc{width:260px;min-height:100vh;background:var(--bg2);border-right:1px solid var(--border);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;transition:transform .3s;display:flex;flex-direction:column}
+.toc-header{padding:18px 16px 12px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg2);z-index:2}
+.toc-back{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t2);text-decoration:none;margin-bottom:10px;transition:color .15s}
+.toc-back:hover{color:var(--acc)}
+.toc-module-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--t1)}
+.toc-progress-wrap{margin-top:10px}
+.toc-progress-label{display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-bottom:4px;font-family:'JetBrains Mono',monospace}
+.toc-progress-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.toc-progress-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--orange));border-radius:2px;transition:width .4s ease}
+.toc-list{padding:8px;flex:1}
+.toc-section{font-size:10px;font-weight:600;color:var(--t3);letter-spacing:1.2px;text-transform:uppercase;padding:10px 8px 4px}
+.toc-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;font-size:12.5px;color:var(--t2);cursor:pointer;text-decoration:none;transition:all .15s;margin-bottom:1px;position:relative}
+.toc-item:hover{background:var(--bg4);color:var(--t1)}
+.toc-item.active{background:rgba(255,214,10,.08);color:var(--acc)}
+.toc-item.active::before{content:'';position:absolute;left:0;top:20%;height:60%;width:3px;background:var(--acc);border-radius:0 3px 3px 0}
+.toc-check{width:14px;height:14px;flex-shrink:0;border:1.5px solid var(--border2);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:transparent;transition:all .2s}
+.toc-item.done .toc-check{background:var(--green);border-color:var(--green);color:#fff}
+.toc-footer{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px}
+.toc-btn{flex:1;padding:6px;border-radius:6px;border:1px solid var(--border);background:var(--bg4);color:var(--t2);font-size:11px;cursor:pointer;font-family:inherit;transition:all .15s;text-align:center}
+.toc-btn:hover{border-color:var(--acc);color:var(--acc)}
+
+#main{margin-left:260px;flex:1;min-height:100vh}
+#topbar{position:sticky;top:0;z-index:50;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 32px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.breadcrumb{font-size:12px;color:var(--t2);font-family:'JetBrains Mono',monospace}
+.breadcrumb a{color:var(--acc);text-decoration:none}
+.topbar-right{display:flex;gap:8px}
+.tb-btn{background:var(--bg4);border:1px solid var(--border);border-radius:7px;padding:5px 12px;font-size:12px;color:var(--t2);cursor:pointer;font-family:inherit;transition:all .15s;display:flex;align-items:center;gap:5px;text-decoration:none}
+.tb-btn:hover{border-color:var(--acc);color:var(--t1)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;color:var(--t2);font-size:20px}
+
+#content{max-width:900px;margin:0 auto;padding:40px 32px 80px}
+.module-hero{margin-bottom:48px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+.module-hero-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.module-hero h1{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;line-height:1.1;margin-bottom:16px;background:linear-gradient(135deg,var(--t1) 0%,var(--t2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.module-hero p{font-size:16px;color:var(--t2);max-width:680px;line-height:1.7}
+.module-meta-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}
+.meta-chip{background:var(--bg4);border:1px solid var(--border);border-radius:20px;padding:4px 14px;font-size:12px;color:var(--t2)}
+
+.topic-section{margin-bottom:64px;scroll-margin-top:70px}
+.topic-section h2{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--t1);margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.section-num{font-size:12px;color:var(--acc);font-family:'JetBrains Mono',monospace;background:rgba(255,214,10,.08);border:1px solid rgba(255,214,10,.2);border-radius:4px;padding:2px 8px}
+.topic-divider{height:1px;background:var(--border);margin-bottom:24px}
+h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--t1);margin:28px 0 12px}
+h4{font-size:14px;font-weight:600;color:var(--acc2);text-transform:uppercase;letter-spacing:.8px;margin:20px 0 8px;font-family:'JetBrains Mono',monospace}
+p{color:var(--t2);margin-bottom:14px;font-size:14.5px;line-height:1.8}
+strong{color:var(--t1);font-weight:600}
+em{color:var(--acc2);font-style:italic}
+ul,ol{color:var(--t2);padding-left:22px;margin-bottom:14px}
+li{margin-bottom:6px;font-size:14.5px;line-height:1.7}
+li::marker{color:var(--acc)}
+
+pre{background:var(--code-bg);border:1px solid var(--code-border);border-radius:10px;padding:20px 22px;overflow-x:auto;margin:16px 0 20px;position:relative;font-size:13px;line-height:1.7}
+pre::before{content:attr(data-lang);position:absolute;top:10px;right:14px;font-size:10px;color:var(--t3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1px}
+code{font-family:'JetBrains Mono',monospace;font-size:13px}
+p code,li code{background:var(--bg4);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:12.5px;color:var(--cyan)}
+
+.kw{color:#c792ea}.ty{color:#82aaff}.fn{color:#82aaff}
+.st{color:#c3e88d}.cm{color:#546e7a;font-style:italic}
+.nm{color:#f78c6c}.op{color:#89ddff}.pp{color:#c792ea}
+.at{color:#ffcb6b}.bool{color:#ff9cac}
+
+.box{border-radius:10px;padding:16px 20px;margin:16px 0 20px;border-left:3px solid;font-size:14px}
+.box-info{background:rgba(59,130,246,.07);border-color:var(--blue)}
+.box-warn{background:rgba(255,107,53,.07);border-color:var(--orange)}
+.box-danger{background:rgba(255,71,87,.07);border-color:var(--red)}
+.box-success{background:rgba(0,230,118,.07);border-color:var(--green)}
+.box-note{background:rgba(255,214,10,.07);border-color:var(--yellow)}
+.box-title{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;font-family:'JetBrains Mono',monospace}
+.box-info .box-title{color:var(--blue)}
+.box-warn .box-title{color:var(--orange)}
+.box-danger .box-title{color:var(--red)}
+.box-success .box-title{color:var(--green)}
+.box-note .box-title{color:var(--yellow)}
+
+.diagram{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:24px;margin:20px 0;overflow-x:auto}
+.diagram-title{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:16px;font-family:'JetBrains Mono',monospace}
+
+table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:13.5px}
+th{background:var(--bg4);border:1px solid var(--border);padding:10px 14px;text-align:left;font-weight:600;color:var(--t1);font-family:'Syne',sans-serif;font-size:13px}
+td{border:1px solid var(--border);padding:9px 14px;color:var(--t2);vertical-align:top}
+tr:hover td{background:var(--bg4)}
+td code{font-size:12px}
+
+.interview-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.iq-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px;cursor:pointer;transition:border-color .2s}
+.iq-card:hover{border-color:var(--border2)}
+.iq-q{font-size:13px;color:var(--t1);font-weight:500;margin-bottom:0}
+.iq-a{font-size:12.5px;color:var(--t2);margin-top:8px;display:none;line-height:1.6}
+.iq-card.open .iq-a{display:block}
+.iq-card.open{border-color:var(--acc)}
+.iq-toggle{font-size:10px;color:var(--acc);margin-top:6px;display:block}
+
+.check-list{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:16px 0}
+.check-list-title{font-size:12px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px}
+.check-list ul{list-style:none;padding:0;margin:0}
+.check-list li{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;margin:0}
+.check-list li:last-child{border-bottom:none}
+.check-list li::before{display:none}
+.cl-icon{flex-shrink:0;margin-top:1px}
+
+/* Pattern cards */
+.pattern-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.pattern-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px}
+.pattern-name{font-weight:700;color:var(--t1);font-size:13px;margin-bottom:4px;font-family:'Syne',sans-serif}
+.pattern-type{font-size:10px;color:var(--acc);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;font-family:'JetBrains Mono',monospace}
+.pattern-desc{font-size:12.5px;color:var(--t2);line-height:1.5}
+
+/* SOLID card */
+.solid-grid{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+.solid-card{display:flex;gap:14px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px;align-items:flex-start}
+.solid-letter{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--acc);min-width:28px}
+.solid-content{}
+.solid-title{font-weight:700;color:var(--t1);font-size:13.5px;margin-bottom:4px}
+.solid-desc{font-size:13px;color:var(--t2);line-height:1.6;margin:0}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+@media(max-width:960px){
+  #toc{transform:translateX(-100%)}
+  #toc.open{transform:translateX(0)}
+  #main{margin-left:0}
+  .hamburger{display:block}
+  #content{padding:24px 20px 60px}
+  .interview-grid{grid-template-columns:1fr}
+  .pattern-grid{grid-template-columns:1fr}
+  .module-hero h1{font-size:28px}
+}
+#toc-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99}
+@media(max-width:960px){#toc-overlay.show{display:block}}
+:target{scroll-margin-top:70px}
+</style>
+</head>
+<body>
+
+<aside id="toc">
+  <div class="toc-header">
+    <a href="../index.html" class="toc-back">← Volver al Dashboard</a>
+    <div class="toc-module-title">🏗️ Arquitectura</div>
+    <div class="toc-progress-wrap">
+      <div class="toc-progress-label"><span>Progreso</span><span id="toc-pct">0%</span></div>
+      <div class="toc-progress-bar"><div class="toc-progress-fill" id="toc-fill"></div></div>
+    </div>
+  </div>
+  <nav class="toc-list">
+    <div class="toc-section">Principios</div>
+    <a class="toc-item" href="#solid" data-id="t1"><div class="toc-check">✓</div>SOLID</a>
+    <a class="toc-item" href="#grasp" data-id="t2"><div class="toc-check">✓</div>GRASP</a>
+    <a class="toc-item" href="#dry-yagni" data-id="t3"><div class="toc-check">✓</div>DRY, YAGNI, KISS</a>
+
+    <div class="toc-section">Patrones GoF</div>
+    <a class="toc-item" href="#creacional" data-id="t4"><div class="toc-check">✓</div>Patrones Creacionales</a>
+    <a class="toc-item" href="#estructural" data-id="t5"><div class="toc-check">✓</div>Patrones Estructurales</a>
+    <a class="toc-item" href="#comportamiento" data-id="t6"><div class="toc-check">✓</div>Patrones de Comportamiento</a>
+
+    <div class="toc-section">Domain-Driven Design</div>
+    <a class="toc-item" href="#ddd" data-id="t7"><div class="toc-check">✓</div>DDD — Conceptos Tácticos</a>
+    <a class="toc-item" href="#ddd-estrategico" data-id="t8"><div class="toc-check">✓</div>DDD — Estratégico</a>
+    <a class="toc-item" href="#bounded-context" data-id="t9"><div class="toc-check">✓</div>Bounded Context</a>
+
+    <div class="toc-section">Arquitecturas</div>
+    <a class="toc-item" href="#clean" data-id="t10"><div class="toc-check">✓</div>Clean Architecture</a>
+    <a class="toc-item" href="#hexagonal" data-id="t11"><div class="toc-check">✓</div>Arquitectura Hexagonal</a>
+    <a class="toc-item" href="#onion" data-id="t12"><div class="toc-check">✓</div>Onion Architecture</a>
+    <a class="toc-item" href="#vertical-slice" data-id="t13"><div class="toc-check">✓</div>Vertical Slice Architecture</a>
+
+    <div class="toc-section">Patrones Empresariales</div>
+    <a class="toc-item" href="#cqrs" data-id="t14"><div class="toc-check">✓</div>CQRS</a>
+    <a class="toc-item" href="#event-sourcing" data-id="t15"><div class="toc-check">✓</div>Event Sourcing</a>
+    <a class="toc-item" href="#saga" data-id="t16"><div class="toc-check">✓</div>Saga Pattern</a>
+    <a class="toc-item" href="#outbox" data-id="t17"><div class="toc-check">✓</div>Outbox Pattern</a>
+
+    <div class="toc-section">Anti-Patterns</div>
+    <a class="toc-item" href="#antipatterns" data-id="t18"><div class="toc-check">✓</div>Anti-Patterns Comunes</a>
+    <a class="toc-item" href="#architecture-decision" data-id="t19"><div class="toc-check">✓</div>ADRs — Decisiones de Arquitectura</a>
+    <a class="toc-item" href="#interviews" data-id="t20"><div class="toc-check">✓</div>Preguntas de Entrevista</a>
+  </nav>
+  <div class="toc-footer">
+    <button class="toc-btn" onclick="toggleTheme()">🌙 Tema</button>
+    <button class="toc-btn" onclick="markAllDone()">✅ Todo</button>
+    <button class="toc-btn" onclick="resetProgress()">↺ Reset</button>
+  </div>
+</aside>
+
+<div id="toc-overlay" onclick="closeToc()"></div>
+
+<main id="main">
+  <header id="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="openToc()">☰</button>
+      <div class="breadcrumb"><a href="../index.html">TechAcademy</a> › Arquitectura de Software</div>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn" onclick="toggleTheme()">🌙</button>
+      <a href="../index.html" class="tb-btn">← Dashboard</a>
+    </div>
+  </header>
+
+  <div id="content">
+
+    <div class="module-hero">
+      <div class="module-hero-label">Módulo 08 — Diseño y Patrones</div>
+      <h1>Arquitectura de Software</h1>
+      <p>Principios SOLID y GRASP, los 23 patrones GoF, Domain-Driven Design (táctico y estratégico), Clean Architecture, Hexagonal, CQRS, Event Sourcing, Saga, Outbox Pattern y los anti-patterns más dañinos de la industria.</p>
+      <div class="module-meta-row">
+        <span class="meta-chip">📖 20 temas</span>
+        <span class="meta-chip">⏱️ ~40 horas</span>
+        <span class="meta-chip">🎯 Profesional</span>
+        <span class="meta-chip">🔧 Agnóstico de lenguaje</span>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 1. SOLID -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="solid">
+      <h2><span class="section-num">01</span>SOLID</h2>
+      <div class="topic-divider"></div>
+
+      <p>Los principios <strong>SOLID</strong> fueron popularizados por Robert C. Martin ("Uncle Bob") y son el fundamento del diseño orientado a objetos de alta calidad. No son reglas absolutas sino guías que, al seguirse, producen sistemas más mantenibles, extensibles y testables.</p>
+
+      <div class="solid-grid">
+
+        <div class="solid-card">
+          <div class="solid-letter">S</div>
+          <div class="solid-content">
+            <div class="solid-title">Single Responsibility Principle (SRP)</div>
+            <div class="solid-desc">Una clase debe tener una sola razón para cambiar. No significa "hacer una sola cosa", sino que todos sus métodos deben estar relacionados con una única responsabilidad cohesiva. Si una clase cambia por dos razones distintas, tiene dos responsabilidades y debe dividirse.</div>
+          </div>
+        </div>
+
+        <div class="solid-card">
+          <div class="solid-letter">O</div>
+          <div class="solid-content">
+            <div class="solid-title">Open/Closed Principle (OCP)</div>
+            <div class="solid-desc">Las entidades de software deben estar abiertas para extensión pero cerradas para modificación. Para añadir comportamiento nuevo, deberías poder crear nuevas clases (implementando interfaces existentes) en lugar de modificar clases ya probadas y en producción.</div>
+          </div>
+        </div>
+
+        <div class="solid-card">
+          <div class="solid-letter">L</div>
+          <div class="solid-content">
+            <div class="solid-title">Liskov Substitution Principle (LSP)</div>
+            <div class="solid-desc">Los objetos de una subclase deben poder sustituir a los de la superclase sin alterar la corrección del programa. Si Square hereda de Rectangle pero cambiar el ancho también cambia el alto, viola LSP porque el código que trabaja con Rectangle no funciona correctamente con Square.</div>
+          </div>
+        </div>
+
+        <div class="solid-card">
+          <div class="solid-letter">I</div>
+          <div class="solid-content">
+            <div class="solid-title">Interface Segregation Principle (ISP)</div>
+            <div class="solid-desc">Los clientes no deben depender de interfaces que no usan. Es mejor tener muchas interfaces específicas que una interfaz grande y genérica. Si una clase debe implementar métodos vacíos o que lanzan NotImplementedException, es señal de ISP violado.</div>
+          </div>
+        </div>
+
+        <div class="solid-card">
+          <div class="solid-letter">D</div>
+          <div class="solid-content">
+            <div class="solid-title">Dependency Inversion Principle (DIP)</div>
+            <div class="solid-desc">Los módulos de alto nivel no deben depender de los de bajo nivel. Ambos deben depender de abstracciones. Las abstracciones no deben depender de detalles — los detalles deben depender de las abstracciones. Es la base de la Inyección de Dependencias.</div>
+          </div>
+        </div>
+
+      </div>
+
+<pre data-lang="C#"><code><span class="cm">// ❌ Viola SRP: la clase gestiona pedido Y envía emails</span>
+<span class="kw">public class</span> <span class="ty">GestorPedidos</span> {
+    <span class="kw">public void</span> <span class="fn">ProcesarPedido</span>(<span class="ty">Pedido</span> p) { <span class="cm">/* lógica de pedido */</span> }
+    <span class="kw">public void</span> <span class="fn">EnviarEmail</span>(<span class="ty">string</span> destino) { <span class="cm">/* SMTP logic */</span> }
+}
+
+<span class="cm">// ✅ Cada clase tiene una sola responsabilidad</span>
+<span class="kw">public class</span> <span class="ty">GestorPedidos</span> {
+    <span class="kw">private readonly</span> <span class="ty">IEmailService</span> _email;
+    <span class="kw">public</span> <span class="fn">GestorPedidos</span>(<span class="ty">IEmailService</span> email) => _email = email;
+    <span class="kw">public void</span> <span class="fn">ProcesarPedido</span>(<span class="ty">Pedido</span> p) {
+        <span class="cm">/* ... */</span>
+        _email.<span class="fn">Enviar</span>(p.Cliente.Email, <span class="st">"Pedido confirmado"</span>);
+    }
+}
+
+<span class="cm">// ❌ Viola OCP: hay que modificar la clase para añadir nuevo tipo de descuento</span>
+<span class="kw">decimal</span> <span class="fn">Descuento</span>(<span class="ty">string</span> tipo, <span class="kw">decimal</span> precio) {
+    <span class="kw">if</span> (tipo == <span class="st">"premium"</span>) <span class="kw">return</span> precio * <span class="nm">0.9m</span>;
+    <span class="kw">if</span> (tipo == <span class="st">"vip"</span>)     <span class="kw">return</span> precio * <span class="nm">0.8m</span>;
+    <span class="kw">return</span> precio;
+}
+
+<span class="cm">// ✅ OCP: añadir un nuevo tipo de descuento = nueva clase, sin modificar código existente</span>
+<span class="kw">public interface</span> <span class="ty">IDescuento</span> { <span class="kw">decimal</span> <span class="fn">Aplicar</span>(<span class="kw">decimal</span> precio); }
+<span class="kw">public class</span> <span class="ty">DescuentoPremium</span> : <span class="ty">IDescuento</span> {
+    <span class="kw">public decimal</span> <span class="fn">Aplicar</span>(<span class="kw">decimal</span> p) => p * <span class="nm">0.9m</span>;
+}
+<span class="kw">public class</span> <span class="ty">DescuentoVIP</span> : <span class="ty">IDescuento</span> {
+    <span class="kw">public decimal</span> <span class="fn">Aplicar</span>(<span class="kw">decimal</span> p) => p * <span class="nm">0.8m</span>;
+}
+
+<span class="cm">// ❌ Viola DIP: clase de alto nivel depende de implementación concreta</span>
+<span class="kw">public class</span> <span class="ty">ReporteVentas</span> {
+    <span class="kw">private readonly</span> <span class="ty">SqlPedidoRepository</span> _repo = <span class="kw">new</span>();  <span class="cm">// acoplado</span>
+}
+
+<span class="cm">// ✅ DIP: depende de abstracción</span>
+<span class="kw">public class</span> <span class="ty">ReporteVentas</span> {
+    <span class="kw">private readonly</span> <span class="ty">IPedidoRepository</span> _repo;
+    <span class="kw">public</span> <span class="fn">ReporteVentas</span>(<span class="ty">IPedidoRepository</span> repo) => _repo = repo;
+}</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 2. GRASP -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="grasp">
+      <h2><span class="section-num">02</span>GRASP</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>GRASP</strong> (General Responsibility Assignment Software Patterns) de Craig Larman son nueve principios que guían a quién asignar responsabilidades en un sistema OO. Complementan a SOLID respondiendo la pregunta: "¿qué objeto debería manejar esta responsabilidad?"</p>
+
+      <table>
+        <tr><th>Principio</th><th>Pregunta que responde</th><th>Solución</th></tr>
+        <tr><td><strong>Information Expert</strong></td><td>¿Quién tiene la responsabilidad?</td><td>La clase que tiene la información necesaria para cumplirla</td></tr>
+        <tr><td><strong>Creator</strong></td><td>¿Quién crea instancias de X?</td><td>La clase que contiene, agrega o usa estrechamente a X</td></tr>
+        <tr><td><strong>Controller</strong></td><td>¿Quién maneja los eventos del sistema?</td><td>Una clase fachada que coordina las operaciones (ej: un Handler o Controller)</td></tr>
+        <tr><td><strong>Low Coupling</strong></td><td>¿Cómo reducir impacto de cambios?</td><td>Minimizar las dependencias entre clases</td></tr>
+        <tr><td><strong>High Cohesion</strong></td><td>¿Cómo mantener la complejidad manejable?</td><td>Agrupar responsabilidades relacionadas, separar las no relacionadas</td></tr>
+        <tr><td><strong>Polymorphism</strong></td><td>¿Cómo manejar variaciones de comportamiento?</td><td>Polimorfismo en lugar de if/switch por tipo</td></tr>
+        <tr><td><strong>Pure Fabrication</strong></td><td>¿Cuándo violar Information Expert?</td><td>Crear una clase de servicio que no existe en el dominio para reducir acoplamiento</td></tr>
+        <tr><td><strong>Indirection</strong></td><td>¿Cómo evitar acoplamiento directo?</td><td>Introducir un mediador o intermediario</td></tr>
+        <tr><td><strong>Protected Variations</strong></td><td>¿Cómo proteger elementos de variaciones en otros?</td><td>Identificar puntos de variación y envolver con interfaces estables</td></tr>
+      </table>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 3. DRY, YAGNI, KISS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="dry-yagni">
+      <h2><span class="section-num">03</span>DRY, YAGNI, KISS</h2>
+      <div class="topic-divider"></div>
+
+      <h3>DRY — Don't Repeat Yourself</h3>
+      <p>Cada pieza de conocimiento debe tener una representación única, sin ambigüedad, y autoritativa en un sistema. La duplicación no es solo código copiado — también incluye lógica de negocio duplicada entre capas, configuraciones repetidas, y documentación que repite lo que ya dice el código.</p>
+      <div class="box box-warn">
+        <div class="box-title">⚠️ DRY mal aplicado: premature abstraction</div>
+        <p style="margin:0">La "regla de tres": espera a ver tres repeticiones antes de abstraer. Dos repeticiones idénticas puede ser coincidencia. Crear una abstracción prematura para código que aún no entiendes completamente produce acoplamiento innecesario y abstracciones que no sirven bien a ninguno de sus usos.</p>
+      </div>
+
+      <h3>YAGNI — You Aren't Gonna Need It</h3>
+      <p>No implementes funcionalidad hasta que sea necesaria. Cada línea de código que escribes tiene un costo: hay que probarlo, mantenerlo, documentarlo, y entenderlo. El código que no existe no tiene bugs. Este principio contrarresta el impulso de "generalizar por adelantado".</p>
+
+      <h3>KISS — Keep It Simple, Stupid</h3>
+      <p>La mayoría de sistemas funcionan mejor cuando son simples. La complejidad es el enemigo de la mantenibilidad. La solución más simple que resuelve el problema actual es, en la mayoría de casos, la correcta. La sobreingeniería es tan dañina como la infraingeniería.</p>
+
+      <div class="box box-note">
+        <div class="box-title">💡 El Equilibrio</div>
+        <p style="margin:0">DRY, YAGNI y KISS a veces están en tensión: DRY puede llevar a abstracciones complejas (viola KISS). La clave es aplicarlos con juicio en el contexto específico. El principio superior: escribe el código más simple posible que resuelve el problema real de hoy, dejando espacio para evolucionar mañana.</p>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 4. PATRONES CREACIONALES -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="creacional">
+      <h2><span class="section-num">04</span>Patrones Creacionales — GoF</h2>
+      <div class="topic-divider"></div>
+
+      <p>Los patrones creacionales abstraen el proceso de instanciación de objetos, haciendo el sistema independiente de cómo sus objetos son creados, compuestos y representados.</p>
+
+      <div class="pattern-grid">
+        <div class="pattern-card">
+          <div class="pattern-type">Creacional</div>
+          <div class="pattern-name">Singleton</div>
+          <div class="pattern-desc">Garantiza una única instancia de una clase y provee un punto de acceso global. Útil para: configuración, loggers, pools de conexión. Problema: dificulta el testing (estado global).</div>
+        </div>
+        <div class="pattern-card">
+          <div class="pattern-type">Creacional</div>
+          <div class="pattern-name">Factory Method</div>
+          <div class="pattern-desc">Define una interfaz para crear un objeto, pero deja que las subclases decidan qué clase instanciar. Desacopla el código que usa objetos del código que los crea.</div>
+        </div>
+        <div class="pattern-card">
+          <div class="pattern-type">Creacional</div>
+          <div class="pattern-name">Abstract Factory</div>
+          <div class="pattern-desc">Provee una interfaz para crear familias de objetos relacionados sin especificar sus clases concretas. Ejemplo: factory para UI que crea botones, menús y checkboxes para Windows o macOS.</div>
+        </div>
+        <div class="pattern-card">
+          <div class="pattern-type">Creacional</div>
+          <div class="pattern-name">Builder</div>
+          <div class="pattern-desc">Separa la construcción de un objeto complejo de su representación, permitiendo diferentes representaciones con el mismo proceso. Ideal para objetos con muchos parámetros opcionales.</div>
+        </div>
+        <div class="pattern-card">
+          <div class="pattern-type">Creacional</div>
+          <div class="pattern-name">Prototype</div>
+          <div class="pattern-desc">Especifica los tipos de objetos a crear usando una instancia prototípica y crea nuevos objetos copiando ese prototipo. Útil cuando crear un objeto es costoso y existen variantes similares.</div>
+        </div>
+      </div>
+
+<pre data-lang="C#"><code><span class="cm">// Builder — Fluent API para construir objetos complejos</span>
+<span class="kw">public class</span> <span class="ty">QueryBuilder</span>
+{
+    <span class="kw">private string</span> _tabla = <span class="st">""</span>;
+    <span class="kw">private readonly</span> <span class="ty">List</span>&lt;<span class="ty">string</span>&gt; _condiciones = <span class="kw">new</span>();
+    <span class="kw">private int</span>? _limite;
+
+    <span class="kw">public</span> <span class="ty">QueryBuilder</span> <span class="fn">Desde</span>(<span class="ty">string</span> tabla)   { _tabla = tabla; <span class="kw">return this</span>; }
+    <span class="kw">public</span> <span class="ty">QueryBuilder</span> <span class="fn">Donde</span>(<span class="ty">string</span> cond)   { _condiciones.<span class="fn">Add</span>(cond); <span class="kw">return this</span>; }
+    <span class="kw">public</span> <span class="ty">QueryBuilder</span> <span class="fn">Limite</span>(<span class="kw">int</span> n)         { _limite = n; <span class="kw">return this</span>; }
+
+    <span class="kw">public string</span> <span class="fn">Build</span>() {
+        <span class="kw">var</span> sql = $<span class="st">"SELECT * FROM {_tabla}"</span>;
+        <span class="kw">if</span> (_condiciones.<span class="fn">Any</span>())
+            sql += <span class="st">" WHERE "</span> + <span class="ty">string</span>.<span class="fn">Join</span>(<span class="st">" AND "</span>, _condiciones);
+        <span class="kw">if</span> (_limite.HasValue)
+            sql += $<span class="st">" LIMIT {_limite}"</span>;
+        <span class="kw">return</span> sql;
+    }
+}
+
+<span class="cm">// Uso: legible y no hay ambigüedad en el orden de parámetros</span>
+<span class="kw">var</span> query = <span class="kw">new</span> <span class="ty">QueryBuilder</span>()
+    .<span class="fn">Desde</span>(<span class="st">"pedidos"</span>)
+    .<span class="fn">Donde</span>(<span class="st">"estado = 'pendiente'"</span>)
+    .<span class="fn">Donde</span>(<span class="st">"total > 100"</span>)
+    .<span class="fn">Limite</span>(<span class="nm">50</span>)
+    .<span class="fn">Build</span>();</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 5. PATRONES ESTRUCTURALES -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="estructural">
+      <h2><span class="section-num">05</span>Patrones Estructurales — GoF</h2>
+      <div class="topic-divider"></div>
+
+      <p>Los patrones estructurales se ocupan de cómo las clases y objetos se componen para formar estructuras más grandes.</p>
+
+      <div class="pattern-grid">
+        <div class="pattern-card">
+          <div class="pattern-type">Estructural</div>
+          <div class="pattern-name">Adapter</div>
+          <div class="pattern-desc">Convierte la interfaz de una clase en la interfaz que el cliente espera. Permite que clases con interfaces incompatibles trabajen juntas. También conocido como Wrapper.</div>
+        </div>
+        <div class="pattern-card">
+          <div class="pattern-type">Estructural</div>
+          <div class="pattern-name">Bridge</div>
+          <div class="pattern-desc">Desacopla una abstracción de su implementación para que ambas puedan variar independientemente. Evita una explosión de subclases cuando tienes múltiples dimensiones de variación.</div>
+        </div>
+        <div class="pattern-card">
+          <div class="pattern-type">Estructural</div>
+          <div class="pattern-name">Composite</div>
+          <div class="pattern-desc">Compone objetos en estructuras de árbol para representar jerarquías parte-todo. Permite tratar objetos individuales y composiciones uniformemente.</div>
+        </div>
+        <div class="pattern-card">
+          <div class="pattern-type">Estructural</div>
+          <div class="pattern-name">Decorator</div>
+          <div class="pattern-desc">Añade responsabilidades a un objeto dinámicamente. Alternativa flexible a la herencia para extender funcionalidad. Ejemplo: .NET Streams, middleware de ASP.NET.</div>
+        </div>
+        <div class="pattern-card">
+          <div class="pattern-type">Estructural</div>
+          <div class="pattern-name">Facade</div>
+          <div class="pattern-desc">Provee una interfaz simplificada a un subsistema complejo. No reemplaza las interfaces detalladas — solo ofrece una vista simplificada para los casos de uso más comunes.</div>
+        </div>
+        <div class="pattern-card">
+          <div class="pattern-type">Estructural</div>
+          <div class="pattern-name">Proxy</div>
+          <div class="pattern-desc">Provee un sustituto o placeholder para otro objeto para controlar el acceso. Variantes: virtual proxy (carga perezosa), remote proxy, protection proxy, logging proxy.</div>
+        </div>
+      </div>
+
+<pre data-lang="C#"><code><span class="cm">// Decorator — añadir comportamiento sin modificar la clase original</span>
+<span class="kw">public interface</span> <span class="ty">ILogger</span> { <span class="kw">void</span> <span class="fn">Log</span>(<span class="ty">string</span> msg); }
+
+<span class="kw">public class</span> <span class="ty">ConsoleLogger</span> : <span class="ty">ILogger</span> {
+    <span class="kw">public void</span> <span class="fn">Log</span>(<span class="ty">string</span> msg) => <span class="ty">Console</span>.<span class="fn">WriteLine</span>(msg);
+}
+
+<span class="cm">// Decorador que añade timestamp SIN modificar ConsoleLogger</span>
+<span class="kw">public class</span> <span class="ty">TimestampLogger</span> : <span class="ty">ILogger</span> {
+    <span class="kw">private readonly</span> <span class="ty">ILogger</span> _inner;
+    <span class="kw">public</span> <span class="fn">TimestampLogger</span>(<span class="ty">ILogger</span> inner) => _inner = inner;
+    <span class="kw">public void</span> <span class="fn">Log</span>(<span class="ty">string</span> msg) => _inner.<span class="fn">Log</span>($<span class="st">"[{DateTime.Now:HH:mm:ss}] {msg}"</span>);
+}
+
+<span class="cm">// Decorador que añade nivel de severidad</span>
+<span class="kw">public class</span> <span class="ty">SeverityLogger</span> : <span class="ty">ILogger</span> {
+    <span class="kw">private readonly</span> <span class="ty">ILogger</span> _inner;
+    <span class="kw">private readonly</span> <span class="ty">string</span> _nivel;
+    <span class="kw">public</span> <span class="fn">SeverityLogger</span>(<span class="ty">ILogger</span> inner, <span class="ty">string</span> nivel) { _inner = inner; _nivel = nivel; }
+    <span class="kw">public void</span> <span class="fn">Log</span>(<span class="ty">string</span> msg) => _inner.<span class="fn">Log</span>($<span class="st">"[{_nivel}] {msg}"</span>);
+}
+
+<span class="cm">// Componer decoradores: timestamp + severidad + console</span>
+<span class="ty">ILogger</span> logger = <span class="kw">new</span> <span class="ty">TimestampLogger</span>(<span class="kw">new</span> <span class="ty">SeverityLogger</span>(<span class="kw">new</span> <span class="ty">ConsoleLogger</span>(), <span class="st">"INFO"</span>));
+logger.<span class="fn">Log</span>(<span class="st">"Sistema iniciado"</span>);
+<span class="cm">// Salida: [14:30:22] [INFO] Sistema iniciado</span></code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 6. PATRONES COMPORTAMIENTO -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="comportamiento">
+      <h2><span class="section-num">06</span>Patrones de Comportamiento — GoF</h2>
+      <div class="topic-divider"></div>
+
+      <div class="pattern-grid">
+        <div class="pattern-card">
+          <div class="pattern-type">Comportamiento</div>
+          <div class="pattern-name">Strategy</div>
+          <div class="pattern-desc">Define una familia de algoritmos, encapsula cada uno, y los hace intercambiables. Permite variar el algoritmo independientemente de los clientes que lo usan.</div>
+        </div>
+        <div class="pattern-card">
+          <div class="pattern-type">Comportamiento</div>
+          <div class="pattern-name">Observer</div>
+          <div class="pattern-desc">Define una dependencia uno-a-muchos entre objetos de forma que cuando uno cambia estado, todos sus dependientes son notificados. Base de los sistemas de eventos.</div>
+        </div>
+        <div class="pattern-card">
+          <div class="pattern-type">Comportamiento</div>
+          <div class="pattern-name">Command</div>
+          <div class="pattern-desc">Encapsula una solicitud como un objeto, permitiendo parametrizar clientes con diferentes solicitudes, hacer queue, log, y soportar operaciones deshechas (undo).</div>
+        </div>
+        <div class="pattern-card">
+          <div class="pattern-type">Comportamiento</div>
+          <div class="pattern-name">Chain of Responsibility</div>
+          <div class="pattern-desc">Pasa solicitudes a través de una cadena de manejadores. Cada manejador decide si procesa la solicitud o la pasa al siguiente. Base del middleware pipeline de ASP.NET.</div>
+        </div>
+        <div class="pattern-card">
+          <div class="pattern-type">Comportamiento</div>
+          <div class="pattern-name">Mediator</div>
+          <div class="pattern-desc">Define un objeto que encapsula cómo un conjunto de objetos interactúa. Reduce el acoplamiento evitando que los objetos se refieran unos a otros explícitamente. MediatR es su implementación .NET.</div>
+        </div>
+        <div class="pattern-card">
+          <div class="pattern-type">Comportamiento</div>
+          <div class="pattern-name">State</div>
+          <div class="pattern-desc">Permite que un objeto altere su comportamiento cuando su estado interno cambia. El objeto parecerá cambiar de clase. Alternativa elegante a máquinas de estado con switch/if.</div>
+        </div>
+        <div class="pattern-card">
+          <div class="pattern-type">Comportamiento</div>
+          <div class="pattern-name">Template Method</div>
+          <div class="pattern-desc">Define el esqueleto de un algoritmo en una clase base, dejando algunos pasos para las subclases. Permite redefinir ciertos pasos sin cambiar la estructura del algoritmo.</div>
+        </div>
+        <div class="pattern-card">
+          <div class="pattern-type">Comportamiento</div>
+          <div class="pattern-name">Iterator</div>
+          <div class="pattern-desc">Provee una forma de acceder secuencialmente a los elementos de un agregado sin exponer su representación interna. IEnumerable/yield en C# es su implementación nativa.</div>
+        </div>
+      </div>
+
+<pre data-lang="C#"><code><span class="cm">// Strategy — elegir algoritmo de ordenamiento en runtime</span>
+<span class="kw">public interface</span> <span class="ty">IEstrategiaEnvio</span> {
+    <span class="kw">decimal</span> <span class="fn">CalcularCosto</span>(<span class="ty">Pedido</span> pedido);
+    <span class="ty">string</span> <span class="fn">ObtenerTiempoEntrega</span>();
+}
+
+<span class="kw">public class</span> <span class="ty">EnvioExpress</span>   : <span class="ty">IEstrategiaEnvio</span> {
+    <span class="kw">public decimal</span> <span class="fn">CalcularCosto</span>(<span class="ty">Pedido</span> p) => p.Peso * <span class="nm">5.0m</span> + <span class="nm">15m</span>;
+    <span class="kw">public string</span>  <span class="fn">ObtenerTiempoEntrega</span>() => <span class="st">"1-2 días"</span>;
+}
+<span class="kw">public class</span> <span class="ty">EnvioEstandar</span> : <span class="ty">IEstrategiaEnvio</span> {
+    <span class="kw">public decimal</span> <span class="fn">CalcularCosto</span>(<span class="ty">Pedido</span> p) => p.Peso * <span class="nm">2.0m</span> + <span class="nm">5m</span>;
+    <span class="kw">public string</span>  <span class="fn">ObtenerTiempoEntrega</span>() => <span class="st">"5-7 días"</span>;
+}
+
+<span class="kw">public class</span> <span class="ty">CalculadorEnvio</span> {
+    <span class="kw">private</span> <span class="ty">IEstrategiaEnvio</span> _estrategia;
+    <span class="kw">public void</span> <span class="fn">SetEstrategia</span>(<span class="ty">IEstrategiaEnvio</span> e) => _estrategia = e;
+    <span class="kw">public decimal</span> <span class="fn">Calcular</span>(<span class="ty">Pedido</span> p) => _estrategia.<span class="fn">CalcularCosto</span>(p);
+}
+
+<span class="cm">// Observer con eventos C#</span>
+<span class="kw">public class</span> <span class="ty">StockService</span> {
+    <span class="kw">public event</span> <span class="ty">EventHandler</span>&lt;<span class="ty">StockBajoEventArgs</span>&gt; StockBajo;
+
+    <span class="kw">public void</span> <span class="fn">ActualizarStock</span>(<span class="kw">int</span> productoId, <span class="kw">int</span> cantidad) {
+        <span class="cm">/* ... actualizar BD ... */</span>
+        <span class="kw">if</span> (cantidad &lt; <span class="nm">10</span>)
+            StockBajo?.Invoke(<span class="kw">this</span>, <span class="kw">new</span> <span class="ty">StockBajoEventArgs</span>(productoId, cantidad));
+    }
+}
+<span class="cm">// Suscriptores: EmailNotificador, ReposicionAutomatica, Dashboard</span></code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 7. DDD TÁCTICO -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="ddd">
+      <h2><span class="section-num">07</span>DDD — Conceptos Tácticos</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>Domain-Driven Design</strong> (Eric Evans, 2003) propone construir software centrado en el modelo del dominio de negocio, usando un lenguaje ubicuo compartido entre desarrolladores y expertos del dominio. Los patrones tácticos definen los <em>bloques de construcción</em> del modelo.</p>
+
+<pre data-lang="C#"><code><span class="cm">// Entity: tiene identidad única que persiste en el tiempo</span>
+<span class="kw">public class</span> <span class="ty">Pedido</span> : <span class="ty">Entity</span>&lt;<span class="ty">PedidoId</span>&gt;
+{
+    <span class="kw">public</span> <span class="ty">ClienteId</span> ClienteId { <span class="kw">get; private set;</span> }
+    <span class="kw">public</span> <span class="ty">EstadoPedido</span> Estado { <span class="kw">get; private set;</span> }
+    <span class="kw">private readonly</span> <span class="ty">List</span>&lt;<span class="ty">LineaPedido</span>&gt; _lineas = <span class="kw">new</span>();
+
+    <span class="cm">// Comportamiento con invariantes de negocio</span>
+    <span class="kw">public</span> <span class="ty">Result</span> <span class="fn">Confirmar</span>() {
+        <span class="kw">if</span> (Estado != <span class="ty">EstadoPedido</span>.Pendiente)
+            <span class="kw">return</span> <span class="ty">Result</span>.<span class="fn">Failure</span>(<span class="st">"Solo se pueden confirmar pedidos pendientes"</span>);
+        <span class="kw">if</span> (!_lineas.<span class="fn">Any</span>())
+            <span class="kw">return</span> <span class="ty">Result</span>.<span class="fn">Failure</span>(<span class="st">"El pedido debe tener líneas"</span>);
+        Estado = <span class="ty">EstadoPedido</span>.Confirmado;
+        <span class="fn">AddDomainEvent</span>(<span class="kw">new</span> <span class="ty">PedidoConfirmadoEvent</span>(Id, ClienteId));
+        <span class="kw">return</span> <span class="ty">Result</span>.<span class="fn">Success</span>();
+    }
+}
+
+<span class="cm">// Value Object: definido por su valor, sin identidad propia</span>
+<span class="kw">public record</span> <span class="ty">Dinero</span>(<span class="kw">decimal</span> Cantidad, <span class="ty">Moneda</span> Moneda) {
+    <span class="kw">public</span> <span class="ty">Dinero</span> <span class="fn">Sumar</span>(<span class="ty">Dinero</span> otro) {
+        <span class="kw">if</span> (Moneda != otro.Moneda) <span class="kw">throw new</span> <span class="ty">InvalidOperationException</span>();
+        <span class="kw">return this with</span> { Cantidad = Cantidad + otro.Cantidad };
+    }
+    <span class="kw">public</span> <span class="ty">Dinero</span> <span class="fn">Aplicar</span>(<span class="kw">decimal</span> porcentaje) =>
+        <span class="kw">this with</span> { Cantidad = Cantidad * (<span class="nm">1</span> - porcentaje) };
+}
+
+<span class="kw">public record</span> <span class="ty">Email</span>(<span class="ty">string</span> Valor) {
+    <span class="cm">// Se valida en el constructor — si se construye, es válido</span>
+    <span class="kw">public</span> <span class="fn">Email</span> : <span class="kw">this</span>(Valor) {
+        <span class="kw">if</span> (!Valor.<span class="fn">Contains</span>(<span class="st">'@'</span>))
+            <span class="kw">throw new</span> <span class="ty">ArgumentException</span>(<span class="st">"Email inválido"</span>);
+    }
+}
+
+<span class="cm">// Aggregate Root: la única puerta de entrada al agregado</span>
+<span class="kw">public class</span> <span class="ty">Carrito</span> : <span class="ty">AggregateRoot</span>&lt;<span class="ty">CarritoId</span>&gt;
+{
+    <span class="kw">private readonly</span> <span class="ty">List</span>&lt;<span class="ty">ItemCarrito</span>&gt; _items = <span class="kw">new</span>();
+    <span class="kw">private const int</span> MAX_ITEMS = <span class="nm">50</span>;
+
+    <span class="cm">// Toda modificación pasa por métodos del aggregate root</span>
+    <span class="kw">public</span> <span class="ty">Result</span> <span class="fn">AgregarItem</span>(<span class="ty">ProductoId</span> id, <span class="ty">Dinero</span> precio, <span class="kw">int</span> cantidad) {
+        <span class="kw">if</span> (_items.<span class="fn">Count</span> >= MAX_ITEMS)
+            <span class="kw">return</span> <span class="ty">Result</span>.<span class="fn">Failure</span>(<span class="st">"Máximo de ítems alcanzado"</span>);
+
+        <span class="kw">var</span> existente = _items.<span class="fn">FirstOrDefault</span>(i => i.ProductoId == id);
+        <span class="kw">if</span> (existente != <span class="kw">null</span>)
+            existente.<span class="fn">IncrementarCantidad</span>(cantidad);
+        <span class="kw">else</span>
+            _items.<span class="fn">Add</span>(<span class="kw">new</span> <span class="ty">ItemCarrito</span>(id, precio, cantidad));
+
+        <span class="kw">return</span> <span class="ty">Result</span>.<span class="fn">Success</span>();
+    }
+}
+
+<span class="cm">// Domain Service: lógica de dominio que no pertenece a ninguna entidad</span>
+<span class="kw">public class</span> <span class="ty">TransferenciaService</span> {
+    <span class="kw">public</span> <span class="ty">Result</span> <span class="fn">Transferir</span>(<span class="ty">Cuenta</span> origen, <span class="ty">Cuenta</span> destino, <span class="ty">Dinero</span> monto) {
+        <span class="kw">if</span> (!origen.<span class="fn">TieneSaldo</span>(monto)) <span class="kw">return</span> <span class="ty">Result</span>.<span class="fn">Failure</span>(<span class="st">"Saldo insuficiente"</span>);
+        origen.<span class="fn">Debitar</span>(monto);
+        destino.<span class="fn">Acreditar</span>(monto);
+        <span class="kw">return</span> <span class="ty">Result</span>.<span class="fn">Success</span>();
+    }
+}
+
+<span class="cm">// Repository: abstracción sobre la persistencia</span>
+<span class="kw">public interface</span> <span class="ty">IPedidoRepository</span> {
+    <span class="ty">Task</span>&lt;<span class="ty">Pedido</span>?&gt; <span class="fn">ObtenerPorIdAsync</span>(<span class="ty">PedidoId</span> id, <span class="ty">CancellationToken</span> ct = <span class="kw">default</span>);
+    <span class="ty">Task</span> <span class="fn">GuardarAsync</span>(<span class="ty">Pedido</span> pedido, <span class="ty">CancellationToken</span> ct = <span class="kw">default</span>);
+}
+<span class="cm">// El dominio no sabe si se guarda en SQL, MongoDB, o en memoria</span></code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 8. DDD ESTRATÉGICO -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="ddd-estrategico">
+      <h2><span class="section-num">08</span>DDD — Estratégico</h2>
+      <div class="topic-divider"></div>
+
+      <p>El DDD estratégico aborda cómo organizar el sistema a gran escala. Mientras el DDD táctico se ocupa de cómo modelar, el estratégico se ocupa de cómo estructurar y relacionar los diferentes subsistemas.</p>
+
+      <h3>Ubiquitous Language</h3>
+      <p>El lenguaje ubicuo es el vocabulario común entre desarrolladores y expertos del dominio. El código debe hablar el lenguaje del negocio — los mismos términos, las mismas reglas. Cuando el código y las conversaciones usan términos diferentes, hay un "translation layer" invisible que introduce bugs y malentendidos.</p>
+
+      <h3>Context Map — Relaciones entre Bounded Contexts</h3>
+      <table>
+        <tr><th>Relación</th><th>Descripción</th></tr>
+        <tr><td>Partnership</td><td>Dos equipos coordinan fuertemente; cambios deben coordinarse mutuamente</td></tr>
+        <tr><td>Shared Kernel</td><td>Código compartido entre dos contextos; requiere coordinación constante</td></tr>
+        <tr><td>Customer-Supplier</td><td>El downstream define requisitos; el upstream los satisface</td></tr>
+        <tr><td>Conformist</td><td>El downstream sigue el modelo del upstream sin negociación</td></tr>
+        <tr><td>Anti-Corruption Layer (ACL)</td><td>El downstream traduce el modelo del upstream a su propio modelo</td></tr>
+        <tr><td>Open Host Service</td><td>El upstream define un protocolo público bien documentado</td></tr>
+        <tr><td>Published Language</td><td>Lenguaje compartido y documentado (OpenAPI, Protobuf, JSON Schema)</td></tr>
+        <tr><td>Separate Ways</td><td>No hay integración; cada contexto resuelve el problema por sí solo</td></tr>
+      </table>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 9. BOUNDED CONTEXT -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="bounded-context">
+      <h2><span class="section-num">09</span>Bounded Context</h2>
+      <div class="topic-divider"></div>
+
+      <p>Un <strong>Bounded Context</strong> es una frontera explícita dentro de la cual un modelo de dominio es consistente y tiene un significado específico. Más allá de esa frontera, el mismo término puede significar algo diferente.</p>
+
+      <div class="diagram">
+        <div class="diagram-title">Ejemplo: "Producto" en distintos Bounded Contexts</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <div style="flex:1;min-width:160px;background:rgba(0,230,118,.07);border:1px solid rgba(0,230,118,.3);border-radius:8px;padding:14px">
+            <div style="color:var(--green);font-weight:700;font-family:'Syne',sans-serif;margin-bottom:6px">Catálogo</div>
+            <div style="font-size:12px;color:var(--t2)">
+              Producto = {nombre, descripción, imágenes, categoría, SEO, atributos}
+            </div>
+          </div>
+          <div style="flex:1;min-width:160px;background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.3);border-radius:8px;padding:14px">
+            <div style="color:var(--blue);font-weight:700;font-family:'Syne',sans-serif;margin-bottom:6px">Inventario</div>
+            <div style="font-size:12px;color:var(--t2)">
+              Producto = {SKU, stock, ubicación en almacén, unidad de medida}
+            </div>
+          </div>
+          <div style="flex:1;min-width:160px;background:rgba(255,107,53,.07);border:1px solid rgba(255,107,53,.3);border-radius:8px;padding:14px">
+            <div style="color:var(--orange);font-weight:700;font-family:'Syne',sans-serif;margin-bottom:6px">Facturación</div>
+            <div style="font-size:12px;color:var(--t2)">
+              Producto = {código fiscal, precio, IVA, descripción legal corta}
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:12px;font-size:12px;color:var(--t3)">
+          El mismo concepto del mundo real ("Producto") tiene modelos diferentes y válidos en cada contexto. Intentar tener un único modelo "Producto" que sirva a todos es la trampa del Big Ball of Mud.
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 10. CLEAN ARCHITECTURE -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="clean">
+      <h2><span class="section-num">10</span>Clean Architecture</h2>
+      <div class="topic-divider"></div>
+
+      <p>Propuesta por Robert C. Martin, la <strong>Clean Architecture</strong> organiza el sistema en capas concéntricas con una regla única: <em>las dependencias de código solo apuntan hacia adentro</em>. El dominio en el centro no sabe que existe una base de datos, un framework web, o cualquier herramienta externa.</p>
+
+      <div class="diagram">
+        <div class="diagram-title">Capas de Clean Architecture</div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <div style="background:rgba(255,71,87,.06);border:1px solid rgba(255,71,87,.25);border-radius:8px;padding:12px 18px;">
+            <strong style="color:var(--red)">Infrastructure / Frameworks & Drivers</strong>
+            <div style="font-size:12px;color:var(--t2);margin-top:4px">Bases de datos, servidores web, UI, frameworks, dispositivos externos. Detalles más volátiles.</div>
+          </div>
+          <div style="text-align:center;color:var(--t3);font-size:12px">↓ depende de ↓ (solo hacia adentro)</div>
+          <div style="background:rgba(255,107,53,.06);border:1px solid rgba(255,107,53,.25);border-radius:8px;padding:12px 18px;">
+            <strong style="color:var(--orange)">Interface Adapters</strong>
+            <div style="font-size:12px;color:var(--t2);margin-top:4px">Controllers, Presenters, Gateways. Convierten datos entre formatos convenientes para los casos de uso y el mundo externo.</div>
+          </div>
+          <div style="text-align:center;color:var(--t3);font-size:12px">↓</div>
+          <div style="background:rgba(255,214,10,.06);border:1px solid rgba(255,214,10,.25);border-radius:8px;padding:12px 18px;">
+            <strong style="color:var(--yellow)">Application Business Rules (Use Cases)</strong>
+            <div style="font-size:12px;color:var(--t2);margin-top:4px">Casos de uso, orchestración. Sabe qué hacer pero no cómo hacerlo (no conoce SQL, HTTP, etc.).</div>
+          </div>
+          <div style="text-align:center;color:var(--t3);font-size:12px">↓</div>
+          <div style="background:rgba(0,230,118,.06);border:1px solid rgba(0,230,118,.25);border-radius:8px;padding:12px 18px;">
+            <strong style="color:var(--green)">Enterprise Business Rules (Entities / Domain)</strong>
+            <div style="font-size:12px;color:var(--t2);margin-top:4px">Entidades, value objects, reglas de negocio. SIN dependencias externas — puede existir en cualquier contexto tecnológico.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box box-success">
+        <div class="box-title">✅ La Prueba del Dominio Puro</div>
+        <p style="margin:0">Si puedes ejecutar tests unitarios de tu dominio en milisegundos, sin base de datos, sin HTTP, sin configuración de DI — tu arquitectura está bien. El dominio puede testarse como matemáticas puras: entrada, lógica, salida.</p>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 11. HEXAGONAL -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="hexagonal">
+      <h2><span class="section-num">11</span>Arquitectura Hexagonal (Ports & Adapters)</h2>
+      <div class="topic-divider"></div>
+
+      <p>Propuesta por Alistair Cockburn, la <strong>arquitectura hexagonal</strong> (también llamada Ports and Adapters) divide el sistema en dos partes: la aplicación en el centro, y los adaptadores externos en la periferia. La metáfora del hexágono enfatiza que hay múltiples formas de interactuar con la aplicación, todas equivalentes.</p>
+
+      <div class="diagram">
+        <div class="diagram-title">Ports & Adapters</div>
+        <div style="display:flex;justify-content:center;align-items:center;gap:20px;flex-wrap:wrap">
+          <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+            <div style="background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.3);border-radius:6px;padding:7px 14px;font-size:12px;color:var(--cyan)">REST API Adapter</div>
+            <div style="background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.3);border-radius:6px;padding:7px 14px;font-size:12px;color:var(--cyan)">CLI Adapter</div>
+            <div style="background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.3);border-radius:6px;padding:7px 14px;font-size:12px;color:var(--cyan)">Test Adapter</div>
+          </div>
+          <div style="color:var(--t3)">→ Primary Ports →</div>
+          <div style="background:rgba(255,214,10,.08);border:2px solid rgba(255,214,10,.4);border-radius:10px;padding:20px 24px;text-align:center">
+            <div style="color:var(--yellow);font-weight:700;font-family:'Syne',sans-serif">APLICACIÓN</div>
+            <div style="font-size:11px;color:var(--t2);margin-top:4px">Lógica de negocio<br>Use Cases</div>
+          </div>
+          <div style="color:var(--t3)">→ Secondary Ports →</div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.3);border-radius:6px;padding:7px 14px;font-size:12px;color:var(--green)">DB Adapter (EF Core)</div>
+            <div style="background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.3);border-radius:6px;padding:7px 14px;font-size:12px;color:var(--green)">Email Adapter (SMTP)</div>
+            <div style="background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.3);border-radius:6px;padding:7px 14px;font-size:12px;color:var(--green)">Mock Adapter (Tests)</div>
+          </div>
+        </div>
+        <div style="margin-top:14px;font-size:12px;color:var(--t3)">
+          <strong style="color:var(--t2)">Primary (Driving)</strong>: los que inician interacciones (HTTP, CLI, tests). 
+          <strong style="color:var(--t2)">Secondary (Driven)</strong>: los que la aplicación llama (BD, email, mensajería).
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 12. ONION -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="onion">
+      <h2><span class="section-num">12</span>Onion Architecture</h2>
+      <div class="topic-divider"></div>
+
+      <p>La <strong>Onion Architecture</strong> de Jeffrey Palermo es conceptualmente similar a Clean Architecture y Hexagonal, pero con énfasis explícito en que el dominio y los servicios de dominio son el centro, y las capas externas no pueden penetrar hacia el interior.</p>
+
+      <p>Sus capas (de interior a exterior): <strong>Domain Model</strong> → <strong>Domain Services</strong> → <strong>Application Services</strong> → <strong>Infrastructure / UI</strong>. La clave: los tests de los servicios de dominio no requieren ninguna capa exterior.</p>
+
+      <div class="box box-note">
+        <div class="box-title">💡 Clean vs Hexagonal vs Onion</div>
+        <p style="margin:0">Los tres son esencialmente la misma idea: aislar el dominio de los detalles técnicos con una regla de dependencias hacia adentro. Las diferencias son de nomenclatura y énfasis, no de principio. En la práctica, la mayoría de equipos mezclan terminología de las tres. Lo importante es el principio, no la nomenclatura exacta.</p>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 13. VERTICAL SLICE -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="vertical-slice">
+      <h2><span class="section-num">13</span>Vertical Slice Architecture</h2>
+      <div class="topic-divider"></div>
+
+      <p>La <strong>Vertical Slice Architecture</strong> (Jimmy Bogard) organiza el código por <em>feature</em> (caso de uso) en lugar de por capa técnica. Cada feature es una "rebanada vertical" que atraviesa todas las capas necesarias.</p>
+
+      <div class="diagram">
+        <div class="diagram-title">Layers vs Vertical Slices</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex-wrap:wrap">
+          <div>
+            <div style="font-size:11px;color:var(--red);margin-bottom:6px;font-family:'JetBrains Mono',monospace">❌ Organización por capas</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--t2);background:var(--bg4);padding:10px;border-radius:6px;border:1px solid var(--border)">
+              Controllers/<br>
+              &nbsp;&nbsp;PedidoController.cs<br>
+              &nbsp;&nbsp;ProductoController.cs<br>
+              Services/<br>
+              &nbsp;&nbsp;PedidoService.cs<br>
+              &nbsp;&nbsp;ProductoService.cs<br>
+              Repositories/<br>
+              &nbsp;&nbsp;PedidoRepo.cs<br>
+              &nbsp;&nbsp;ProductoRepo.cs
+            </div>
+          </div>
+          <div>
+            <div style="font-size:11px;color:var(--green);margin-bottom:6px;font-family:'JetBrains Mono',monospace">✅ Vertical Slices</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--t2);background:var(--bg4);padding:10px;border-radius:6px;border:1px solid var(--border)">
+              Features/<br>
+              &nbsp;&nbsp;CrearPedido/<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;Command.cs<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;Handler.cs<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;Validator.cs<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;Endpoint.cs<br>
+              &nbsp;&nbsp;ListarProductos/<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;Query.cs<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;Handler.cs
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p>Con Vertical Slices, cada feature es cohesiva y autocontenida. Añadir una nueva feature no requiere tocar código existente. Las features pueden optimizarse individualmente (una puede usar EF Core, otra Dapper, otra llamar a una API externa) sin restricciones de la capa que "les corresponde".</p>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 14. CQRS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="cqrs">
+      <h2><span class="section-num">14</span>CQRS</h2>
+      <div class="topic-divider"></div>
+
+      <p><strong>Command Query Responsibility Segregation</strong> (Greg Young) separa el modelo de escritura (Commands) del modelo de lectura (Queries). No son necesariamente bases de datos separadas — puede ser simplemente que los handlers de lectura usan proyecciones optimizadas (DTOs, Dapper) mientras los de escritura usan el dominio completo (EF Core + entidades ricas).</p>
+
+<pre data-lang="C#"><code><span class="cm">// Command: intención de cambiar estado (no retorna datos de dominio)</span>
+<span class="kw">public record</span> <span class="ty">ConfirmarPedidoCommand</span>(<span class="ty">Guid</span> PedidoId) : <span class="ty">ICommand</span>&lt;<span class="ty">Result</span>&gt;;
+
+<span class="kw">public class</span> <span class="ty">ConfirmarPedidoHandler</span>(<span class="ty">IPedidoRepository</span> repo, <span class="ty">IUnitOfWork</span> uow)
+    : <span class="ty">ICommandHandler</span>&lt;<span class="ty">ConfirmarPedidoCommand</span>, <span class="ty">Result</span>&gt;
+{
+    <span class="kw">public async</span> <span class="ty">Task</span>&lt;<span class="ty">Result</span>&gt; <span class="fn">Handle</span>(<span class="ty">ConfirmarPedidoCommand</span> cmd, <span class="ty">CancellationToken</span> ct)
+    {
+        <span class="kw">var</span> pedido = <span class="kw">await</span> repo.<span class="fn">ObtenerPorIdAsync</span>(<span class="kw">new</span> <span class="ty">PedidoId</span>(cmd.PedidoId));
+        <span class="kw">if</span> (pedido <span class="kw">is null</span>) <span class="kw">return</span> <span class="ty">Result</span>.<span class="fn">NotFound</span>();
+
+        <span class="kw">var</span> resultado = pedido.<span class="fn">Confirmar</span>();  <span class="cm">// lógica de dominio</span>
+        <span class="kw">if</span> (resultado.IsFailure) <span class="kw">return</span> resultado;
+
+        <span class="kw">await</span> uow.<span class="fn">SaveChangesAsync</span>(ct);
+        <span class="kw">return</span> <span class="ty">Result</span>.<span class="fn">Success</span>();
+    }
+}
+
+<span class="cm">// Query: solo lectura, sin efectos secundarios, puede devolver DTOs</span>
+<span class="kw">public record</span> <span class="ty">ObtenerResumenPedidosQuery</span>(<span class="ty">string</span> ClienteId, <span class="kw">int</span> Pagina)
+    : <span class="ty">IQuery</span>&lt;<span class="ty">PagedResult</span>&lt;<span class="ty">ResumenPedidoDto</span>&gt;&gt;;
+
+<span class="kw">public class</span> <span class="ty">ObtenerResumenPedidosHandler</span>(<span class="ty">IDbConnection</span> db)
+    : <span class="ty">IQueryHandler</span>&lt;<span class="ty">ObtenerResumenPedidosQuery</span>, <span class="ty">PagedResult</span>&lt;<span class="ty">ResumenPedidoDto</span>&gt;&gt;
+{
+    <span class="kw">public async</span> <span class="ty">Task</span>&lt;<span class="ty">PagedResult</span>&lt;<span class="ty">ResumenPedidoDto</span>&gt;&gt; <span class="fn">Handle</span>(
+        <span class="ty">ObtenerResumenPedidosQuery</span> q, <span class="ty">CancellationToken</span> ct)
+    {
+        <span class="cm">// Dapper: SQL optimizado para la lectura exacta que necesitamos</span>
+        <span class="kw">var</span> sql = <span class="st">@"SELECT id, estado, total FROM pedidos
+                     WHERE cliente_id = @ClienteId
+                     ORDER BY fecha DESC LIMIT 20 OFFSET @Offset"</span>;
+
+        <span class="kw">var</span> datos = <span class="kw">await</span> db.<span class="fn">QueryAsync</span>&lt;<span class="ty">ResumenPedidoDto</span>&gt;(sql,
+            <span class="kw">new</span> { q.ClienteId, Offset = (q.Pagina - <span class="nm">1</span>) * <span class="nm">20</span> });
+
+        <span class="kw">return new</span> <span class="ty">PagedResult</span>&lt;<span class="ty">ResumenPedidoDto</span>&gt;(datos, q.Pagina, <span class="nm">20</span>);
+    }
+}</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 15. EVENT SOURCING -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="event-sourcing">
+      <h2><span class="section-num">15</span>Event Sourcing</h2>
+      <div class="topic-divider"></div>
+
+      <p>En lugar de almacenar el <strong>estado actual</strong> de una entidad, <strong>Event Sourcing</strong> almacena la <em>secuencia de eventos</em> que llevaron a ese estado. El estado actual se deriva reproduciendo todos los eventos desde el inicio (o desde un snapshot).</p>
+
+      <div class="diagram">
+        <div class="diagram-title">Estado actual vs Event Sourcing</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div>
+            <div style="font-size:11px;color:var(--t3);margin-bottom:6px;font-family:'JetBrains Mono',monospace">Modelo tradicional</div>
+            <div style="background:var(--bg4);border:1px solid var(--border);border-radius:6px;padding:10px;font-size:12px;font-family:'JetBrains Mono',monospace;color:var(--t2)">
+              pedidos:<br>
+              id=1, estado=Enviado,<br>
+              total=150.00
+            </div>
+          </div>
+          <div>
+            <div style="font-size:11px;color:var(--t3);margin-bottom:6px;font-family:'JetBrains Mono',monospace">Event Sourcing</div>
+            <div style="background:var(--bg4);border:1px solid var(--border);border-radius:6px;padding:10px;font-size:12px;font-family:'JetBrains Mono',monospace;color:var(--t2)">
+              PedidoCreadoEvent {ts:1}<br>
+              LineaAgregadaEvent {ts:2}<br>
+              PedidoConfirmadoEvent {ts:3}<br>
+              PedidoEnviadoEvent {ts:4}<br>
+              <span style="color:var(--acc)">→ reproducir = estado actual</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+<pre data-lang="C#"><code><span class="cm">// Aggregate con Event Sourcing</span>
+<span class="kw">public class</span> <span class="ty">CuentaBancaria</span>
+{
+    <span class="kw">public</span> <span class="ty">CuentaId</span> Id { <span class="kw">get; private set;</span> }
+    <span class="kw">public decimal</span> Saldo { <span class="kw">get; private set;</span> }
+    <span class="kw">private readonly</span> <span class="ty">List</span>&lt;<span class="ty">DomainEvent</span>&gt; _eventos = <span class="kw">new</span>();
+
+    <span class="cm">// Reconstruir estado desde eventos</span>
+    <span class="kw">public static</span> <span class="ty">CuentaBancaria</span> <span class="fn">Reconstituir</span>(<span class="ty">IEnumerable</span>&lt;<span class="ty">DomainEvent</span>&gt; eventos) {
+        <span class="kw">var</span> cuenta = <span class="kw">new</span> <span class="ty">CuentaBancaria</span>();
+        <span class="kw">foreach</span> (<span class="kw">var</span> e <span class="kw">in</span> eventos) cuenta.<span class="fn">Aplicar</span>(e);
+        <span class="kw">return</span> cuenta;
+    }
+
+    <span class="kw">public void</span> <span class="fn">Depositar</span>(<span class="ty">Dinero</span> monto) {
+        <span class="kw">if</span> (monto.Cantidad &lt;= <span class="nm">0</span>) <span class="kw">throw new</span> <span class="ty">ArgumentException</span>(<span class="st">"Monto inválido"</span>);
+        <span class="fn">RegistrarEvento</span>(<span class="kw">new</span> <span class="ty">DepositoRealizadoEvent</span>(Id, monto, <span class="ty">DateTime</span>.UtcNow));
+    }
+
+    <span class="kw">private void</span> <span class="fn">RegistrarEvento</span>(<span class="ty">DomainEvent</span> e) {
+        _eventos.<span class="fn">Add</span>(e);
+        <span class="fn">Aplicar</span>(e);  <span class="cm">// aplicar al estado inmediatamente</span>
+    }
+
+    <span class="kw">private void</span> <span class="fn">Aplicar</span>(<span class="ty">DomainEvent</span> e) {
+        <span class="kw">switch</span> (e) {
+            <span class="kw">case</span> <span class="ty">CuentaCreadaEvent</span> ev:
+                Id = ev.CuentaId;
+                Saldo = <span class="nm">0</span>;
+                <span class="kw">break</span>;
+            <span class="kw">case</span> <span class="ty">DepositoRealizadoEvent</span> ev:
+                Saldo += ev.Monto.Cantidad;
+                <span class="kw">break</span>;
+            <span class="kw">case</span> <span class="ty">RetiroRealizadoEvent</span> ev:
+                Saldo -= ev.Monto.Cantidad;
+                <span class="kw">break</span>;
+        }
+    }
+}
+<span class="cm">// Los eventos se persisten en un Event Store (EventStoreDB, PostgreSQL, etc.)</span></code></pre>
+
+      <h3>Ventajas y Desventajas</h3>
+      <table>
+        <tr><th>Ventaja</th><th>Desventaja</th></tr>
+        <tr><td>Historial completo de cambios (auditoría perfecta)</td><td>Complejidad adicional</td></tr>
+        <tr><td>Time travel: reconstruir estado en cualquier punto del tiempo</td><td>Rendimiento de lectura (snapshot necesario para historiales largos)</td></tr>
+        <tr><td>Fácil publicación de eventos para otros sistemas</td><td>Evolución del esquema de eventos es compleja</td></tr>
+        <tr><td>Depuración y análisis facilitados</td><td>Consistencia eventual entre write y read models</td></tr>
+      </table>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 16. SAGA -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="saga">
+      <h2><span class="section-num">16</span>Saga Pattern</h2>
+      <div class="topic-divider"></div>
+
+      <p>El <strong>patrón Saga</strong> gestiona transacciones de larga duración que abarcan múltiples servicios o Bounded Contexts, donde no hay una transacción ACID distribuida disponible. Cada paso emite un evento; si un paso falla, se ejecutan <em>transacciones compensatorias</em>.</p>
+
+<pre data-lang="text"><code>Ejemplo: Proceso de Compra (Saga de Coreografía)
+
+1. PedidoService     → PedidoCreadoEvent
+2. InventarioService ← PedidoCreadoEvent
+   InventarioService → StockReservadoEvent (o StockInsuficienteEvent)
+3. PagoService       ← StockReservadoEvent
+   PagoService       → PagoCompletadoEvent (o PagoFallidoEvent)
+4. EnvioService      ← PagoCompletadoEvent
+   EnvioService      → EnvioIniciadoEvent
+
+Si PagoService falla:
+   PagoService → PagoFallidoEvent
+   InventarioService ← PagoFallidoEvent → liberar stock (compensación)
+   PedidoService     ← PagoFallidoEvent → cancelar pedido (compensación)</code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 17. OUTBOX PATTERN -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="outbox">
+      <h2><span class="section-num">17</span>Outbox Pattern</h2>
+      <div class="topic-divider"></div>
+
+      <p>El <strong>Outbox Pattern</strong> resuelve el problema de la publicación confiable de eventos: ¿cómo garantizar que un evento se publica si el sistema falla entre el commit de la BD y la publicación al message broker?</p>
+
+      <div class="diagram">
+        <div class="diagram-title">Problema: Dos writes independientes = posible inconsistencia</div>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--t2)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="color:var(--green)">✅</span>
+            <span>1. Transacción BD commit: Pedido confirmado = true</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="color:var(--red)">💥</span>
+            <span>SISTEMA FALLA AQUÍ</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="color:var(--red)">❌</span>
+            <span>2. Publicar a RabbitMQ: nunca ocurre → otros servicios no se enteran</span>
+          </div>
+        </div>
+      </div>
+
+<pre data-lang="C#"><code><span class="cm">// Solución Outbox: guardar el evento EN LA MISMA TRANSACCIÓN BD</span>
+<span class="kw">public class</span> <span class="ty">ConfirmarPedidoHandler</span>(<span class="ty">AppDbContext</span> ctx)
+{
+    <span class="kw">public async</span> <span class="ty">Task</span> <span class="fn">Handle</span>(<span class="ty">ConfirmarPedidoCommand</span> cmd, <span class="ty">CancellationToken</span> ct)
+    {
+        <span class="kw">var</span> pedido = <span class="kw">await</span> ctx.Pedidos.<span class="fn">FindAsync</span>(cmd.PedidoId, ct);
+        pedido.<span class="fn">Confirmar</span>();
+
+        <span class="cm">// Guardar el mensaje en la tabla Outbox DENTRO de la misma transacción</span>
+        ctx.OutboxMessages.<span class="fn">Add</span>(<span class="kw">new</span> <span class="ty">OutboxMessage</span> {
+            Id = <span class="ty">Guid</span>.<span class="fn">NewGuid</span>(),
+            Type = <span class="kw">nameof</span>(<span class="ty">PedidoConfirmadoEvent</span>),
+            Payload = <span class="ty">JsonSerializer</span>.<span class="fn">Serialize</span>(<span class="kw">new</span> <span class="ty">PedidoConfirmadoEvent</span>(pedido.Id)),
+            CreatedAt = <span class="ty">DateTime</span>.UtcNow,
+            ProcessedAt = <span class="kw">null</span>
+        });
+
+        <span class="kw">await</span> ctx.<span class="fn">SaveChangesAsync</span>(ct);
+        <span class="cm">// Si esto hace commit: AMBOS cambiaron (pedido confirmado + mensaje outbox)</span>
+        <span class="cm">// Si falla: ninguno cambió. Consistente por definición.</span>
+    }
+}
+
+<span class="cm">// Proceso en background (Outbox Processor)</span>
+<span class="cm">// Lee mensajes no procesados de la tabla outbox y los publica al broker</span>
+<span class="cm">// Si el publish falla, el mensaje sigue en outbox para reintentar</span>
+<span class="cm">// Librerías: MassTransit Outbox, Wolverine, NServiceBus</span></code></pre>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 18. ANTI-PATTERNS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="antipatterns">
+      <h2><span class="section-num">18</span>Anti-Patterns Comunes</h2>
+      <div class="topic-divider"></div>
+
+      <table>
+        <tr><th>Anti-Pattern</th><th>Descripción</th><th>Síntoma</th></tr>
+        <tr>
+          <td><strong>Big Ball of Mud</strong></td>
+          <td>Sistema sin estructura clara, con todo acoplado a todo</td>
+          <td>Cambiar cualquier cosa rompe varias cosas. Miedo al refactoring.</td>
+        </tr>
+        <tr>
+          <td><strong>Anemic Domain Model</strong></td>
+          <td>Entidades con solo getters/setters, sin comportamiento. Toda la lógica en servicios.</td>
+          <td>Las clases del dominio son data bags. La lógica de negocio está dispersa en servicios.</td>
+        </tr>
+        <tr>
+          <td><strong>God Object</strong></td>
+          <td>Una clase que sabe demasiado o hace demasiado</td>
+          <td>Clase con 50+ métodos. Todos los servicios dependen de ella.</td>
+        </tr>
+        <tr>
+          <td><strong>Shotgun Surgery</strong></td>
+          <td>Un solo cambio requiere modificar muchas clases distintas</td>
+          <td>Para añadir un campo, hay que modificar 15 archivos en distintas capas.</td>
+        </tr>
+        <tr>
+          <td><strong>Feature Envy</strong></td>
+          <td>Un método usa más datos de otra clase que de la propia</td>
+          <td>Debería ser un método de la clase cuyos datos usa.</td>
+        </tr>
+        <tr>
+          <td><strong>Primitive Obsession</strong></td>
+          <td>Usar tipos primitivos (string, int) para representar conceptos de dominio</td>
+          <td>Pasar email como string en lugar de Email value object. Sin validación centralizada.</td>
+        </tr>
+        <tr>
+          <td><strong>Distributed Monolith</strong></td>
+          <td>Microservicios que están tan fuertemente acoplados que deben desplegarse juntos</td>
+          <td>Lo peor de los dos mundos: complejidad de microservicios + acoplamiento de monolito.</td>
+        </tr>
+        <tr>
+          <td><strong>Cargo Cult Architecture</strong></td>
+          <td>Adoptar arquitecturas complejas (microservicios, Event Sourcing) sin entender por qué</td>
+          <td>"Netflix lo hace así". Complejidad sin beneficio real para el caso de uso actual.</td>
+        </tr>
+      </table>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 19. ADRs -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="architecture-decision">
+      <h2><span class="section-num">19</span>ADRs — Architecture Decision Records</h2>
+      <div class="topic-divider"></div>
+
+      <p>Un <strong>ADR</strong> (Architecture Decision Record) documenta una decisión de arquitectura significativa junto con su contexto y consecuencias. Son documentos cortos, específicos, y versionados en el repositorio junto al código.</p>
+
+<pre data-lang="markdown"><code># ADR-001: Usar PostgreSQL como base de datos principal
+
+## Estado: Aceptado
+
+## Contexto
+El sistema gestiona pedidos con transacciones complejas, relaciones entre entidades,
+y requiere queries analíticos. El equipo tiene experiencia en SQL.
+
+## Decisión
+Usaremos PostgreSQL 16 como única base de datos relacional del sistema.
+
+## Consecuencias
+**Positivas:**
+- ACID completo con MVCC eficiente
+- JSONB para datos flexibles sin perder consistency
+- Particionado nativo para tablas de eventos
+- Extensiones (pgvector para búsqueda semántica futura)
+
+**Negativas:**
+- Un solo punto de fallo (mitigado con replicación)
+- El equipo debe conocer las particularidades de PostgreSQL
+
+## Alternativas Consideradas
+- MySQL: descartado por menor soporte de JSONB y tipos avanzados
+- MongoDB: descartado porque los datos son inherentemente relacionales</code></pre>
+
+      <div class="box box-success">
+        <div class="box-title">✅ Por qué los ADRs son valiosos</div>
+        <p style="margin:0">En 6 meses, nadie recuerda por qué se tomó una decisión. Los ADRs capturan el "por qué" junto al contexto de ese momento. Cuando alguien quiere cambiar la decisión, puede leer el ADR original y entender el razonamiento — ¿el contexto cambió? Entonces la decisión puede revisarse. Si no cambió, la decisión sigue siendo válida.</p>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- 20. ENTREVISTAS -->
+    <!-- ══════════════════════════════════════ -->
+    <section class="topic-section" id="interviews">
+      <h2><span class="section-num">20</span>Preguntas de Entrevista</h2>
+      <div class="topic-divider"></div>
+
+      <div class="interview-grid">
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">Explica el principio Open/Closed con un ejemplo</div>
+          <div class="iq-a">OCP: abierto para extensión, cerrado para modificación. Ejemplo: una clase CalculadorDescuento que usa switch/if por tipo de cliente viola OCP — añadir un nuevo tipo requiere modificar la clase. Solución: interfaz IDescuento con método Aplicar(). Añadir un nuevo tipo = nueva clase que implementa IDescuento, sin tocar código existente. Los comportamientos nuevos se añaden sin riesgo de romper los existentes.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Cuál es la diferencia entre Entity y Value Object en DDD?</div>
+          <div class="iq-a">Entity: tiene identidad única que persiste en el tiempo. Dos entidades con los mismos datos son objetos distintos si tienen IDs diferentes. Mutable a lo largo del tiempo. Ejemplo: Pedido, Cliente. Value Object: definido completamente por su valor, sin identidad propia. Dos VO con los mismos datos son idénticos. Idealmente inmutable. Ejemplo: Dinero{100, EUR}, Email{"user@x.com"}. Los VO deberían ser records en C#.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué es un Aggregate Root y por qué importa?</div>
+          <div class="iq-a">El Aggregate Root es el objeto raíz de un cluster de entidades y value objects que forman una unidad de consistencia. Es la ÚNICA puerta de entrada: todas las modificaciones al agregado pasan a través del root, que garantiza que ninguna operación viole las invariantes de negocio. Ejemplo: un Carrito (root) que contiene Items. No deberías modificar un Item directamente desde fuera — siempre a través de Carrito.AgregarItem().</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué problema resuelve el Outbox Pattern?</div>
+          <div class="iq-a">Resuelve la publicación confiable de eventos: garantizar que si un cambio ocurrió en la BD, el evento correspondiente se publique al broker. Sin Outbox, hay dos writes independientes — si el sistema falla entre ellos, hay inconsistencia. Con Outbox: el evento se guarda en la misma transacción que el cambio de estado. Un proceso separado lee la tabla outbox y publica al broker. Si el publish falla, el mensaje persiste para reintentar. At-least-once delivery garantizada.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Cuándo usar Event Sourcing y cuándo no?</div>
+          <div class="iq-a">Usar cuando: necesitas auditoría completa (finanzas, salud, legal), time-travel debugging es valioso, múltiples proyecciones de los mismos datos, o el negocio piensa en términos de eventos. NO usar cuando: el dominio es simple CRUD, el equipo no tiene experiencia (curva alta), la consistencia eventual es problemática para el caso de uso, o simplemente porque "suena bien". La mayoría de sistemas no necesitan Event Sourcing.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué es un Bounded Context y por qué "Producto" puede significar cosas distintas?</div>
+          <div class="iq-a">Un Bounded Context es una frontera explícita dentro de la cual el modelo de dominio y el lenguaje son consistentes y sin ambigüedad. "Producto" en Catálogo incluye imágenes, SEO, y descripción. "Producto" en Inventario incluye stock, SKU y ubicación. "Producto" en Facturación incluye código fiscal y IVA. Son el mismo concepto del mundo real pero modelos distintos. Intentar un modelo único que sirva a todos produce un modelo rico en compromisos pero pobre en todos los usos.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Cuál es la diferencia entre Clean Architecture y Vertical Slice?</div>
+          <div class="iq-a">Clean Architecture organiza por CAPAS técnicas (Domain, Application, Infrastructure, Presentation), con la regla de dependencias hacia adentro. Vertical Slices organiza por FEATURES (casos de uso), donde cada feature contiene todo lo necesario para funcionar. Clean Architecture facilita la sustitución de infraestructura; Vertical Slices facilita la cohesión de features y el trabajo paralelo en equipo. No son mutuamente excluyentes — puedes aplicar la regla de dependencias dentro de cada slice.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+        <div class="iq-card" onclick="toggleIQ(this)">
+          <div class="iq-q">¿Qué es el Anemic Domain Model y por qué es un anti-pattern?</div>
+          <div class="iq-a">El Anemic Domain Model ocurre cuando las entidades de dominio son solo contenedores de datos (getters/setters) sin comportamiento, y toda la lógica de negocio vive en servicios. Es un anti-pattern porque viola el principio de encapsulación: las invariantes de negocio no están co-ubicadas con los datos que protegen, lo que facilita que se violen desde cualquier parte del código. El resultado es lógica dispersa, duplicada, y un modelo que no expresa el dominio.</div>
+          <span class="iq-toggle">▶ Ver respuesta</span>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+</main>
+
+<script>
+const TODOS = document.querySelectorAll('.toc-item[data-id]').length;
+let done_count = 0;
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('arch_module_progress') || '{}');
+    document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+      if (saved[item.dataset.id]) { item.classList.add('done'); done_count++; }
+    });
+    updateProgress();
+  } catch(e) {}
+}
+function saveProgress() {
+  const state = {};
+  document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+    if (item.classList.contains('done')) state[item.dataset.id] = true;
+  });
+  try { localStorage.setItem('arch_module_progress', JSON.stringify(state)); } catch(e) {}
+}
+function updateProgress() {
+  const pct = TODOS > 0 ? Math.round((done_count / TODOS) * 100) : 0;
+  document.getElementById('toc-pct').textContent = pct + '%';
+  document.getElementById('toc-fill').style.width = pct + '%';
+}
+document.querySelectorAll('.toc-item[data-id]').forEach(item => {
+  item.addEventListener('click', () => {
+    if (!item.classList.contains('done')) { item.classList.add('done'); done_count++; saveProgress(); updateProgress(); }
+    closeToc();
+    document.querySelectorAll('.toc-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+function markAllDone() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.add('done'));
+  done_count = TODOS; saveProgress(); updateProgress();
+}
+function resetProgress() {
+  document.querySelectorAll('.toc-item[data-id]').forEach(i => i.classList.remove('done'));
+  done_count = 0; try { localStorage.removeItem('arch_module_progress'); } catch(e) {} updateProgress();
+}
+function toggleTheme() {
+  const h = document.documentElement;
+  h.setAttribute('data-theme', h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  try { localStorage.setItem('theme', h.getAttribute('data-theme')); } catch(e) {}
+}
+function openToc() { document.getElementById('toc').classList.add('open'); document.getElementById('toc-overlay').classList.add('show'); }
+function closeToc() { document.getElementById('toc').classList.remove('open'); document.getElementById('toc-overlay').classList.remove('show'); }
+function toggleIQ(card) {
+  card.classList.toggle('open');
+  card.querySelector('.iq-toggle').textContent = card.classList.contains('open') ? '▼ Ocultar' : '▶ Ver respuesta';
+}
+const sections = document.querySelectorAll('.topic-section[id]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      document.querySelectorAll('.toc-item').forEach(item => {
+        item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+try { const t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch(e) {}
+loadProgress();
+</script>
+</body>
+</html>
